@@ -1,5 +1,25 @@
 [
   {
+    "date": "2026-11-28T15:07:07Z",
+    "commit_hash": "9878814",
+    "entries": [
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/model-config\" target=\"_blank\">Model Config</a>",
+        "summary": "조직 설정 오버라이드 시 터미널에서 우선 적용되는 모델 플래그 및 환경변수의 동작 설명이 명확하게 수정되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9878814_model-config.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/settings-reference\" target=\"_blank\">Settings Reference</a>",
+        "summary": "Claude Desktop 설정(관리형 설정, SSH 호스트 허용 목록 등)에 대한 동작 방식과 적용 범위 설명이 구체화되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9878814_settings-reference.txt"
+      }
+    ]
+  },
+  {
     "date": "2026-11-26T15:07:56Z",
     "commit_hash": "caa8b83",
     "entries": [
