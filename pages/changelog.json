@@ -1,5 +1,221 @@
 [
   {
+    "date": "2026-11-29T15:07:01Z",
+    "commit_hash": "86ed170",
+    "entries": [
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/agent-sdk__hooks\" target=\"_blank\">Agent Sdk__Hooks</a>",
+        "summary": "훅 타임아웃 발생 시 이벤트별 동작 설명이 구체화되었으며, PreCompact 등의 타임아웃 차단 설정 관련 안내가 개선되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/86ed170_agent-sdk__hooks.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/agent-sdk__session-storage\" target=\"_blank\">Agent Sdk__Session Storage</a>",
+        "summary": "S3 세션 스토어 예제 코드에서 하드코딩된 버킷 이름을 환경 변수(TRANSCRIPT_BUCKET) 사용 방식으로 변경하여 보안성과 유연성을 높였습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/86ed170_agent-sdk__session-storage.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/agent-sdk__troubleshooting\" target=\"_blank\">Agent Sdk__Troubleshooting</a>",
+        "summary": "세션 복구 방식이 수정되었으며, 멀티 사용자 환경 및 단일 대화 환경에서의 구체적인 세션 재개 가이드가 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/86ed170_agent-sdk__troubleshooting.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/agent-sdk__typescript\" target=\"_blank\">Agent Sdk__Typescript</a>",
+        "summary": "SDK에 세션 쓰기 손실 메시지, 파일 읽기 lossy 필드, 사용자 질문 미응답 처리 기능이 추가되었고, FileReadOutput에서 file_unchanged 타입이 제거되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/86ed170_agent-sdk__typescript.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/agent-view\" target=\"_blank\">Agent View</a>",
+        "summary": "Agent 뷰의 키보드 단축키(Ctrl+D)가 추가되고 깃 워크트리 관련 설명이 간소화되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/86ed170_agent-view.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/amazon-bedrock\" target=\"_blank\">Amazon Bedrock</a>",
+        "summary": "Amazon Bedrock 문서에 Mantle 엔드포인트 및 모델 별칭 동작, 백그라운드 작업 모델 설정, 그리고 enforceAvailableModels 설정 관련 설명이 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/86ed170_amazon-bedrock.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/approvals-pull-requests\" target=\"_blank\">Approvals Pull Requests</a>",
+        "summary": "새로운 커밋 푸시 시 승인 자동 초기화 설정 안내가 추가되어, 관련 리뷰 대기 상태를 줄이는 방법이 제공됩니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/86ed170_approvals-pull-requests.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/artifacts\" target=\"_blank\">Artifacts</a>",
+        "summary": "리포지토리의 React 디자인 시스템을 claude.ai와 동기화하는 새로운 `/design-sync` 명령어 사용법과 독립형 도구 마이그레이션 가이드가 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/86ed170_artifacts.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/auto-mode-classifier-billing\" target=\"_blank\">Auto Mode Classifier Billing</a>",
+        "summary": "자동 모드 알림 및 비인터랙티브 모드 동작 설명이 명확하게 재구성되어 가독성과 이해도가 향상되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/86ed170_auto-mode-classifier-billing.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/claude-apps-gateway-deploy\" target=\"_blank\">Claude Apps Gateway Deploy</a>",
+        "summary": "inference 로그에 upstream 요청 ID 필드가 추가되었으며, 이를 위해 요구되는 Claude Code 최소 버 버전 정보가 명시되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/86ed170_claude-apps-gateway-deploy.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/code-mode\" target=\"_blank\">Code Mode</a>",
+        "summary": "코드 모드 활성화 여부 확인을 위한 세션 상태 메시지 안내가 추가되어 사용자가 현재 모드 상태를 쉽게 판별할 수 있게 되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/86ed170_code-mode.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/commands\" target=\"_blank\">Commands</a>",
+        "summary": "/design-sync 및 관련 명령어 설명이 업데이트되어 디자인 시스템 아티팩트 발행 기능과 요구사항이 새롭게 반영되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/86ed170_commands.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/desktop\" target=\"_blank\">Desktop</a>",
+        "summary": "사이드챗의 클라우드 세션 지원이 추가되고 세션 메뉴의 클라우드 전환 및 외부 앱 실행 UI/UX 설명이 명확하게 개정되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/86ed170_desktop.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/env-vars\" target=\"_blank\">Env Vars</a>",
+        "summary": "CLAUDE_CODE_USER_DIALOG_TIMEOUT_MS 환경 변수 설명이 간소화되었고, 기능 제한 항목에 디자인 시스템 아티클 발행 제약이 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/86ed170_env-vars.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/errors\" target=\"_blank\">Errors</a>",
+        "summary": "errors.md 문서에 새로운 오류 메시지 및 관련 해결 방법 문서 링크가 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/86ed170_errors.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/google-vertex-ai\" target=\"_blank\">Google Vertex Ai</a>",
+        "summary": "Google Vertex AI 문서의 기본 모델 버전(Sonnet 5.5 등)이 업데이트되었고, 모델 허용 목록 및 관리형 설정 관련 가이드가 수정되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/86ed170_google-vertex-ai.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/microsoft-foundry\" target=\"_blank\">Microsoft Foundry</a>",
+        "summary": "Microsoft Foundry의 기본 Opus 모델 버전이 변경되었으며, 관련 환경 변수 설정 안내가 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/86ed170_microsoft-foundry.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/model-config\" target=\"_blank\">Model Config</a>",
+        "summary": "모델 설정 및 사용량 크레딧 동의 프로세스가 개정되었으며, 새로운 관리자 설정 및 플랫폼별 모델 매핑 정보가 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/86ed170_model-config.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/permissions\" target=\"_blank\">Permissions</a>",
+        "summary": "권한 규칙의 우선순위와 설정 병합 방식에 대한 문서가 업데이트되어 규칙 평가 및 병합 로직이 명확해졌습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/86ed170_permissions.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/plugins__mods__api\" target=\"_blank\">Plugins__Mods__Api</a>",
+        "summary": "$.store API의 세션 유지 범위에 대한 설명이 명확해지고 관련 문서 링크가 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/86ed170_plugins__mods__api.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/plugins__mods__events\" target=\"_blank\">Plugins__Mods__Events</a>",
+        "summary": "프롬프트 중단 조건 설명이 명확해졌고, 명령어 인수 변경 및 시스템 프롬프트/컨텍스트 수정 방법에 대한 새로운 가이드가 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/86ed170_plugins__mods__events.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/plugins__mods__interface\" target=\"_blank\">Plugins__Mods__Interface</a>",
+        "summary": "클라우드 세션 환경에서의 `$.store` 동작 방식, SVG 백드롭 한계 안내, 그리고 세션 간 상태 유지에 관한 설명이 보완되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/86ed170_plugins__mods__interface.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/plugins__mods__reference\" target=\"_blank\">Plugins__Mods__Reference</a>",
+        "summary": "데스크톱 앱 백드롭의 Svg 소스에 대한 중첩 태그, 필터 및 링크 수 제한 규정이 새롭게 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/86ed170_plugins__mods__reference.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/plugins__org\" target=\"_blank\">Plugins__Org</a>",
+        "summary": "플러그인 설정 예제에 autoUpdate: true 속성이 추가되어 마켓플레이스의 자동 업데이트 구성 방법을 명시하도록 변경되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/86ed170_plugins__org.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/routines\" target=\"_blank\">Routines</a>",
+        "summary": "Claude Code 작업 생성 시 리포지토리 선택의 중요성과 사용량 크레딧 관련 자동 비활성화 안내 등 가이드가 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/86ed170_routines.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/sandbox-environments\" target=\"_blank\">Sandbox Environments</a>",
+        "summary": "데브 컨테이너 설명에서 방화벽 설정 관련 unattended work 언급이 삭제되어 보안 권고 내용이 변경되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/86ed170_sandbox-environments.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/server-managed-settings\" target=\"_blank\">Server Managed Settings</a>",
+        "summary": "팀 및 엔터프라이즈 로그인 시 원격 설정 실패에 따른 세션 시작 제한 및 페일클로즈(fail-closed) 동작 규칙이 상세히 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/86ed170_server-managed-settings.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/sessions\" target=\"_blank\">Sessions</a>",
+        "summary": "세션 복원 시 에이전트(Agent) 유지 관련 문서 내용이 삭제되어, 재개 시 에이전트 동작 방식에 대한 가이드가 변경되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/86ed170_sessions.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/skills\" target=\"_blank\">Skills</a>",
+        "summary": "자동 스킬 동기화가 제외되는 세션 조건이 구체화되었으며, 모델 설정 및 플러그인 폴더 명명 규칙 관련 설명이 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/86ed170_skills.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/worktrees\" target=\"_blank\">Worktrees</a>",
+        "summary": "워크플로우 문서 내 gitignored 파일 주의사항 및 에러 설명 표현이 개선되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/86ed170_worktrees.txt"
+      }
+    ]
+  },
+  {
     "date": "2026-11-28T15:07:07Z",
     "commit_hash": "9878814",
     "entries": [
