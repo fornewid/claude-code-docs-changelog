@@ -556,8 +556,8 @@
     "desktop.md": {
       "original_url": "https://code.claude.com/docs/en/desktop",
       "original_md_url": "https://code.claude.com/docs/en/desktop.md",
-      "hash": "b80237d0edd34df26764c6785a53be772388e2b4a9087b0d6ab37218d1ce62d9",
-      "last_updated": "2026-11-29T15:05:50.965781"
+      "hash": "9ce0ce1f6ce678af884121489dc216656d3239bb4f9cbbc780183b6627899aae",
+      "last_updated": "2026-11-30T15:06:44.683617"
     },
     "desktop-ios-simulator.md": {
       "original_url": "https://code.claude.com/docs/en/desktop-ios-simulator",
@@ -580,8 +580,8 @@
     "desktop-scheduled-tasks.md": {
       "original_url": "https://code.claude.com/docs/en/desktop-scheduled-tasks",
       "original_md_url": "https://code.claude.com/docs/en/desktop-scheduled-tasks.md",
-      "hash": "3226336bee0d7cbeaadccb4e3dc15f246035b2e3c8c37ba0bd674c0a4d842b85",
-      "last_updated": "2026-11-29T15:05:53.145867"
+      "hash": "e1f442a2fdc43492cfd527608ce543fe67f2503270e3fde7124cea72f6279f62",
+      "last_updated": "2026-11-30T15:06:46.817453"
     },
     "desktop-wsl.md": {
       "original_url": "https://code.claude.com/docs/en/desktop-wsl",
@@ -604,8 +604,8 @@
     "errors.md": {
       "original_url": "https://code.claude.com/docs/en/errors",
       "original_md_url": "https://code.claude.com/docs/en/errors.md",
-      "hash": "dda0a1a5b94580cbc3a23725b51459998ba6cde815b968033ccf218f284cf881",
-      "last_updated": "2026-11-29T15:05:55.466397"
+      "hash": "e7c6d7ce8474cb97dacfed91ec701b58503ffc6c0bc9c4196526fed3bf60551d",
+      "last_updated": "2026-11-30T15:06:49.035540"
     },
     "fast-mode.md": {
       "original_url": "https://code.claude.com/docs/en/fast-mode",
@@ -712,8 +712,8 @@
     "interactive-mode.md": {
       "original_url": "https://code.claude.com/docs/en/interactive-mode",
       "original_md_url": "https://code.claude.com/docs/en/interactive-mode.md",
-      "hash": "ede53ee41dde202ce6c180ac3fb0be6b6ca245a5e667b2854ada03a3d3c32353",
-      "last_updated": "2026-11-24T15:06:56.111190"
+      "hash": "2ea99f3c110a652fb0a6df60fdb08e9d2b7000fafefc3bd40ec7a4a05779b21b",
+      "last_updated": "2026-11-30T15:06:58.748495"
     },
     "jetbrains.md": {
       "original_url": "https://code.claude.com/docs/en/jetbrains",
@@ -826,8 +826,8 @@
     "output-styles.md": {
       "original_url": "https://code.claude.com/docs/en/output-styles",
       "original_md_url": "https://code.claude.com/docs/en/output-styles.md",
-      "hash": "d537fc44affb55c37a227c1609270b4e72fdd265ca79e2054b32319e9d74ac88",
-      "last_updated": "2026-11-24T15:07:06.337837"
+      "hash": "f0c92eedfe97af1437b0238b8988b3ee54541a6afe9e986f01df49e9ac623969",
+      "last_updated": "2026-11-30T15:07:08.920723"
     },
     "overview.md": {
       "original_url": "https://code.claude.com/docs/en/overview",
@@ -934,8 +934,8 @@
     "plugins__marketplace-reference.md": {
       "original_url": "https://code.claude.com/docs/en/plugins/marketplace-reference",
       "original_md_url": "https://code.claude.com/docs/en/plugins/marketplace-reference.md",
-      "hash": "4f38a9eda591e607aff74f79458e19d1738f20642199941c6d05805bd1dac189",
-      "last_updated": "2026-11-29T15:06:25.791692"
+      "hash": "d18f68d10a07a5503ba52d48dd4aa542498bb2541a5c41ada3ba4b8c692b14ad",
+      "last_updated": "2026-11-30T15:07:18.594608"
     },
     "plugins__measure.md": {
       "original_url": "https://code.claude.com/docs/en/plugins/measure",
@@ -1198,8 +1198,8 @@
     "settings-reference.md": {
       "original_url": "https://code.claude.com/docs/en/settings-reference",
       "original_md_url": "https://code.claude.com/docs/en/settings-reference.md",
-      "hash": "577acd39fb1acabfb5628f1077eefba95960c2d532607dade5bbd03e13c1e728",
-      "last_updated": "2026-11-29T15:06:49.984412"
+      "hash": "90ec0a5f3dace442cf9b718c529c0fbd7d7c732343683e87ba4f16ef189a82e7",
+      "last_updated": "2026-11-30T15:07:42.237976"
     },
     "setup.md": {
       "original_url": "https://code.claude.com/docs/en/setup",
@@ -1323,8 +1323,8 @@
     }
   },
   "fetch_metadata": {
-    "last_fetch_completed": "2026-11-29T15:07:00.977986",
-    "fetch_duration_seconds": 120.990621,
+    "last_fetch_completed": "2026-11-30T15:07:52.983918",
+    "fetch_duration_seconds": 118.190526,
     "total_pages_discovered": 220,
     "pages_fetched_successfully": 221,
     "pages_failed": 0,
@@ -1334,7 +1334,7 @@
     "total_files": 220,
     "fetch_tool_version": "3.0"
   },
-  "last_updated": "2026-11-29T15:07:00.978008",
+  "last_updated": "2026-11-30T15:07:52.983941",
   "base_url": "https://raw.githubusercontent.com/fornewid/claude-code-docs-changelog/main/docs/",
   "github_repository": "fornewid/claude-code-docs-changelog",
   "github_ref": "main",

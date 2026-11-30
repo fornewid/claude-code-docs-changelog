@@ -141,18 +141,18 @@ To clear the Browser's saved data, select **Clear browsing data** in the Browser
 
 In an [SSH](#ssh-sessions) or [WSL](https://code.claude.com/docs/en/desktop-wsl.md) session, click an HTML file's path in the chat to preview the file in the Browser pane. If charts or tables in the preview stay empty, the notice above it tells you why:
 
-* **`This preview doesn't load anything from the web`**: scripts written in the file run, but a chart that loads its library from the web stays empty. If the notice has an **Export** button, select it and open the saved file in your browser, where content from the web loads.
-* **`This preview doesn't run scripts or load anything from the web`**: before Claude Desktop v4.23118.0, these previews didn't run scripts, so update Desktop and open the file again. If Desktop is up to date and the notice stays, restart Desktop. If it still stays, scripts may be [off for your organization](#turn-off-scripts-in-ssh-and-wsl-previews-for-your-organization), so ask your administrator.
+* **The notice says that scripts don't run**: before Claude Desktop v4.23118.0, these previews didn't run scripts, so update Desktop and open the file again. If Desktop is up to date and the notice stays, restart Desktop. If it still stays, scripts may be [off for your organization](#turn-off-scripts-in-ssh-and-wsl-previews-for-your-organization), so ask your administrator.
+* **The notice says nothing about scripts**: for example, `Parts may be missing here`. Scripts written in the file run, but a chart that loads its library from the web stays empty. If the notice has an **Export** button, select it and open the saved file in your browser, where content from the web loads.
 
 If you closed the notice, open the file again to bring it back.
 
 #### Turn off scripts in SSH and WSL previews for your organization
 
-To keep the Browser pane's [HTML previews in SSH and WSL sessions](#preview-html-files-in-ssh-and-wsl-sessions) from running scripts, set the [`disableRemotePreviewScripts` managed setting](#managed-settings) to `true`. Users can still browse external sites. Requires Claude Desktop v5.1231.0 or later.
+To keep [HTML previews in SSH and WSL sessions](#preview-html-files-in-ssh-and-wsl-sessions) from running scripts in the Browser pane and the [**Files** pane](#open-and-edit-files), set the [`disableRemotePreviewScripts` managed setting](#managed-settings) to `true`. Users can still browse external sites. Requires Claude Desktop v5.1231.0 or later for the Browser pane, and v7.37095.0 or later for the file pane.
 
 > [!NOTE]
 >
-> Earlier versions ignore `disableRemotePreviewScripts`. To stop the scripts there, update Desktop, or also set `disableBrowserExternalNavigation` to `true`. Users then [can't browse external sites](#restrict-external-browsing-for-your-organization) on any computer that receives `disableBrowserExternalNavigation`.
+> To stop scripts in the Browser pane's HTML previews on versions before v5.1231.0, update Desktop, or also set `disableBrowserExternalNavigation` to `true`. Users then [can't browse external sites](#restrict-external-browsing-for-your-organization) on any computer that receives `disableBrowserExternalNavigation`. For the file pane, both keys require v7.37095.0 or later, so update Desktop.
 
 Set each key in your [server-managed settings](https://code.claude.com/docs/en/server-managed-settings.md), or in a [Claude Code MDM policy or managed settings file](https://code.claude.com/docs/en/managed-settings.md#where-each-mechanism-stores-the-policy) on the computer that runs Desktop. Desktop doesn't read these keys from the remote machine, the WSL distribution, a [`policyHelper`](https://code.claude.com/docs/en/settings-reference#policyhelper), or [Desktop's own policies](#device-management-policies). With a [third-party provider](https://code.claude.com/docs/en/third-party-integrations.md), use the MDM policy or the file.
 
@@ -165,12 +165,15 @@ Set each key in your [server-managed settings](https://code.claude.com/docs/en/s
 Then have users restart Desktop to make sure that the setting applies, and tell them what to expect:
 
 * **SSH and WSL files they open in the Browser pane**: the preview doesn't run scripts, so charts and tables that scripts draw stay empty
-* **Previews that are running scripts**: if Desktop picks up the setting before the restart, they close. Users see `This preview closed because scripts are turned off for previews. Open the file again to view it without scripts.`
+* **Browser pane previews that are running scripts**: if Desktop picks up the setting before the restart, they close. Users see `This preview closed because scripts are turned off for previews. Open the file again to view it without scripts.`
+* **SSH and WSL files they open in the file pane**: an HTML file shows as code in place of its preview. Users see `HTML preview isn’t available here, so this file is shown as code.`
 * **Files they export**: if a user [exports a file](#preview-html-files-in-ssh-and-wsl-sessions) and opens it in a browser, its scripts run there, with or without this setting
 
 ##### Check a computer for scripts that still run
 
-After the restart, open an HTML file from an SSH or WSL session on that computer. If the notice above the preview starts with `This preview doesn't load anything from the web`, scripts still run there. Check [Desktop's version](#check-your-version), where you put the key, and that its value is the JSON Boolean `true`.
+After the restart, [open any HTML file](#preview-html-files-in-ssh-and-wsl-sessions) from an SSH or WSL session on that computer, in the Browser pane. If the notice above the preview says nothing about scripts, scripts still run there. Check [Desktop's version](#check-your-version), where you put the key, and that its value is the JSON Boolean `true`.
+
+Then [select **Files**](#arrange-your-workspace) and open the same file from the file tree. With scripts off, after a few seconds the pane offers no **Preview** (an eye icon) for the file. If the pane shows the page or still offers **Preview**, scripts still run there. Make the same checks; for the file pane, [Desktop's version](#check-your-version) must be v7.37095.0 or later.
 
 ### Browse external sites
 
@@ -2078,8 +2081,8 @@ Managed settings override project and user settings and apply to Claude Code ses
 | `model` | set the model ID that [new local sessions start on](#set-the-model-that-new-sessions-start-on) |
 | `browserExternalPageTools` | set to `"disabled"` to prevent Claude from using tools to read or act on external pages in the [Browser pane](#browse-external-sites). Users can still navigate to external sites themselves, and local dev server previews are unaffected. |
 | `disableMobileSimulatorTools` | set to `true` to block Claude's tools for controlling and capturing devices in the [iOS Simulator pane](https://code.claude.com/docs/en/desktop-ios-simulator.md#turn-off-simulator-access). The pane stays usable for the user's own taps; only Claude's access is removed. The value must be the JSON boolean `true`; the string `"true"` is ignored. |
-| `disableBrowserExternalNavigation` | set to `true` to turn off external browsing in the [Browser pane](#browse-external-sites) entirely. Neither users nor Claude can go to external sites, and localhost dev server previews are unaffected. The Browser pane's HTML previews in SSH and WSL sessions [don't run scripts](#turn-off-scripts-in-ssh-and-wsl-previews-for-your-organization). The value must be the JSON boolean `true`; the string `"true"` is ignored. |
-| `disableRemotePreviewScripts` | set to `true` to [turn off scripts in the Browser pane's HTML previews](#turn-off-scripts-in-ssh-and-wsl-previews-for-your-organization) in SSH and WSL sessions, without turning off external browsing. Desktop doesn't read it from the remote machine or the WSL distribution. The value must be the JSON boolean `true`; the string `"true"` is ignored. Requires Claude Desktop v5.1231.0 or later. |
+| `disableBrowserExternalNavigation` | set to `true` to turn off external browsing in the [Browser pane](#browse-external-sites) entirely. Users and Claude can't go to external sites, and localhost dev server previews are unaffected. HTML files that users open in Desktop's SSH and WSL sessions [don't run scripts](#turn-off-scripts-in-ssh-and-wsl-previews-for-your-organization). For the file pane, that requires Claude Desktop v7.37095.0 or later. The value must be the JSON boolean `true`; the string `"true"` is ignored. |
+| `disableRemotePreviewScripts` | set to `true` to [turn off scripts in HTML files](#turn-off-scripts-in-ssh-and-wsl-previews-for-your-organization) that users open in Desktop's SSH and WSL sessions, without turning off external browsing. Desktop doesn't read it from the remote machine or the WSL distribution. The value must be the JSON boolean `true`; the string `"true"` is ignored. Requires Claude Desktop v5.1231.0 or later for the Browser pane, and v7.37095.0 or later for the file pane. |
 | `sshConfigs` | pre-configure [SSH connections](#pre-configure-ssh-connections-for-your-team) that appear in the environment selector. Users can't delete managed connections or edit anything but their own **Worktree folder**. |
 | `sshHostCommands` | give users [SSH connections whose host comes from a command](#distribute-commands-to-your-team), alongside their own. Desktop reads it from the managed settings file or MDM policy on the computer, and ignores it in [server-managed settings](https://code.claude.com/docs/en/server-managed-settings.md). Requires Claude Desktop v3.6556.0 or later on macOS or Linux, or v4.16336.0 or later on Windows, signed in with a Claude account. On Windows, Desktop also has to [connect through the OpenSSH client](#use-your-ssh-configuration). |
 | `sshHostAllowlist` | restrict [SSH sessions](#restrict-which-ssh-hosts-users-can-connect-to) to hosts whose resolved hostname matches one of these patterns. Read from managed settings only. With server-managed settings, [set the same list in both places](#which-ssh-host-allowlists-apply). |
@@ -2090,7 +2093,7 @@ Managed settings override project and user settings and apply to Claude Code ses
 If you turn a feature off with one of these four keys in a computer's [highest-ranked MDM policy or managed settings file](https://code.claude.com/docs/en/managed-settings.md#how-claude-code-combines-managed-sources), the feature stays off there:
 
 * **`browserExternalPageTools`, `disableMobileSimulatorTools`, `disableBrowserExternalNavigation`**: requires Claude Desktop v4.4212.0 or later
-* **`disableRemotePreviewScripts`**: requires Claude Desktop v5.1231.0 or later
+* **`disableRemotePreviewScripts`**: requires Claude Desktop v5.1231.0 or later for the Browser pane
 
 It stays off even when your [server-managed settings](https://code.claude.com/docs/en/server-managed-settings.md) leave that key unset or allow the feature. Don't use a user-level `HKCU` registry value for this. To turn the feature back on, remove the value wherever you set it.
 
@@ -2221,6 +2224,20 @@ Check three cases before you deploy it:
 * **Claude Console organizations**: don't deploy `forceLoginOrgUUID` on its own with a Claude Console organization's ID, or you'd lock your people out of Claude Desktop. See [Which devices offer the Claude API account sign-in](https://claude.com/docs/third-party/claude-desktop/claude-api#which-devices-offer-the-claude-api-account-sign-in) instead.
 * **Enterprise Admin Console**: if it delivers your computers' Claude Desktop configuration, update them to Claude Desktop v2.37337.0 or later first, because earlier versions ignore it once this key is set. See [Keep a device on its managed profile](https://claude.com/docs/third-party/claude-desktop/admin-console#keep-a-device-on-its-managed-profile).
 * **Third-party providers**: if people set up their own [third-party inference configuration](https://claude.com/docs/third-party/claude-desktop/in-app-configuration) in the app, Claude Desktop ignores that configuration from the next launch after you deploy this key. To keep people on Amazon Bedrock, Google Cloud's Agent Platform, Microsoft Foundry, or an LLM gateway, [deploy a configuration](https://claude.com/docs/third-party/claude-desktop/configuration) to their computers in the same Claude Desktop policy.
+
+#### Restrict sign-in to Claude Console
+
+If you set `forceLoginMethod` to `"console"` in Claude Code's [managed settings](https://code.claude.com/docs/en/managed-settings.md), people can still run local Code tab sessions with a claude.ai account. If you set `forceLoginOrgUUID` there to Console organization IDs only, those sessions don't start, but people can still use Chat with that account. To stop both, move the whole app to a third-party (3P) deployment with Claude Console sign-in.
+
+On Claude Desktop v4.16336.0 or later, set these keys in the Claude Desktop policy:
+
+* **`inferenceProvider`**: [set it to `anthropic`](https://claude.com/docs/third-party/claude-desktop/claude-api)
+* **`deploymentMode`**: [set it to `3p`](https://claude.com/docs/third-party/claude-desktop/mdm#restrict-a-device-to-one-deployment-mode)
+* **`disableDeploymentModeChooser`**: set it to `true` while any device runs an earlier version, because earlier versions ignore `deploymentMode`
+
+Before you deploy, check the 3P column of the [feature comparison](https://claude.com/docs/third-party/claude-desktop/feature-matrix) and read [how your Claude Code settings apply on 3P](https://claude.com/docs/third-party/claude-desktop/code#interaction-with-claude-code%E2%80%99s-own-managed-settings). You can keep `forceLoginMethod` set to `"console"`. Deploy the policy in `HKLM` on Windows and as a [machine profile](https://claude.com/docs/third-party/claude-desktop/mdm#4-deploy-the-configuration) on macOS.
+
+From the app's next launch, people [sign in with Claude Console](https://claude.com/docs/third-party/claude-desktop/claude-api#choose-an-authentication-approach) and can't switch the app to a claude.ai account. They can choose any Console organization, including a personal one, even with Claude Code's `forceLoginOrgUUID` set. To limit that choice, follow [Keep a device on its managed profile](https://claude.com/docs/third-party/claude-desktop/admin-console#keep-a-device-on-its-managed-profile). The Code tab [doesn't list the sessions](https://claude.com/docs/third-party/claude-desktop/data-storage#data-shared-with-standard-claude-desktop) that they started with a claude.ai account.
 
 ### Network access requirements
 
@@ -2538,6 +2555,23 @@ The zip file doesn't hold the log of the helper program that Desktop installs on
 * **`remote-server.log.old`**, if it is there: the log of the run before that. Copy it as soon as you can, because you lose it the next time Desktop connects and has to start the helper again.
 
 Look through those files too before you send them.
+
+### SSH session stops or fails to start
+
+If an SSH session stops or doesn't start and shows an error card, find the card's title in this table, then do what the last column says.
+
+| Card title | What it means | What to do |
+| - | - | - |
+| `Session was interrupted` | Claude Code runs as a process on the remote machine, and Desktop's connection to that process ended | If the card tells you to send a message again, do as it says. Otherwise, select **Try again**, or send a message such as `continue`. |
+| `Claude Code on <host> stopped when its sign-in expired` | Claude Code on the remote machine gets its sign-in to your Claude account from Desktop, and that sign-in expired. See [when that sign-in can expire](#keep-a-task-running-while-desktop-is-disconnected). | Select **Try again**, or send a message, to continue |
+| `Sign in again to continue` | Desktop needs a new sign-in for the session, and your last sign-in to your Claude account is too old for that. See [Claude Code needs a recent sign-in](https://code.claude.com/docs/en/errors.md#claude-code-needs-a-recent-sign-in). | Select **Sign in again**, then sign in. If the session doesn't continue on its own, send a message. |
+| `Folder not found on <host>` | The folder or [worktree](#run-a-session-in-its-own-worktree) that the session works in is missing on the remote machine | Do what the card offers: fork the session, choose another folder, create the folder again at the same path and send a message, or start a new session. If **Fork session** fails, start a new session. |
+| `<host> doesn’t have this conversation` or `<host> doesn’t have this conversation right now` | Claude Code didn't find the conversation's [saved history](https://code.claude.com/docs/en/sessions.md#where-transcripts-are-stored), a file on the remote machine that is under `~/.claude/projects/` by default | Bring `~/.claude/projects/` back first if it's missing for the user you connect as, for example by mounting the home directory, then select **Try again** or send a message. If the history is gone, start a new session. After **Start fresh**, which the card can offer, the session can't return to the earlier conversation. |
+| `Claude no longer has the earlier messages` | Claude Code found no [saved history](https://code.claude.com/docs/en/sessions.md#where-transcripts-are-stored) for the conversation on the remote machine, and Desktop no longer tries to resume that conversation | Select **Start fresh**, or send a message. Claude starts a new conversation in the session, without the earlier messages. |
+| `Couldn’t create a worktree on <host>` | The session is set to run in [its own worktree](#run-a-session-in-its-own-worktree), and Desktop couldn't create it on the remote machine | Fix the cause that the card shows in its details, then select **Try again** or send a message. To work without a worktree, select **Start without a worktree** when the card offers it. |
+| `Couldn’t start Claude Code on the remote host`, with a line under it that starts `Claude Code is missing on the remote host` | The copy of Claude Code that Desktop [installs on the remote machine](#files-and-processes-on-the-remote-machine) isn't there | Select **Try again**, or send your message again, to have Desktop reinstall Claude Code |
+
+For a card whose title or text isn't in the table, see [SSH connection fails after you log in](#ssh-connection-fails-after-you-log-in) and [SSH host key verification failed](#ssh-host-key-verification-failed). If the card isn't there either, or you see the same card again after these steps, see [Get Desktop's logs for an SSH problem](#get-desktops-logs-for-an-ssh-problem) and [Still stuck?](#still-stuck).
 
 ### App won't quit
 
