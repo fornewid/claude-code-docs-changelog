@@ -1,5 +1,39 @@
 [
   {
+    "date": "2026-11-30T15:07:53Z",
+    "commit_hash": "9830e66",
+    "entries": [
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/desktop-scheduled-tasks\" target=\"_blank\">Desktop Scheduled Tasks</a>",
+        "summary": "관리형 설정에서 지정된 모델 표시 방식이 구체화되었으며, 기본 모델 확인을 위한 실행 방법 설명이 개선되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9830e66_desktop-scheduled-tasks.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/desktop\" target=\"_blank\">Desktop</a>",
+        "summary": "SSH 및 WSL 세션의 파일 창(File pane) HTML 미리보기 스크립트 차단 기능과 관련 관리형 설정(managed settings) 요구 버전(v7.37095.0 이상)이 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9830e66_desktop.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/errors\" target=\"_blank\">Errors</a>",
+        "summary": "데스크톱 앱의 SSH 세션에서 발생할 수 있는 다양한 오류 메시지와 해결 방법을 문서에 추가하여 문제 해결 지원을 강화했습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9830e66_errors.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/output-styles\" target=\"_blank\">Output Styles</a>",
+        "summary": "Concise 스타일 설명에서 Claude Code 버전 요구 사항 언급이 제거되어 문서 내용이 간소화되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/9830e66_output-styles.txt"
+      }
+    ]
+  },
+  {
     "date": "2026-11-29T15:07:01Z",
     "commit_hash": "86ed170",
     "entries": [
