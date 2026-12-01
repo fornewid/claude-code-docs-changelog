@@ -1,5 +1,221 @@
 [
   {
+    "date": "2026-12-01T15:09:25Z",
+    "commit_hash": "977b437",
+    "entries": [
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/agents\" target=\"_blank\">Agents</a>",
+        "summary": "Projects 기능의 실행 방식 설명이 수정되고 지원 요금제(Team, Enterprise 추가)가 확대되어 사용 범위가 넓어졌습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/977b437_agents.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/changelog\" target=\"_blank\">Changelog</a>",
+        "summary": "Claude Code 2.1.332 버전 릴리스: MCP 서버 스킬 추가, 클라우드 모델 기본값 변경, 컴퓨터 사용(Computer Use) 보안 규칙 강화 및 다양한 성능 개선과 버그가 수정되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/977b437_changelog.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/claude-projects\" target=\"_blank\">Claude Projects</a>",
+        "summary": "Team 및 Enterprise 플랜에 대한 프로젝트 지원 확대, 접근 방법, 필수 조건 및 기능 세부 사항이 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/977b437_claude-projects.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/cli-reference\" target=\"_blank\">Cli Reference</a>",
+        "summary": "원격 MCP 서버를 claude.ai 계정에 커넥터로 추가하는 'claude mcp add --web' CLI 명령어가 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/977b437_cli-reference.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/code-mode\" target=\"_blank\">Code Mode</a>",
+        "summary": "관리형 설정 배포 시 환경 변수 설정에 관한 중요 경고가 추가되고, 툴 응답 훅에서 미디어를 숨기는 방법이 구체화되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/977b437_code-mode.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/computer-use\" target=\"_blank\">Computer Use</a>",
+        "summary": "Computer use 기능의 지원 플랜(Team 및 Enterprise 확대)과 macOS 요구사항 및 버전 정보가 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/977b437_computer-use.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/costs\" target=\"_blank\">Costs</a>",
+        "summary": "백그라운드 명령어 체크인이 플랜 사용량에 미치는 영향과 관리 방법이 추가되어 비용 관리에 대한 안내가 강화되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/977b437_costs.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/desktop\" target=\"_blank\">Desktop</a>",
+        "summary": "데스크톱 문서에 Kerberos(GSSAPI) SSH 로그인 방법이 추가되었고, Dispatch 기능의 은퇴 안내와 SSH 포워딩 설정 관련 제약 사항 및 보안 가이드가 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/977b437_desktop.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/env-vars\" target=\"_blank\">Env Vars</a>",
+        "summary": "일부 환경 변수(CLAUDE_CLIENT_PRESENCE_FILE, CLAUDE_CODE_DISABLE_NOTIFICATION_PRESENCE_CHECK 등)의 설명이 수정 및 간소화되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/977b437_env-vars.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/errors\" target=\"_blank\">Errors</a>",
+        "summary": "에러 문서 내 자동 재시도 조건, 응답 완료 후 연결 끊김 처리, 임시 디렉토리 권한 오류 및 MCP 도구 연결 확인 방법에 대한 설명이 구체화되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/977b437_errors.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/fast-mode\" target=\"_blank\">Fast Mode</a>",
+        "summary": "지원 종료된 Opus 4.8 모델 관련 내용이 문서에서 제거되었으며, 패스트 모드 설정 및 모델 전환 동작에 대한 설명이 갱신되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/977b437_fast-mode.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/feature-availability\" target=\"_blank\">Feature Availability</a>",
+        "summary": "Computer use 기능의 지원 플랜 및 가용성 정보가 업데이트되었으며, Fast mode에서 Claude Opus 4.8 관련 내용이 제거되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/977b437_feature-availability.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/glossary\" target=\"_blank\">Glossary</a>",
+        "summary": "Dispatch 용어 설명에 기능이 은퇴(retiring) 절차를 밟고 있다는 내용이 추가되어 서비스 상태 변화를 명확히 안내합니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/977b437_glossary.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/headless\" target=\"_blank\">Headless</a>",
+        "summary": "포크된 스킬 및 서브에이전트 메시지의 스트리밍 동작에 대한 설명이 보다 정확하게 수정되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/977b437_headless.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/hooks-guide\" target=\"_blank\">Hooks Guide</a>",
+        "summary": "훅 설정 시 도구별 인자 패턴 매칭 방법이 구체화되었고, ok: true 응답의 설명이 명확해졌습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/977b437_hooks-guide.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/hooks\" target=\"_blank\">Hooks</a>",
+        "summary": "hooks.md 문서의 필드 설명이 업데이트되어 'if' 필드의 패턴 허용 여부 안내가 개선되고 'ok' 응답 값의 동작 방식이 명확해졌습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/977b437_hooks.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/mcp\" target=\"_blank\">Mcp</a>",
+        "summary": "터미널에서 MCP 커넥터를 직접 추가하는 `--web` 명령어 사용법과 관련 메시지 대응 가이드가 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/977b437_mcp.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/model-config\" target=\"_blank\">Model Config</a>",
+        "summary": "Cowork 세션에 대한 서버 관리형 설정(allowlist) 적용 방식이 업데이트되었으며, 관련 제한 사항과 동작 방식에 대한 상세 설명이 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/977b437_model-config.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/permission-modes\" target=\"_blank\">Permission Modes</a>",
+        "summary": "자동 모드(Auto mode) 관련 변경사항으로, 연속 차단 시 2분 카운트다운 기능이 추가되고 토큰 사용량 관련 설명이 수정되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/977b437_permission-modes.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/platforms\" target=\"_blank\">Platforms</a>",
+        "summary": "CLI 플랫폼의 컴퓨터 사용 기능에 대한 구독 요금제 조건이 변경되었으며, Dispatch 기능이 공식적으로 폐기되면서 관련 내용이 문서에서 삭제되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/977b437_platforms.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/plugins__mods__events\" target=\"_blank\">Plugins__Mods__Events</a>",
+        "summary": "이벤트 및 레퍼런스 문서 링크들이 최신 type declarations 및 look-up 가이드 경로로 일괄 수정되었으며, skill.prompt 관련 상세 필드 설명이 보강되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/977b437_plugins__mods__events.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/plugins__mods__test\" target=\"_blank\">Plugins__Mods__Test</a>",
+        "summary": "플러그인 테스트 문서 내의 깨진 링크와 참조 경로들이 새로운 문서 구조에 맞게 대거 수정되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/977b437_plugins__mods__test.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/plugins__mods__troubleshoot\" target=\"_blank\">Plugins__Mods__Troubleshoot</a>",
+        "summary": "플러그인 및 모드 문서 개편에 따라 트러블슈팅 가이드 내 관련 API, 이벤트, 인터페이스 문서 링크들이 최신 경로로 갱신되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/977b437_plugins__mods__troubleshoot.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/remote-control\" target=\"_blank\">Remote Control</a>",
+        "summary": "Dispatch 기능이 은퇴함에 따라 관련 문서 내용과 표가 제거되었고, 알림 설정 및 다이얼로그 만료 관련 설명이 수정되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/977b437_remote-control.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/routines\" target=\"_blank\">Routines</a>",
+        "summary": "클라우드 예약 작업(구 routines)의 프리뷰 범위, 엔터프라이즈 플랜 가용성 및 조직 설정 요구사항에 대한 문서가 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/977b437_routines.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/security-guidance\" target=\"_blank\">Security Guidance</a>",
+        "summary": "SSH 세션 환경에서 Claude 데스크톱 앱 플러그인 설치 및 훅 동작 방식에 대한 상세한 보안 가이드와 주의사항이 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/977b437_security-guidance.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/server-managed-settings\" target=\"_blank\">Server Managed Settings</a>",
+        "summary": "클라우드 세션 및 Cowork에서의 모델 제한 동작 방식이 명확해졌으며, 스크립트를 통한 설정 복사를 지원하는 Managed Settings API 가이드가 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/977b437_server-managed-settings.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/tools-reference\" target=\"_blank\">Tools Reference</a>",
+        "summary": "ShareOnboardingGuide 도구의 권한 설정이 변경되고, 권한 규칙 및 사용자 질문 타임아웃 관련 설명이 간소화 및 정비되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/977b437_tools-reference.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/troubleshoot-install\" target=\"_blank\">Troubleshoot Install</a>",
+        "summary": "설치 디렉토리 생성 및 권한 확인 스크립트가 개선되어, 누락된 디렉토리를 자동 생성하고 세부 권한을 정확히 설정하도록 변경됨.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/977b437_troubleshoot-install.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/zero-data-retention\" target=\"_blank\">Zero Data Retention</a>",
+        "summary": "ZDR 예외 항목에 Claude Docs와 Claude Sheets가 추가되어 관련 데이터 보존 정책이 명확해졌습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/977b437_zero-data-retention.txt"
+      }
+    ]
+  },
+  {
     "date": "2026-11-30T15:07:53Z",
     "commit_hash": "9830e66",
     "entries": [
