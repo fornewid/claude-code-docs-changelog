@@ -87,7 +87,7 @@ Processes inside the WSL 2 utility VM aren't visible to Windows-side endpoint de
 
 ## Decide what to enforce
 
-Managed settings can lock down tools, sandbox execution, restrict MCP servers and plugin sources, and control which hooks run. Each row is a control surface with the setting keys that drive it.
+Managed settings can lock down tools, turn on sandboxing, restrict MCP servers and plugin sources, and control which hooks run. Each row is a control surface with the setting keys that drive it.
 
 | Control | What it does | Key settings |
 | :- | :- | :- |
@@ -183,7 +183,9 @@ To take an account off the allowed list and keep its link, select it under **All
 
 ## Set up usage visibility
 
-Choose monitoring based on what you need to report on. The dashboards, APIs, and spend controls differ between Claude for Teams or Enterprise plans and Claude Console organizations, so check the Availability column before you plan your reporting around a capability.
+Choose monitoring based on what you need to report on. The dashboards, APIs, and spend controls differ between Claude for Teams or Enterprise plans and Claude Console organizations.
+
+The following table shows what each monitoring capability gives you and where it's available:
 
 | Capability | What you get | Availability | Where to start |
 | :- | :- | :- | :- |

@@ -151,6 +151,26 @@ On Enterprise plans, claude.ai [doesn't apply an `availableModels` list from ser
 
 If you use a group's configuration to set where API requests go, that applies only to Claude Code, not to other tools that call the API.
 
+#### Restore an earlier version of a group configuration
+
+To see or restore an earlier version of a group configuration or the catch-all, use its version menu:
+
+**1. Open the configuration**
+
+In [**Organization settings > Claude Code > Managed settings**](https://claude.ai/admin-settings/claude-code), open the configuration and select the **Advanced** tab.
+
+**2. Choose a version**
+
+In the version menu beside `settings.json`, choose a version by when it was saved and who saved it, and read its settings. Someone who has left your organization shows as **Unknown organization member**.
+
+**3. Restore the version**
+
+Click **Restore this version**, which saves its settings as the newest version. Members who receive that configuration get the restored settings within about an hour, apart from the [keys that apply only at the next launch](#fetch-and-caching-behavior).
+
+To get settings from when the group used your organization-wide configuration, open the [organization-wide configuration](https://claude.ai/admin-settings/claude-code/managed-settings/org-wide). If you need an older version, choose it from that page's version menu. Then copy the settings into the group's configuration. If you click **Restore this version** on the organization-wide page, you change the organization-wide configuration.
+
+You can't restore a group configuration or the catch-all after you delete it, so copy its settings first. Before you remove a secret from a configuration, see what [stays in earlier versions](#security-considerations).
+
 #### Copy a setting into group configurations from a script
 
 To copy a setting into every group configuration and the catch-all from a script, use the [Claude Code Managed Settings API](https://platform.claude.com/docs/en/api/beta/organization/claude_code/managed_settings), which is in beta. Only the Primary Owner can create the [Admin API key](https://platform.claude.com/docs/en/manage-claude/admin-api-keys#create-a-key-for-a-claude-enterprise-organization) it requires. Send each configuration's full settings in its own request, including the copied setting, because the API replaces the stored settings.
@@ -298,7 +318,7 @@ To debug delivery issues, run `claude --debug-file <path>` and search the log fo
 
 By default, if the remote settings fetch fails at startup, the CLI continues on unexpired cached settings, with [exceptions](#fetch-and-caching-behavior). The [values Claude Code withholds](#fetch-and-caching-behavior) stay withheld until a fetch succeeds.
 
-If the fetch fails with expired or no cached settings, a developer on a saved Team or Enterprise claude.ai login [usually can't start a session](#fetch-and-caching-behavior). A session that does start can run without server-managed settings and still applies any [endpoint-managed settings](https://code.claude.com/docs/en/managed-settings.md#delivery-mechanisms) on the device. To stop clients from starting on cached or absent server-managed settings, set `forceRemoteSettingsRefresh: true` in your managed settings.
+If the fetch fails with expired or no cached settings, a developer on a saved Team or Enterprise claude.ai login [usually can't start a session](#fetch-and-caching-behavior). A session that does start can run without server-managed settings and still applies any [endpoint-managed settings](https://code.claude.com/docs/en/managed-settings.md#delivery-mechanisms) on the device. To stop clients from starting on cached or absent server-managed settings, set `forceRemoteSettingsRefresh: true` in endpoint-managed settings.
 
 Clients signed in through a [Claude apps gateway](#platform-availability) wait for the startup fetch whether or not you set this, and handle a failed fetch as follows:
 
@@ -372,9 +392,9 @@ Claude Code can't always show the dialog. Each case below says which settings ap
 * **`claude install` or `claude update`**: Claude Code doesn't show the dialog during either command. The command runs with the last-approved settings, and the dialog appears in your next interactive session. If Claude Code waits for the settings fetch at startup, such as with [`forceRemoteSettingsRefresh`](#enforce-fail-closed-startup) set or on a [Claude apps gateway](https://code.claude.com/docs/en/claude-apps-gateway) deployment, it shows the dialog during the command instead, and an install run from a pipe fails; see [`Raw mode is not supported` during install](https://code.claude.com/docs/en/troubleshoot-install#raw-mode-is-not-supported-during-install). Before v2.1.246, Claude Code tried to show the dialog during these commands too.
 * **A `claude plugin` command that prints to a terminal but can't read from the keyboard**: when Claude Code doesn't wait for the settings fetch at startup, the command doesn't apply the delivered settings. Without [cached settings](#fetch-and-caching-behavior), a command that changes your plugins or marketplaces [stops with an error](https://code.claude.com/docs/en/errors.md#managed-settings-need-your-approval). With cached settings, it runs with the last-approved settings. The dialog appears when you next run `claude` in a terminal.
 
-  The command can't read from the keyboard when you pipe or redirect its input and, on macOS and Linux, it also can't open `/dev/tty`. If you pipe or redirect its output too, the run is non-interactive instead, and the delivered settings apply for that run only.
+  The command can't read from the keyboard when you pipe or redirect its input on Windows, or on macOS and Linux when it also can't open `/dev/tty`. If you pipe or redirect its output too, the run is non-interactive instead, and the delivered settings apply for that run.
 * **An error closes the dialog before you answer**: Claude Code doesn't apply the delivered settings and keeps the last-approved settings. It shows the dialog again in the next session that can show it.
-* **A non-interactive run**, such as `claude -p`, an Agent SDK session, or a session in the VS Code extension's chat panel or the desktop app's Code tab: Claude Code can't show the dialog. When the delivered settings would require approval, they apply for that run only.
+* **A non-interactive run**, such as `claude -p`, an Agent SDK session, or a session in the VS Code extension's chat panel or the desktop app's Code tab: Claude Code can't show the dialog. When the delivered settings would require approval, they apply for that run.
 
   Claude Code doesn't record the settings as approved or write them to the [local cache](#fetch-and-caching-behavior), and the next interactive session shows the dialog. Until a user approves in an interactive session, each non-interactive run fetches the settings again at startup.
 
@@ -454,6 +474,10 @@ Server-managed settings provide centralized policy enforcement, but they operate
 To log edits to local settings files, including `managed-settings.json`, use [`ConfigChange` hooks](https://code.claude.com/docs/en/hooks#configchange). Claude Code doesn't run them when server-managed settings arrive or refresh, or when an MDM profile or registry policy changes, and a hook can't block a `policy_settings` change.
 
 To restrict which organizations your users can access with credentials the client supplies, see [Enforce network-level access control with Tenant Restrictions](https://support.claude.com/en/articles/13198485-enforce-network-level-access-control-with-tenant-restrictions) in the Claude Help Center. For stronger enforcement guarantees, use [endpoint-managed settings](https://code.claude.com/docs/en/managed-settings.md#delivery-mechanisms) on devices enrolled in an MDM solution.
+
+> [!WARNING]
+>
+> When you remove a secret from a server-managed configuration, the secret stays in that configuration's earlier versions. Rotate it as well.
 
 ## See also
 
