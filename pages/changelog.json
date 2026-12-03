@@ -1,5 +1,326 @@
 [
   {
+    "date": "2026-12-03T15:09:19Z",
+    "commit_hash": "0bcb848",
+    "entries": [
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/agent-sdk__mcp\" target=\"_blank\">Agent Sdk__Mcp</a>",
+        "summary": "MCP 서버 연결 타이밍과 첫 턴 대기 시간에 대한 문서가 개편되어, 서버 유형별 대기 시간 표와 설정 방법이 명확하게 정리되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/0bcb848_agent-sdk__mcp.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/agent-sdk__permissions\" target=\"_blank\">Agent Sdk__Permissions</a>",
+        "summary": "rm 및 rmdir 임계 경로 제거에 대한 콜백 처리 방식과 권한 모드별 동작 설명이 간소화되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/0bcb848_agent-sdk__permissions.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/agent-sdk__python\" target=\"_blank\">Agent Sdk__Python</a>",
+        "summary": "컨텍스트 사용량 응답 구조, PDF 도구 출력 디렉토리, 샌드박스 허용 도메인 및 권한 폴백 동작에 대한 설명이 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/0bcb848_agent-sdk__python.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/agent-sdk__session-storage\" target=\"_blank\">Agent Sdk__Session Storage</a>",
+        "summary": "장기 토큰(long-lived token) 인증 방식 설명에서 claude.ai 커넥터 사용 불가 관련 제약 사항 문구가 삭제되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/0bcb848_agent-sdk__session-storage.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/agent-sdk__subagents\" target=\"_blank\">Agent Sdk__Subagents</a>",
+        "summary": "서브에이전트가 백그라운드에서 실행될 때 Claude가 대기하도록 만드는 방법(프롬프트 또는 정의 설정)에 대한 설명이 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/0bcb848_agent-sdk__subagents.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/agent-teams\" target=\"_blank\">Agent Teams</a>",
+        "summary": "세션 종료 시 팀 설정 디렉토리 삭제 조건이 명확해졌고, 고아 tmux 세션을 안전하게 식별하고 종료하는 구체적인 가이드가 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/0bcb848_agent-teams.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/agent-view\" target=\"_blank\">Agent View</a>",
+        "summary": "백그라운드 세션 전환 및 MCP 명령어 사용법 관련 문서가 간소화되고 리눅스 환경의 데스크톱 명령어 제약 사항이 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/0bcb848_agent-view.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/amazon-bedrock\" target=\"_blank\">Amazon Bedrock</a>",
+        "summary": "Amazon Bedrock 문서의 모델 가용성 오류 및 Mantle 게이트웨이 오류 해결 방법 설명이 구체화되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/0bcb848_amazon-bedrock.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/approvals-policy\" target=\"_blank\">Approvals Policy</a>",
+        "summary": "승인 정책 문서(approvals-policy.md)의 규칙, 판정 조건, 재사용 규칙 및 예외 처리 관련 설명이 보다 명확하게 수정되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/0bcb848_approvals-policy.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/approvals-pull-requests\" target=\"_blank\">Approvals Pull Requests</a>",
+        "summary": "포크 PR 및 외부 기여자 PR에 대한 메인테이너 승인 및 커밋 보증(vouch) 규칙과 명령어 설명이 명확하게 개선되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/0bcb848_approvals-pull-requests.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/changelog\" target=\"_blank\">Changelog</a>",
+        "summary": "원격 MCP 서버 추가, 자동완성 기능 확장, 클라우드 세션 플러그인 지원 등 다양한 신기능과 다수의 버그 수정이 포함된 버전 2.1.335가 릴리즈되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/0bcb848_changelog.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/channels-reference\" target=\"_blank\">Channels Reference</a>",
+        "summary": "채널 세션 시작 시 표시되는 다이얼로그 안내가 상세화되고, 테스트 이벤트 전송 단계가 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/0bcb848_channels-reference.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/claude-code-on-the-web\" target=\"_blank\">Claude Code On The Web</a>",
+        "summary": "클라우드 세션에서 로컬 컴퓨터의 파일과 도구를 활용할 수 있는 기능(Claude Desktop 연동)이 새롭게 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/0bcb848_claude-code-on-the-web.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/cloud-environments\" target=\"_blank\">Cloud Environments</a>",
+        "summary": "클라우드 환경 문서의 권한 설명 및 환경 보관(Archive) 관련 안내가 최신 UI와 정책에 맞게 개정되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/0bcb848_cloud-environments.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/code-mode\" target=\"_blank\">Code Mode</a>",
+        "summary": "코드 모드 문서에 Grep 및 Glob 도구의 파일 검색 확인 방법이 추가되고, 권한 및 훅 관련 설명이 보완되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/0bcb848_code-mode.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/desktop-ios-simulator\" target=\"_blank\">Desktop Ios Simulator</a>",
+        "summary": "데스크톱 iOS 시뮬레이터 문서 내 UI 조작 방법, Xcode 버전별 관리 방식, 시뮬레이터 자동 종료 조건 등이 최신 버전 기준으로 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/0bcb848_desktop-ios-simulator.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/desktop\" target=\"_blank\">Desktop</a>",
+        "summary": "데스크톱 앱 문서가 업데이트되어 클라우드 세션 권한, 외부 사이트 승인 옵션, CLAUDE.md 및 메모리 편집 기능 등이 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/0bcb848_desktop.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/env-vars\" target=\"_blank\">Env Vars</a>",
+        "summary": "새로운 환경 변수(CLAUDE_CODE_WEBFETCH_SILENCE_MS)가 추가되고 기존 문서의 설명이 일부 수정되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/0bcb848_env-vars.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/google-vertex-ai\" target=\"_blank\">Google Vertex Ai</a>",
+        "summary": "모델 사용 불가 시 발생하는 조건과 세션 모델 변경 방법(`-s`)에 대한 설명이 보다 구체화 및 세분화되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/0bcb848_google-vertex-ai.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/headless\" target=\"_blank\">Headless</a>",
+        "summary": "헤드리스 모드(--bare) 설명에서 누락된 플러그인 언급이 제거되고, 세션 자동 압축(auto-compact) 설정에 대한 새로운 안내가 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/0bcb848_headless.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/hooks-guide\" target=\"_blank\">Hooks Guide</a>",
+        "summary": "훅 오류 메시지 예시와 성공 및 비차단 오류(Non-blocking error) 확인 방법에 대한 설명이 구체적으로 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/0bcb848_hooks-guide.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/how-claude-code-works\" target=\"_blank\">How Claude Code Works</a>",
+        "summary": "Accept edits 권한 모드의 동작 설명이 클라우드 세션 여부와 읽기 전용 여부에 따른 조건으로 수정되어 명확해졌습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/0bcb848_how-claude-code-works.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/interactive-mode\" target=\"_blank\">Interactive Mode</a>",
+        "summary": "사용량 제한 도달 시 작업을 잠시 연장하여 마무리할 수 있는 wrap-up 기능과 관련 UI 안내가 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/0bcb848_interactive-mode.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/llm-gateway-connect\" target=\"_blank\">Llm Gateway Connect</a>",
+        "summary": "LLM 게이트웨이 인증 방식 설명이 갱신되었으며, VS Code 등 각 인터페이스별 환경변수 및 설정 가이드가 명확하게 개선되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/0bcb848_llm-gateway-connect.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/managed-mcp\" target=\"_blank\">Managed Mcp</a>",
+        "summary": "managed-mcp.json 배포 시 로드되는 MCP 서버의 예외 범위가 확장되고, 셀프 호스팅 러너 환경에서의 동작 및 설정 기본값 설명이 구체화되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/0bcb848_managed-mcp.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/managed-settings\" target=\"_blank\">Managed Settings</a>",
+        "summary": "관리형 설정 문서가 개정되어 메커니즘 표, MCP 차단 동작, 설정 병합 규칙 및 개발자가 변경 가능한 설정에 대한 상세한 표가 추가 및 수정되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/0bcb848_managed-settings.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/model-config\" target=\"_blank\">Model Config</a>",
+        "summary": "모델 설정 문서가 업데이트되어 은퇴 예정 모델 경고 섹션이 신설되고 가용성 폴백 및 허용 목록 관련 설명이 보완되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/0bcb848_model-config.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/permissions\" target=\"_blank\">Permissions</a>",
+        "summary": "입출력 리디렉션, 패턴 매칭 깊이, IDE 컨텍스트 및 원격 제어 세션에 대한 권한 규칙 설명이 더 명확하게 보완되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/0bcb848_permissions.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/plugin-evals\" target=\"_blank\">Plugin Evals</a>",
+        "summary": "plugin-evals 문서의 환경 격리 및 설정 로드 관련 제약 사항 설명이 가독성 높게 개조식으로 분리 및 정리되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/0bcb848_plugin-evals.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/plugins__cli-reference\" target=\"_blank\">Plugins__Cli Reference</a>",
+        "summary": "CLI 참조 문서에 플러그인 MCP 서버 네임스페이스와 조직 요구 사항 필드가 추가되어 관리 및 호환성이 향상되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/0bcb848_plugins__cli-reference.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/plugins__mods__reference\" target=\"_blank\">Plugins__Mods__Reference</a>",
+        "summary": "ui.key 훅의 결합 실행 시간에 대한 제한(50밀리초) 및 요구 버전 정보가 새롭게 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/0bcb848_plugins__mods__reference.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/plugins__publish\" target=\"_blank\">Plugins__Publish</a>",
+        "summary": "공식 마켓플레이스 관련 파트너 연락처 안내 문구가 삭제되어 제출 프로세스의 안내 방식이 변경되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/0bcb848_plugins__publish.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/plugins__security\" target=\"_blank\">Plugins__Security</a>",
+        "summary": "플러그인 제거 후 실행 중인 세션을 재시작해야 함을 명시하여 보안 관련 안내가 더 정확해졌습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/0bcb848_plugins__security.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/plugins__troubleshooting\" target=\"_blank\">Plugins__Troubleshooting</a>",
+        "summary": "플러그인 트러블슈팅 문서에서 훅 및 MCP 서버 오류 관련 설명과 에러 메시지가 더 명확하게 가독성 좋게 수정되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/0bcb848_plugins__troubleshooting.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/remote-control\" target=\"_blank\">Remote Control</a>",
+        "summary": "원격 제어 문서의 작업공간 신뢰, 세션 생성 모드(--spawn), 재연결 후 세션 아카이브 관련 설명이 최신 동작에 맞게 수정되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/0bcb848_remote-control.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/security\" target=\"_blank\">Security</a>",
+        "summary": "보안 문서 내 수동 모드의 파일 읽기/쓰기 예외 사항과 Accept Edits 모드의 클라우드 세션 권한 관련 설명이 명확하게 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/0bcb848_security.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/self-hosted-environments-deploy\" target=\"_blank\">Self Hosted Environments Deploy</a>",
+        "summary": "Bitbucket Cloud SSH 클론 설정 방법이 추가되고, 커밋 메시지의 세션 URL 트레일러 관련 안내가 노트 형식으로 변경되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/0bcb848_self-hosted-environments-deploy.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/self-hosted-environments-reference\" target=\"_blank\">Self Hosted Environments Reference</a>",
+        "summary": "Bitbucket Cloud 전용 Git URL 재작성 문서 링크가 추가되었고, 세션 종료 카운터 및 훅 관련 설명이 간결하게 수정되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/0bcb848_self-hosted-environments-reference.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/server-managed-settings\" target=\"_blank\">Server Managed Settings</a>",
+        "summary": "서버 관리형 설정의 이전 버전 복원 기능, 강제 새로고침 설정 방법, 그리고 보안 경고 문구가 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/0bcb848_server-managed-settings.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/sessions\" target=\"_blank\">Sessions</a>",
+        "summary": "세션 재개 시 플랜 모드가 복원되지 않는 원인에 대한 안내 문구가 가독성 높은 목록 형태로 개편되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/0bcb848_sessions.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/settings-reference\" target=\"_blank\">Settings Reference</a>",
+        "summary": "새로운 설정 옵션(disableWindowsBashCommandSplit)이 추가되었고, 모델 정확도 설정, 노력 수준(effortLevel), 권한 우회 및 샌드박스 관련 문서가 최신 기능에 맞게 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/0bcb848_settings-reference.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/settings\" target=\"_blank\">Settings</a>",
+        "summary": "설정 소스 확인 방법, 우선순위 규칙 및 클라우드 환경에서의 설정 적용 방식 등 관련 문서 내용이 명확하게 개선되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/0bcb848_settings.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/skills\" target=\"_blank\">Skills</a>",
+        "summary": "skills.md 문서가 업데이트되어 새로운 감사 기능(`harness-audit`) 추가, 샌드박스 활성화 시 중첩 스킬 로드 제한 노트, 클라우드 세션 및 동기화된 스킬의 동작 방식이 명확히 수정되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/0bcb848_skills.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/vs-code\" target=\"_blank\">Vs Code</a>",
+        "summary": "콘솔 계정 연동, Mermaid 다이어그램 렌더링, 새로운 UI 테마 설정 등 VS Code 확장 프로그램의 기능 및 설정 옵션이 추가·변경되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/0bcb848_vs-code.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/web-quickstart\" target=\"_blank\">Web Quickstart</a>",
+        "summary": "Accept edits 권한 모드의 설명이 셸 명령어 실행 및 파일 편집 허용 범위에 맞게 구체적으로 수정되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/0bcb848_web-quickstart.txt"
+      }
+    ]
+  },
+  {
     "date": "2026-12-02T15:08:46Z",
     "commit_hash": "841c263",
     "entries": [
