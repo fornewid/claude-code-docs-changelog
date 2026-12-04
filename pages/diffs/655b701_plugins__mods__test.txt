@@ -1,0 +1,39 @@
+diff --git a/docs/plugins__mods__test.md b/docs/plugins__mods__test.md
+index 1ae2278..55a9738 100644
+--- a/docs/plugins__mods__test.md
++++ b/docs/plugins__mods__test.md
+@@ -180,7 +180,7 @@ This table lists the ones mods use most. The first column is the call your mod m
+ | `session.start` | `() => ({ cwd: '/work' })` |
+ | `turn.start` | `($, e) => ({ turnId: e.turnId })` |
+ | `tool.call` | `() => ({ result: '...' })` |
+-| `turn.complete` | `() => ({ text: '' })`. Fire it with `$.turn.complete({ turnId, answer, durationMs, isAborted: false, usage: null })`. |
++| `turn.complete` | `() => ({ text: '' })`. Fire it with `$.turn.complete({ turnId: '...', reason: 'answer', answer: '...', durationMs: 0, isAborted: false })`. |
+ | `prompt.submit` | `($, e) => ({ text: e.text })` |
+ | `prompt.fill` | `() => ({ isFilled: true })` |
+ | `$.prompt.read` | `() => ({ value: { text: '...', cursor: 0 } })` |
+@@ -198,6 +198,25 @@ This table lists the ones mods use most. The first column is the call your mod m
+ 
+ When an `expect` fails inside a stub or hook that you passed to `on` as a plain function rather than an async generator, the test fails. The engine skips that hook, and the failure output names it, such as `in the test's store.set hook`.
+ 
++### Pass options to a test
++
++To give a test more time or set your mod's configuration, pass an object between the name and the body, as in `test(name, { timeoutMs, options }, body)`. The object takes these fields, plus the `plugins` array shown in [Test a policy mod](#test-a-mod-that-judges-other-mods):
++
++* **`timeoutMs`**: the test's timeout in milliseconds, 5000 by default. A test that runs longer fails with an error such as `timed out after 5000 ms`.
++* **`options`**: the [`userConfig`](https://code.claude.com/docs/en/plugins/components#user-configuration) values for the mod under test. Your mod's `register(on, options)` function receives them, with the manifest's defaults filled in for values you omit.
++
++This test is for a mod whose manifest declares a `greeting` value in `userConfig` and whose `/hello` command replies with it. The test sets `greeting` to `yo`, sets a 10-second timeout, and checks the reply:
++
++```typescript theme={null}
++import { expect, test } from 'claude-code/testing'
++
++test('greets with the configured word', { options: { greeting: 'yo' }, timeoutMs: 10000 }, async ($, on) => {
++  // The first call on $ loads your mod, so its register receives { greeting: 'yo' } plus the manifest's other defaults
++  const answer = await $.command.run({ command: 'hello', args: '' })
++  expect(answer.text).toBe('yo')
++})
++```
++
+ ## Test a timer
+ 
+ A mod that runs work on a timer needs a clock the test controls, so the test can move time forward instead of waiting. `const clock = mock.clock(on)` returns a mock clock that starts at `0` and moves only when your test moves it. To start at another time, pass it in milliseconds, as in `mock.clock(on, { now: 5000 })`. The clock has these methods:

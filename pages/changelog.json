@@ -1,5 +1,67 @@
 [
   {
+    "date": "2026-12-04T15:07:35Z",
+    "commit_hash": "655b701",
+    "entries": [
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/changelog\" target=\"_blank\">Changelog</a>",
+        "summary": "엔터프라이즈 관리 콘솔 설정 및 베이스 URL 지원 추가, 대용량 파일/Git 처리 성능 개선, 원격 제어 및 플러그인 관련 버그 다수 수정",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/655b701_changelog.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/claude-projects\" target=\"_blank\">Claude Projects</a>",
+        "summary": "클라우드 세션 및 채팅을 프로젝트로 이동하는 기능(Move to project)과 관련된 가이드가 추가되어 워크플로우가 개선되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/655b701_claude-projects.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/mcp\" target=\"_blank\">Mcp</a>",
+        "summary": "MCP 앱 툴 호출 예외 처리 조건이 추가되고, taskId 글자 수 제한이 128자에서 1,024자로 변경되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/655b701_mcp.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/plugins__mods__api\" target=\"_blank\">Plugins__Mods__Api</a>",
+        "summary": "비대화형 실행 시 종료 코드 설정을 위한 exitCode 필드와 파일 수정 시간을 반환하는 mtimeMs 필드가 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/655b701_plugins__mods__api.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/plugins__mods__events\" target=\"_blank\">Plugins__Mods__Events</a>",
+        "summary": "turn.complete 이벤트에 e.reason 속성(answer, aborted, refusal, error)이 추가되어 종료 원인 파악이 용이해졌습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/655b701_plugins__mods__events.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/plugins__mods__test\" target=\"_blank\">Plugins__Mods__Test</a>",
+        "summary": "모드 테스트 문서에 타임아웃 및 사용자 설정 옵션을 전달하는 방법이 추가되었으며, turn.complete 이벤트 호출 예시가 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/655b701_plugins__mods__test.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/statusline\" target=\"_blank\">Statusline</a>",
+        "summary": "context_window의 used_percentage 계산 방식 변경 및 관련 필드 설명이 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/655b701_statusline.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/vs-code\" target=\"_blank\">Vs Code</a>",
+        "summary": "세션 복원 방법 추가, 설정 설명 수정 및 프록시 환경에서의 음성 인식 오류 관련 트러블슈팅 가이드가 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/655b701_vs-code.txt"
+      }
+    ]
+  },
+  {
     "date": "2026-12-03T15:09:19Z",
     "commit_hash": "0bcb848",
     "entries": [
