@@ -1,5 +1,172 @@
 [
   {
+    "date": "2026-12-05T15:07:13Z",
+    "commit_hash": "afa47e4",
+    "entries": [
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/agent-sdk__observability\" target=\"_blank\">Agent Sdk__Observability</a>",
+        "summary": "OTEL 엔드포인트 URL이 보안 강화를 위해 HTTP에서 HTTPS로 변경되어 안전한 텔레메트리 데이터 전송을 지원합니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/afa47e4_agent-sdk__observability.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/agent-sdk__quickstart\" target=\"_blank\">Agent Sdk__Quickstart</a>",
+        "summary": "퀵스타트 예제에서 'Edit' 도구가 허용된 도구(allowed_tools) 목록에서 제외되어 예제 코드와 설명이 수정되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/afa47e4_agent-sdk__quickstart.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/agent-sdk__skills\" target=\"_blank\">Agent Sdk__Skills</a>",
+        "summary": "명령어 실행 방법 문구가 수정되었으며, 일치하지 않는 명령어 처리 방식의 변경 이력이 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/afa47e4_agent-sdk__skills.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/agent-sdk__user-input\" target=\"_blank\">Agent Sdk__User Input</a>",
+        "summary": "도구 사용 권한 검증 코드 예제에 사용자 입력(ask_user) 확인 로직이 추가되고 명령어 검사 조건이 개선되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/afa47e4_agent-sdk__user-input.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/agent-view\" target=\"_blank\">Agent View</a>",
+        "summary": "세션 권한 모드 설정 예시가 명확해지고, macOS 로컬 네트워크 권한 가이드가 간소화되었으며, 릴리스 노트가 가독성 있게 분할 정리되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/afa47e4_agent-view.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/approvals-github-rules\" target=\"_blank\">Approvals Github Rules</a>",
+        "summary": "observe 모드의 PR 병합 조건 및 머지 큐 관련 동작 설명이 구체화되어 병합 전 체크 재실행의 중요성이 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/afa47e4_approvals-github-rules.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/approvals-policy\" target=\"_blank\">Approvals Policy</a>",
+        "summary": "승인 정책 파일 결정 방식에 대한 설명이 명확하게 수정되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/afa47e4_approvals-policy.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/changelog\" target=\"_blank\">Changelog</a>",
+        "summary": "버전 2.1.337 업데이트로 터미널 플러그인 설치 기능이 추가되었고, 세션 관리, 백그라운드 작업, 인증, UI 렌더링 등 다양한 버그와 성능 문제가 대거 수정되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/afa47e4_changelog.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/channels-reference\" target=\"_blank\">Channels Reference</a>",
+        "summary": "로컬 웹서버 예제에 Host 및 Origin 헤더 검증 로직이 추가되어 보안이 강화되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/afa47e4_channels-reference.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/claude-apps-gateway-deploy\" target=\"_blank\">Claude Apps Gateway Deploy</a>",
+        "summary": "JWT 시크릿 키 순환(Rotation) 절차가 더 안전하고 단계적인 방식으로 상세하게 수정되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/afa47e4_claude-apps-gateway-deploy.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/computer-use\" target=\"_blank\">Computer Use</a>",
+        "summary": "Team 및 Enterprise 플랜에서 computer use 기능이 퍼블릭 베타로 지원되며, 관련 활성화 방법과 요구사항이 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/afa47e4_computer-use.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/desktop\" target=\"_blank\">Desktop</a>",
+        "summary": "Team 및 Enterprise 플랜의 Computer Use 기능 지원, 외부 브라우징 설정의 Cowork/Chat 확대 적용, macOS 백그라운드 실행 조건 변경 등이 반영되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/afa47e4_desktop.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/errors\" target=\"_blank\">Errors</a>",
+        "summary": "새로운 에러 메시지 및 환경 변수 처리 가이드가 추가되고 설정 및 인증 관련 안내 문구가 구체화되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/afa47e4_errors.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/feature-availability\" target=\"_blank\">Feature Availability</a>",
+        "summary": "Computer use 기능의 이용 가능 플랜 정보가 수정되었으며, 관련 권한 설정이 변경되어 접근성이 조정되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/afa47e4_feature-availability.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/headless\" target=\"_blank\">Headless</a>",
+        "summary": "bare 모드 보안 경고가 강조되고 백그라운드 작업 중단 조건 및 명령어 사용법이 명확히 수정되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/afa47e4_headless.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/hooks\" target=\"_blank\">Hooks</a>",
+        "summary": "ConfigChange 훅의 동작 방식이 변경되어 설정 변경 자체를 막는 대신 후속 리로드를 차단하도록 설명이 수정되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/afa47e4_hooks.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/managed-settings\" target=\"_blank\">Managed Settings</a>",
+        "summary": "새로운 설정 키인 allowedAdminConsoleOrgUUIDs와 브라우저 외부 네비게이션 제한 설정, 부분 적용 소스 상태 정보가 문서에 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/afa47e4_managed-settings.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/mcp\" target=\"_blank\">Mcp</a>",
+        "summary": "computer-use 활성화 가이드 링크가 추가되고, MCP 태스크 시작 조건에서 서버의 결정 권한에 대한 설명이 보완되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/afa47e4_mcp.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/platforms\" target=\"_blank\">Platforms</a>",
+        "summary": "Desktop 플랫폼의 컴퓨터 사용 기능 지원 요건 설명이 특정 구독 등급 나열에서 지원 플랜 기준으로 간소화되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/afa47e4_platforms.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/plugins__host-marketplace\" target=\"_blank\">Plugins__Host Marketplace</a>",
+        "summary": "플러그인 이름 변경 시 발생하는 캐시 오류 해결을 위해 수동 재설치 안내 대신 `/reload-plugins` 명령어 실행으로 가이드가 변경되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/afa47e4_plugins__host-marketplace.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/plugins__mods__api\" target=\"_blank\">Plugins__Mods__Api</a>",
+        "summary": "$.ui.log 설명이 수정되었고, 양방향 프로세스 제어를 위한 $.process.open API가 추가되어 모드 개발의 유연성이 향상되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/afa47e4_plugins__mods__api.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/settings-reference\" target=\"_blank\">Settings Reference</a>",
+        "summary": "기업용 Admin Console 설정 제어를 위한 `allowedAdminConsoleOrgUUIDs` 설정 항목이 추가되었고, 관련 브라우저 및 로그인 보안 설정 설명이 갱신되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/afa47e4_settings-reference.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/skills\" target=\"_blank\">Skills</a>",
+        "summary": "skills.md 문서 내 allowed-tools 권한 부여 동작 및 제한 사항에 대한 설명이 보다 명확하게 정리되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/afa47e4_skills.txt"
+      }
+    ]
+  },
+  {
     "date": "2026-12-04T15:07:35Z",
     "commit_hash": "655b701",
     "entries": [
