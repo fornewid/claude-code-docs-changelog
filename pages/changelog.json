@@ -1,5 +1,81 @@
 [
   {
+    "date": "2026-12-06T15:06:47Z",
+    "commit_hash": "912dd58",
+    "entries": [
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/agent-sdk__python\" target=\"_blank\">Agent Sdk__Python</a>",
+        "summary": "쉘 명령어 실행 시간 측정을 위한 duration_ms 필드 안내가 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/912dd58_agent-sdk__python.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/agent-sdk__typescript\" target=\"_blank\">Agent Sdk__Typescript</a>",
+        "summary": "Agent SDK v0.3.337 및 v0.3.334 업데이트 반영: auto_mode_unchecked 필드, McpServerProvenance의 built_in, SDKTaskNotificationMessage의 duration_ms 및 이유 확장 등 주요 타입과 필드가 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/912dd58_agent-sdk__typescript.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/agent-view\" target=\"_blank\">Agent View</a>",
+        "summary": "v2.1.337 업데이트를 통해 프롬프트 초기화 후 화살표 키 한 번으로 에이전트 뷰를 바로 열 수 있도록 동작이 간소화되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/912dd58_agent-view.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/env-vars\" target=\"_blank\">Env Vars</a>",
+        "summary": "손상된 스트림 응답 및 확인되지 않은 작업 오류를 제어하는 새로운 환경 변수(CLAUDE_CODE_DISABLE_STREAM_DAMAGE_CHECK 등)가 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/912dd58_env-vars.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/errors\" target=\"_blank\">Errors</a>",
+        "summary": "오류 메시지 문서에 자동 모드, 원격 제어, 컴퓨터 사용 및 클라우드 세션 관련 새로운 에러 케이스와 해결 방법이 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/912dd58_errors.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/github-enterprise-server\" target=\"_blank\">Github Enterprise Server</a>",
+        "summary": "GitHub Enterprise Server 연동을 위한 앱 권한과 웹훅 이벤트 목록이 확장되었고, 기존 앱 업데이트 방법이 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/912dd58_github-enterprise-server.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/network-config\" target=\"_blank\">Network Config</a>",
+        "summary": "네트워크 허용 목록에 api.github.com이 추가되어 PR 리뷰 상태 및 저장소 가시성 확인 기능을 지원합니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/912dd58_network-config.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/self-hosted-environments-configuration\" target=\"_blank\">Self Hosted Environments Configuration</a>",
+        "summary": "세션 준비 상태 메트릭 수집을 위한 새로운 환경 변수 `CLAUDE_RUNNER_REPORT_READY_IDLE` 문서가 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/912dd58_self-hosted-environments-configuration.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/self-hosted-environments-reference\" target=\"_blank\">Self Hosted Environments Reference</a>",
+        "summary": "v2.1.337 이상 버전에서 실행 대기 중인 세션 관리 방식과 관련된 시작 타임아웃 동작, 새로운 환경 변수 및 Prometheus 메트릭이 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/912dd58_self-hosted-environments-reference.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/settings-reference\" target=\"_blank\">Settings Reference</a>",
+        "summary": "설정 파일에서 무시되는 환경 변수 목록에 새로운 변수(CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR)가 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/912dd58_settings-reference.txt"
+      }
+    ]
+  },
+  {
     "date": "2026-12-05T15:07:13Z",
     "commit_hash": "afa47e4",
     "entries": [
