@@ -85,7 +85,7 @@ Find your case, take the step in its row, then run `/ship` again.
 | `For a public repository /ship doesn't commit anything for you` | Commit your work yourself, on a branch other than the default branch |
 | `By its name, this file may hold secrets` or `By their names, these files may hold secrets`, for a changed file such as `.env` or `password.txt` | If it holds no secret, commit your work yourself, on a branch other than the default branch. Otherwise, set it aside, for example with `git stash push -u -- <file>` in your shell |
 | The message names empty files that you didn't create, such as `.bashrc` or `.gitconfig` | On Linux and WSL2, the [sandbox](https://code.claude.com/docs/en/sandboxing.md) keeps empty files in your checkout while a sandboxed command runs. The sandbox needs them until the command ends, so don't stash, commit, or delete them before then. Stop the command, for example from [`/tasks`](https://code.claude.com/docs/en/commands#all-commands), or wait for it to end, and the sandbox removes them. If they stay after every sandboxed command has ended, [remove the leftover files](https://code.claude.com/docs/en/errors.md#stale-sandbox-mask-files-left-by-a-killed-session) |
-| You changed a file that configures git, CI, or a coding agent, such as `.gitignore`, `CLAUDE.md`, or anything under `.github/` | Commit your work yourself, on a branch other than the default branch |
+| `Your work changes files that can run code or set rules elsewhere`, for a file that configures git, CI, or a coding agent, such as `.gitignore` | Commit your work yourself, on a branch other than the default branch |
 
 ### Branches that /ship can't commit to or push
 
@@ -141,7 +141,7 @@ Some settings of the session keep a watch from starting:
 | Cause | What to do |
 | :- | :- |
 | The session is in `bypassPermissions` mode | Press `Shift+Tab` to switch to a permission mode other than plan mode |
-| [Remote Control](https://code.claude.com/docs/en/remote-control.md) is on | Run `/rc`, then select **Disconnect this session** |
+| [Remote Control](https://code.claude.com/docs/en/remote-control.md) is on, in versions before v2.1.333 | Run `/rc`, then select the **Disconnect this session** option |
 | `this session runs in the background` | Open a new terminal in the checkout that holds the branch, run `claude`, and type `/steward` there |
 | A message about an entry `on your PATH`, such as `entry 2 of 9 on your PATH is empty (a stray colon)` | Take the entry out of `PATH`, or write it as a full path, in your shell's profile and in any `env` block of your Claude Code settings that sets `PATH`. Quit Claude Code, start it again from a new terminal, then type `/steward` |
 | `your PATH has a relative or empty entry` | Before v2.1.331, `/ship` with no pull request number reviews your change, and doesn't commit, push, or look for a pull request. Take the empty or relative entry out of `PATH`, such as a trailing `:`, or `;` on Windows. Start `claude` again, then run `/ship` |
@@ -177,7 +177,7 @@ Each reason in this table can follow "because" in the `Stopped watching` line:
 | Reason | What happened |
 | :- | :- |
 | `the watch was cancelled`, or `its check-in was cancelled` | You pressed `Esc` or `Ctrl+C` at the prompt or while Claude was working, or stopped the task in `/tasks`. Claude's messages call its work on the pull request a check-in. An `Esc` that closes the `/tasks` list leaves a watch running |
-| `the watch couldn't go on` | Claude's reply may give the cause. One cause is that the pull request's branch is no longer checked out. Check it out in the folder where you started, then start the watch again |
+| `the watch couldn't go on` | Type the command that the line gives. If the watch doesn't start, Claude says why |
 | `a watch doesn't carry over when a session is resumed` | The process that ran the watch has ended, for example because you closed the terminal. Running `claude --continue` in your shell brings back the conversation without the watch |
 | `you moved to another session` | `/clear`, `/resume`, or `/branch` can do that |
 | `another loop took its place`, or `its check-ins were replaced` | You started a `/loop` |
@@ -228,6 +228,7 @@ Start here when `/ship` ran, and something on GitHub or in your repository surpr
 | The pull request's title, or the commit message, is a line such as `Update greet.py and 1 more` | `/ship` falls back to that line when Claude can't write one from the session's conversation, for example in a session where you didn't discuss the change. Edit the title and description on GitHub. Next time, run `/ship` in the session where you made the change, or commit your work yourself first, on a branch other than the default branch |
 | Claude pushed commits or answered a reviewer before you saw them | In auto mode, or where your rules or the sandbox allow a command, a watch works that way. See [Ask Claude to check with you first](https://code.claude.com/docs/en/ship-command.md#ask-claude-to-check-with-you-first) |
 | New uncommitted changes didn't reach the open pull request | See [Your pull request is already open](#your-pull-request-is-already-open) |
+| `Not in the commit:`, followed by a file such as `CLAUDE.md` or a GitHub Actions workflow | To add the file to the pull request, commit it on the pull request's branch once the pull request is open. Then [run `git push origin <branch>`](https://code.claude.com/docs/en/ship-command#keep-working-while-a-watch-runs) in your shell |
 | `git pull` or `git push` asks for an upstream branch | `/ship` sets no upstream. Name the remote and branch, as in `git push origin <branch>`. Setting an upstream changes git's settings, which [ends a running watch](https://code.claude.com/docs/en/ship-command.md#keep-working-while-a-watch-runs) |
 
 ## A custom /ship or /steward command stopped loading
@@ -236,7 +237,7 @@ These messages are about a custom skill or command. Its name is one that the bui
 
 | Message | What to do |
 | :- | :- |
-| `Not loaded: a custom /ship` or `Not loaded: custom /ship, /steward` | Rename it, then restart Claude Code |
+| `Not loaded: your /ship`, `Not loaded: a custom /ship`, or `Not loaded: custom /ship, /steward` | Rename the custom skill or command, then restart Claude Code |
 | `Nothing started. A custom /ship isn't loaded`, or the same for `/steward` | To run the built-in command, type the same line again. To run the custom one, rename it, then restart Claude Code |
 
 Leave a repository's `.claude/skills/steward/SKILL.md` as it is, because PR Steward and the watch read it as instructions. Neither message counts that file, so one that names `/steward` is about another skill or command.
