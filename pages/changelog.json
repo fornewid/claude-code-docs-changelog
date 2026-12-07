@@ -1,5 +1,109 @@
 [
   {
+    "date": "2026-12-07T15:07:41Z",
+    "commit_hash": "460cf77",
+    "entries": [
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/code-mode\" target=\"_blank\">Code Mode</a>",
+        "summary": "Code 모드 제한 사항에 커넥터 관련 파일 전송 제약 조건이 추가되어 사용 시 주의가 필요합니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/460cf77_code-mode.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/computer-use\" target=\"_blank\">Computer Use</a>",
+        "summary": "CLI 환경의 컴퓨터 사용 기능에 macOS 14 이상 버전 요구 사항이 추가되어 시스템 호환성 가이드가 명확해졌습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/460cf77_computer-use.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/desktop\" target=\"_blank\">Desktop</a>",
+        "summary": "Claude Code CLI와 Desktop 간의 설정, 메모리 공유 및 WSL 환경에서의 노트 분리 동작에 대한 설명이 상세히 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/460cf77_desktop.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/env-vars\" target=\"_blank\">Env Vars</a>",
+        "summary": "CLAUDE_CODE_CHILD_SESSION 및 FORCE_SESSION_PERSISTENCE 환경 변수 문서 설명이 간소화되었고, 가져오기 기능 비활성화 시 제한 사항에 파일 전송 항목이 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/460cf77_env-vars.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/errors\" target=\"_blank\">Errors</a>",
+        "summary": "커넥터 파일 전송 오류 메시지 추가, 세션 유지보수 및 자식 세션 관련 안내 문구가 최신 기능에 맞춰 개정되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/460cf77_errors.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/mcp\" target=\"_blank\">Mcp</a>",
+        "summary": "커넥터로 로컬 파일을 전송하는 기능(베타)이 추가되어 요구사항, 승인 절차 및 관련 설정 방법이 문서에 반영되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/460cf77_mcp.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/permission-modes\" target=\"_blank\">Permission Modes</a>",
+        "summary": "Google Drive, Gmail, Microsoft 365 외의 커넥터로 향하는 첫 번째 파일 전송 시 권한 프롬프트가 표시되도록 보안 규칙이 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/460cf77_permission-modes.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/plugins__mods__overview\" target=\"_blank\">Plugins__Mods__Overview</a>",
+        "summary": "Claude Code v2.1.333 업데이트에 따른 내장 모드 및 보안 가드 확인 방법이 UI 탭 변경 사항을 반영하여 갱신되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/460cf77_plugins__mods__overview.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/plugins__mods__reference\" target=\"_blank\">Plugins__Mods__Reference</a>",
+        "summary": "VS Code의 CommandOutput 지원 정보가 추가되고, 모드 메서드 호출 타임아웃 규정이 더 명확하게 수정되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/460cf77_plugins__mods__reference.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/sessions\" target=\"_blank\">Sessions</a>",
+        "summary": "중첩 세션의 동작 방식과 이를 재개하거나 세션 피커에 표시하기 위한 새로운 명령어 및 환경 변수 설정 방법이 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/460cf77_sessions.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/ship-command-troubleshooting\" target=\"_blank\">Ship Command Troubleshooting</a>",
+        "summary": "/ship 명령어 트러블슈팅 문서의 에러 메시지 및 대응 가이드가 최신 소프트웨어 동작에 맞게 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/460cf77_ship-command-troubleshooting.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/ship-command\" target=\"_blank\">Ship Command</a>",
+        "summary": "/ship 명령어의 권한 규칙 및 감시 모드 동작 방식이 업데이트되었으며, 관련 동작 조건과 v2.1.333 요구 사항이 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/460cf77_ship-command.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/skills\" target=\"_blank\">Skills</a>",
+        "summary": "VS Code 확장 프로그램의 채팅 패널 환경이 백그라운드 태스크 대기 조건에 추가되어 관련 동작 명세가 구체화되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/460cf77_skills.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/vs-code\" target=\"_blank\">Vs Code</a>",
+        "summary": "VS Code 문서 내의 'Web' 탭 명칭이 'Cloud' 탭으로 변경되었으며, 프록시 환경에서의 트러블슈팅 및 에러 메시지 관련 안내가 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/460cf77_vs-code.txt"
+      }
+    ]
+  },
+  {
     "date": "2026-12-06T15:06:47Z",
     "commit_hash": "912dd58",
     "entries": [
