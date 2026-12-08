@@ -119,9 +119,7 @@ There is no setting to change the target size. If on-screen text or controls are
 
 ### Stop at any time
 
-The first time Claude uses your computer in each turn, a macOS notification appears: "Claude is using your computer · press Esc to stop." Press `Esc` anywhere to abort the current action immediately, or press `Ctrl+C` in the terminal. Either way, Claude stops, unhides your apps, and returns control to you. The session keeps the [computer use lock](#one-session-at-a-time) until it exits.
-
-A second notification appears when Claude is done.
+To stop the turn and restore the hidden apps, press `Esc`. If Claude keeps working, press `Ctrl+C` in the terminal. The session keeps the [computer use lock](#one-session-at-a-time) until it exits.
 
 ## Safety and the trust boundary
 
@@ -134,7 +132,7 @@ The built-in guardrails reduce risk without requiring configuration:
 * **Per-app approval**: Claude can only control apps you've approved in the current session.
 * **Sentinel warnings**: apps that grant shell, filesystem, or system settings access are flagged before you approve.
 * **Terminal excluded from screenshots**: Claude never sees your terminal window, so on-screen prompts in your session can't feed back into the model.
-* **Global escape**: the `Esc` key aborts computer use from anywhere, and the key press is consumed so prompt injection can't use it to dismiss dialogs.
+* **Global escape**: you can press `Esc` anywhere to [stop a running action](#stop-at-any-time).
 * **Lock file**: only one session can control your machine at a time.
 
 ## Example workflows
