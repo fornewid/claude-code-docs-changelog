@@ -1,5 +1,95 @@
 [
   {
+    "date": "2026-12-08T15:07:38Z",
+    "commit_hash": "040917a",
+    "entries": [
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/auto-mode-classifier-billing\" target=\"_blank\">Auto Mode Classifier Billing</a>",
+        "summary": "게이트웨이 환경에서의 자동 모드 분류기 요청 제한 및 관련 설정(`CLAUDE_CODE_AUTO_MODE_SERVER`)에 대한 가이드가 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/040917a_auto-mode-classifier-billing.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/changelog\" target=\"_blank\">Changelog</a>",
+        "summary": "Claude Code 2.1.337 업데이트: 터미널 내 깃 주소 플러그인 설치, 백그라운드 실행 기능 추가 및 다양한 UI/UX 개선과 85개의 버그가 수정되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/040917a_changelog.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/code-review-customize\" target=\"_blank\">Code Review Customize</a>",
+        "summary": "Claude Code v2.1.333 이상에서 로컬 /code-review 명령어가 루트 REVIEW.md 파일을 지원하도록 변경되어 도구 간 파일 참조 방식이 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/040917a_code-review-customize.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/code-review-local\" target=\"_blank\">Code Review Local</a>",
+        "summary": "코드 리뷰 시 참조하는 설정 파일(`REVIEW.md` 등)의 적용 범위와 요구 버전 정보가 구체화되어 더욱 정확한 리뷰 규칙 관리가 가능해졌습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/040917a_code-review-local.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/computer-use\" target=\"_blank\">Computer Use</a>",
+        "summary": "컴퓨터 사용 중단(Esc 키) 및 알림 관련 안내가 간소화되고 관련 문서 링크가 수정되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/040917a_computer-use.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/llm-gateway-protocol\" target=\"_blank\">Llm Gateway Protocol</a>",
+        "summary": "서버 측 분류기 검토 및 user_id의 fallback_check 관련 프로토콜 요구사항이 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/040917a_llm-gateway-protocol.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/monitoring-usage\" target=\"_blank\">Monitoring Usage</a>",
+        "summary": "추적(Trace) 및 로그 문서에서 분산 추적, ttft_ms 측정 기준, prompt.id 상관관계 속성 및 mid_turn 이벤트 관련 설명이 상세히 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/040917a_monitoring-usage.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/plugins__components\" target=\"_blank\">Plugins__Components</a>",
+        "summary": "느린 언어 서버 설정을 위한 가이드가 추가되어, startupTimeout 및 requestTimeout 설정에 따른 동작 방식을 명확히 안내합니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/040917a_plugins__components.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/plugins__manifest-reference\" target=\"_blank\">Plugins__Manifest Reference</a>",
+        "summary": "startupTimeout 및 restartOnCrash 설정의 동작 방식이 구체화되어 타임아웃 발생 시 서버 제어 및 재시작 여부를 명확히 알 수 있습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/040917a_plugins__manifest-reference.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/ship-command-troubleshooting\" target=\"_blank\">Ship Command Troubleshooting</a>",
+        "summary": "PATH 설정 방법 구체화, 감시 중단(Stopped watching) 사유 메시지 현행화 및 Git 자격 증명 저장 가이드가 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/040917a_ship-command-troubleshooting.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/ship-command\" target=\"_blank\">Ship Command</a>",
+        "summary": "네이티브 Windows 환경에서의 /ship 명령어 사용 요구사항 및 윈도우 전용 Git 명령어 동작 방식이 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/040917a_ship-command.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/vs-code\" target=\"_blank\">Vs Code</a>",
+        "summary": "VS Code 확장 문서에서 메뉴 항목들의 경로 표현이 커스터마이즈 섹션에서 일반 명령어 메뉴(command menu) 기준으로 수정되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/040917a_vs-code.txt"
+      }
+    ]
+  },
+  {
     "date": "2026-12-07T15:07:41Z",
     "commit_hash": "460cf77",
     "entries": [
