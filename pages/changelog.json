@@ -1,5 +1,172 @@
 [
   {
+    "date": "2026-12-09T15:08:42Z",
+    "commit_hash": "fe6c3e9",
+    "entries": [
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/agent-sdk__typescript\" target=\"_blank\">Agent Sdk__Typescript</a>",
+        "summary": "Agent SDK TypeScript 문서에 자동 모드 설정 옵션, 툴 사용 결정 분류 필드 및 세부 작업 메시지 속성 등이 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/fe6c3e9_agent-sdk__typescript.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/approvals-setup\" target=\"_blank\">Approvals Setup</a>",
+        "summary": "승인(Approvals) 정책 설정 문서에서 유료 코드 리뷰 및 과금 중단 방법에 대한 설명이 명확하게 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/fe6c3e9_approvals-setup.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/artifacts\" target=\"_blank\">Artifacts</a>",
+        "summary": "아티팩트에서 로드 가능한 외부 폰트 및 스크립트의 CDN 허용 목록이 업데이트되고 관련 네트워크 보안 제약 사항 문서가 정비되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/fe6c3e9_artifacts.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/changelog\" target=\"_blank\">Changelog</a>",
+        "summary": "Claude Code 2.1.340 업데이트: 관리자 설정 및 Gateway 기능 강화, 다양한 버그 수정과 성능 개선이 포함되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/fe6c3e9_changelog.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/claude-directory\" target=\"_blank\">Claude Directory</a>",
+        "summary": "`.claude` 디렉토리 문서가 개정되어 디렉토리 위치 설명이 신설되고, 원격 제어 로그 및 임시 디렉토리 경로 등의 세부 정보가 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/fe6c3e9_claude-directory.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/env-vars\" target=\"_blank\">Env Vars</a>",
+        "summary": "환경 변수 문서에서 `IS_DEMO` 및 `CLAUDE_CODE_WEBFETCH_SILENCE_MS`의 동작 및 기본값 설명이 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/fe6c3e9_env-vars.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/errors\" target=\"_blank\">Errors</a>",
+        "summary": "원격 제어 및 웹 fetch 관련 새로운 오류 메시지와 해결 방법이 에러 문서 테이블에 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/fe6c3e9_errors.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/features-overview\" target=\"_blank\">Features Overview</a>",
+        "summary": "기능 계층화 및 우선순위 설명이 개정되어 개인, 프로젝트, 조직별 기능 적용 방식과 충돌 시 처리 기준이 더 명확해졌습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/fe6c3e9_features-overview.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/how-claude-code-works\" target=\"_blank\">How Claude Code Works</a>",
+        "summary": "권한 모드 및 실행 환경에 대한 설명이 명확하게 업데이트되었으며, 관련 문서 링크가 보강되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/fe6c3e9_how-claude-code-works.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/keybindings\" target=\"_blank\">Keybindings</a>",
+        "summary": "원하지 않는 권한 프롬프트를 신고할 수 있는 새로운 'permissionPrompt:reportUnwanted' 액션과 관련 키바인딩이 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/fe6c3e9_keybindings.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/managed-mcp\" target=\"_blank\">Managed Mcp</a>",
+        "summary": "Claude Desktop의 사용자 추가 서버에 대한 관리형 목록 적용 방식 및 새로운 설정(`desktopMcpServersListScope`) 항목이 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/fe6c3e9_managed-mcp.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/memory\" target=\"_blank\">Memory</a>",
+        "summary": "CLAUDE.md 및 AGENTS.md 파일의 로드 방식, 디렉토리 탐색 규칙, 예시 다이어그램 등이 명확하게 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/fe6c3e9_memory.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/mobile\" target=\"_blank\">Mobile</a>",
+        "summary": "URL 파라미터를 통해 프롬프트, 레포지토리, 브랜치 등을 미리 채워 모바일 앱 세션을 시작하는 링크 기능이 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/fe6c3e9_mobile.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/monitoring-usage\" target=\"_blank\">Monitoring Usage</a>",
+        "summary": "Agent SDK 및 CLI 플래그를 통한 툴 사용 허가 소스 정보가 모니터링 로그 문서에 추가되어 추적성이 향상되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/fe6c3e9_monitoring-usage.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/network-config\" target=\"_blank\">Network Config</a>",
+        "summary": "아티팩트가 외부 JS 라이브러리를 로드할 수 있는 허용 호스트 목록에 cdn.plot.ly가 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/fe6c3e9_network-config.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/permission-modes\" target=\"_blank\">Permission Modes</a>",
+        "summary": "작업 디렉토리 외부 파일 읽기 시 최초 프롬프트 관련 설명이 간소화되고 관련 규칙이 수정되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/fe6c3e9_permission-modes.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/plugins__cli-reference\" target=\"_blank\">Plugins__Cli Reference</a>",
+        "summary": "/plugin 명령어에 새로운 하위 명령어와 Git 주소 기반 설치 기능이 추가되고 CLI 참조 문서가 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/fe6c3e9_plugins__cli-reference.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/plugins__install\" target=\"_blank\">Plugins__Install</a>",
+        "summary": "git 주소로 플러그인을 직접 설치하는 새로운 기능이 추가되었으며, 관련 오류 메시지 및 설명이 최신화되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/fe6c3e9_plugins__install.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/remote-control\" target=\"_blank\">Remote Control</a>",
+        "summary": "원격 제어(Remote Control) 자동 연결 설정과 우선순위 규칙이 상세화되었으며, 신뢰할 수 있는 기기 관련 오류 메시지와 대처 방법이 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/fe6c3e9_remote-control.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/sandboxing\" target=\"_blank\">Sandboxing</a>",
+        "summary": "macOS 심볼릭 링크 관련 거부 경로 설명이 삭제되고, 개발자 설정 관련 문서 내용이 일부 수정되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/fe6c3e9_sandboxing.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/settings-reference\" target=\"_blank\">Settings Reference</a>",
+        "summary": "데스크톱 MCP 서버 목록 적용 범위를 설정하는 `desktopMcpServersListScope`가 추가되고, 보안 및 원격 제어 설정 문서가 보완되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/fe6c3e9_settings-reference.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/settings\" target=\"_blank\">Settings</a>",
+        "summary": "원격 제어 설정과 관련된 'disableRemoteControl' 항목이 추가되고 'remoteControlAtStartup'에 대한 상세 문서 링크가 보완되어 설정 관리 기능이 강화되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/fe6c3e9_settings.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/vs-code\" target=\"_blank\">Vs Code</a>",
+        "summary": "VS Code 확장 프로그램 문서의 'Get started' 섹션이 개편되어 설치 후 사용법과 화면 안내가 더 명확해졌습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/fe6c3e9_vs-code.txt"
+      }
+    ]
+  },
+  {
     "date": "2026-12-08T15:07:38Z",
     "commit_hash": "040917a",
     "entries": [
