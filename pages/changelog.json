@@ -1,5 +1,337 @@
 [
   {
+    "date": "2026-12-10T15:08:39Z",
+    "commit_hash": "6efa118",
+    "entries": [
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/agent-sdk__subagents\" target=\"_blank\">Agent Sdk__Subagents</a>",
+        "summary": "새로운 agents 디렉토리 감지 관련 제약 사항이 Claude Code v2.1.329 버전 기준으로 구체화되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6efa118_agent-sdk__subagents.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/amazon-bedrock\" target=\"_blank\">Amazon Bedrock</a>",
+        "summary": "Amazon Bedrock 문서에 Haiku 5.5 모델의 환경 변수 설정 및 1M 토큰 컨텍스트 창 기본 지원 내용이 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6efa118_amazon-bedrock.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/auto-mode-config\" target=\"_blank\">Auto Mode Config</a>",
+        "summary": "분류기가 읽는 CLAUDE.md 설정 범위가 명확해졌으며, 프로젝트 루트에 지침을 배치해야 함을 안내합니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6efa118_auto-mode-config.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/changelog\" target=\"_blank\">Changelog</a>",
+        "summary": "세션 관리, 원격 제어 및 샌드박스 보안 기능이 강화되었으며, 대화 컴팩션 속도 개선 및 다양한 버그가 수정되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6efa118_changelog.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/checkpointing\" target=\"_blank\">Checkpointing</a>",
+        "summary": "VS Code 확장 프로그램에서 체크포인트를 활용한 되돌리기(Rewind) 및 세션 분기 기능이 추가되어 작업 흐름 관리가 용이해졌습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6efa118_checkpointing.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/chrome\" target=\"_blank\">Chrome</a>",
+        "summary": "VS Code 확장 프로그램 문서 링크가 최신 경로(vs-code-guide.md)로 일괄 수정되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6efa118_chrome.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/claude-apps-gateway\" target=\"_blank\">Claude Apps Gateway</a>",
+        "summary": "추가 헤더에 단기 토큰을 전송하기 위한 customHeadersHelper 설정 방법이 추가되고, read paths 잠금에 대한 설명이 보완되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6efa118_claude-apps-gateway.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/claude-code-on-the-web\" target=\"_blank\">Claude Code On The Web</a>",
+        "summary": "세션 ID 복사 방법, UI 메뉴 접근 경로 및 플랜 모드 설명이 최신 웹 인터페이스 기준으로 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6efa118_claude-code-on-the-web.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/cloud-environments\" target=\"_blank\">Cloud Environments</a>",
+        "summary": "클라우드 환경 설정 편집 UI 경로가 변경되고, 캐시 만료 기간이 약 7일에서 2일로 단축되었으며 관련 설명이 개선되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6efa118_cloud-environments.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/code-review-costs\" target=\"_blank\">Code Review Costs</a>",
+        "summary": "Code Review 기능의 월별 지출 한도 설정 관련 안내가 수정되어, 한도가 설정되기 전까지는 기본적으로 제한이 없음을 명시합니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6efa118_code-review-costs.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/communications-kit\" target=\"_blank\">Communications Kit</a>",
+        "summary": "Claude Code 모델 권장 사항이 개편되어 Opus가 기본 시작 모델로 지정되고 Fable 모델이 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6efa118_communications-kit.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/costs\" target=\"_blank\">Costs</a>",
+        "summary": "비용 절감 가이드의 모델 선택 권장사항이 변경되어, 복잡한 작업에 Opus를 먼저 사용하고 가벼운 작업에 Sonnet을 사용하도록 수정되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6efa118_costs.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/desktop-quickstart\" target=\"_blank\">Desktop Quickstart</a>",
+        "summary": "데스크톱 앱 문서에 Windows ARM64 지원 정보 및 API 키 관련 안내가 추가되고 플랫폼 다운로드 링크가 정비되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6efa118_desktop-quickstart.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/desktop\" target=\"_blank\">Desktop</a>",
+        "summary": "데스크톱 문서 내 Windows ARM64 지원 안내가 추가되고, UI 메뉴 아이콘 변경 사항(⋮에서 ⋯로) 및 설정 경로가 최신화되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6efa118_desktop.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/env-vars\" target=\"_blank\">Env Vars</a>",
+        "summary": "새로운 환경 변수(CLAUDE_CODE_CUSTOM_HEADERS_HELPER_TTL_MS, CLAUDE_CODE_DISABLE_AGENT_PROGRESS_SUMMARIES)가 추가되고 관련 가이드가 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6efa118_env-vars.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/errors\" target=\"_blank\">Errors</a>",
+        "summary": "오류 문서에 자동 모드, 로그인, 약관 동의, MCP, 네트워크, 프롬프트 및 모델 설정과 관련된 새로운 오류 메시지들이 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6efa118_errors.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/google-vertex-ai\" target=\"_blank\">Google Vertex Ai</a>",
+        "summary": "Vertex AI 환경에서 Haiku 5.5 모델의 기본 에이전트 별칭 설정 및 1M 토큰 컨텍스트 윈도우 지원 모델 목록이 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6efa118_google-vertex-ai.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/headless\" target=\"_blank\">Headless</a>",
+        "summary": "샌드박스 환경에서 인증 정보에 접근하지 못해 발생하는 오류의 원인과 파일 시스템 허용 설정을 통한 해결 방법이 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6efa118_headless.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/hooks-guide\" target=\"_blank\">Hooks Guide</a>",
+        "summary": "훅 스크립트의 jq 입력 처리 방식을 개선하여 오류 발생 시 적절히 차단(Exit 2)하도록 예외 처리가 강화되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6efa118_hooks-guide.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/hooks\" target=\"_blank\">Hooks</a>",
+        "summary": "입력값 처리 실패 시 예외 처리 로직이 추가되고 HTTP 훅 설정 및 구조화된 출력 관련 문서가 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6efa118_hooks.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/jetbrains\" target=\"_blank\">Jetbrains</a>",
+        "summary": "Windows에서 JetBrains 플러그인의 네트워크 연결 설정 기본값 변경에 따른 보안 주의사항과 WSL2 관련 권장 조치 사항이 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6efa118_jetbrains.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/llm-gateway-connect\" target=\"_blank\">Llm Gateway Connect</a>",
+        "summary": "추가 헤더로 단기 토큰을 전송하기 위한 customHeadersHelper 설정 키 사용법이 문서에 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6efa118_llm-gateway-connect.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/managed-mcp\" target=\"_blank\">Managed Mcp</a>",
+        "summary": "관리형 MCP 서버 및 허용/차단 목록의 동작 방식과 설정 가이드가 최신 버전 기준에 맞춰 명확하게 수정되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6efa118_managed-mcp.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/managed-settings\" target=\"_blank\">Managed Settings</a>",
+        "summary": "관리형 설정에서 customHeadersHelper의 우선순위 규칙 및 예외 사항에 대한 문서 내용이 추가되고 명확해졌습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6efa118_managed-settings.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/mcp\" target=\"_blank\">Mcp</a>",
+        "summary": "MCP 도구 호출의 타임아웃, 유휴 시간 제한, 자동 백그라운드 전환 및 관련 환경 변수 설정 방법이 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6efa118_mcp.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/mobile\" target=\"_blank\">Mobile</a>",
+        "summary": "모바일 클라우드 세션 문서에 GitHub 연동 안내 및 관련 링크가 추가되어 사용 편의성이 향상되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6efa118_mobile.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/model-config\" target=\"_blank\">Model Config</a>",
+        "summary": "클라우드 세션을 위한 자동 압축 윈도우 저장 방법이 추가되고, 모델(Sonnet, Opus)의 권장 용도 설명이 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6efa118_model-config.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/network-config\" target=\"_blank\">Network Config</a>",
+        "summary": "프록시 설정 가이드에 api.anthropic.com 경로 매칭 요구사항과 새로운 필수 도메인인 challenges.cloudflare.com이 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6efa118_network-config.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/permissions\" target=\"_blank\">Permissions</a>",
+        "summary": "plan 모드의 권한 동작 설명이 수정되고, 명령어 래퍼 제거 규칙의 가독성이 향상되었으며, IDE 설정 문서 링크가 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6efa118_permissions.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/plugin-evals\" target=\"_blank\">Plugin Evals</a>",
+        "summary": "MCP 서버 모의 테스트 및 실제 서버 실행에 대한 동작 방식과 권한 설정 문서가 명확하게 개정되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6efa118_plugin-evals.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/plugins__cli-reference\" target=\"_blank\">Plugins__Cli Reference</a>",
+        "summary": "플러그인 CLI 설치 명령어의 동작 방식과 마켓플레이스 연동 설명이 최신 버전 기준으로 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6efa118_plugins__cli-reference.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/plugins__code-intelligence\" target=\"_blank\">Plugins__Code Intelligence</a>",
+        "summary": "LSP 플러그인 설치 안내 메시지의 동작 설명이 수정되어 사용자 경험이 더 명확해졌습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6efa118_plugins__code-intelligence.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/plugins__components\" target=\"_blank\">Plugins__Components</a>",
+        "summary": "플러그인 설정 매니페스트에 required 속성이 추가되었으며, 설정 다이얼로그의 동작 조건이 구체화되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6efa118_plugins__components.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/plugins__host-marketplace\" target=\"_blank\">Plugins__Host Marketplace</a>",
+        "summary": "조직 설정 경로, 플러그인 업데이트 및 명령어 승인 방식, 그리고 특정 조건에서의 headersHelper 자동 실행 규칙이 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6efa118_plugins__host-marketplace.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/plugins__mods__reference\" target=\"_blank\">Plugins__Mods__Reference</a>",
+        "summary": "데스크톱 앱과 VS Code 확장 프로그램의 버튼 자식 요소 렌더링 동작이 명확해지고, 훅 및 에러 핸들러의 실행 시간 제한이 상향 조정되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6efa118_plugins__mods__reference.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/pr-steward-setup\" target=\"_blank\">Pr Steward Setup</a>",
+        "summary": "GitHub Enterprise Server 사용자 이름 설정 방법이 구체화되었으며, self-hosted 환경에서의 러너 업그레이드 및 자동 모드 환경 변수 관련 주의사항이 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6efa118_pr-steward-setup.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/prompt-caching\" target=\"_blank\">Prompt Caching</a>",
+        "summary": "VS Code 확장 프로그램의 프롬프트 캐시 잔여 시간 표시(캐시 클록) 기능 설명이 추가되었고, 비용 및 도구 변경 관련 설명이 일부 수정되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6efa118_prompt-caching.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/sandboxing\" target=\"_blank\">Sandboxing</a>",
+        "summary": "샌드박스 환경에서 AWS, SSH 등 민감한 자격 증명 파일 경로를 기본적으로 숨기는 보안 기능이 추가 및 문서화되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6efa118_sandboxing.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/self-hosted-environments-configuration\" target=\"_blank\">Self Hosted Environments Configuration</a>",
+        "summary": "셀프 호스팅 환경 구성 문서에 API 주소 및 프록시 리스너 관련 새 환경 변수 3개가 추가되고 쉘 스크립트 작성 시 주의사항이 갱신되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6efa118_self-hosted-environments-configuration.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/server-managed-settings\" target=\"_blank\">Server Managed Settings</a>",
+        "summary": "서버 관리 설정 문서에 팀/엔터프라이즈 전환 가이드, SCIM 그룹 변경 주의사항, 커스텀 헤더 헬퍼 및 샌드박스 승인 예외 조건이 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6efa118_server-managed-settings.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/settings-reference\" target=\"_blank\">Settings Reference</a>",
+        "summary": "새로운 customHeadersHelper 및 sandbox.credentials.preset 설정이 추가되고 샌드박스 파일 시스템 설명이 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6efa118_settings-reference.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/skills\" target=\"_blank\">Skills</a>",
+        "summary": "클로드 스킬 동기화 조건이 명확해졌으며, 텔레메트리 비활성화 환경에서의 동기화 지원 등 조건 사항이 상세히 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6efa118_skills.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/sub-agents\" target=\"_blank\">Sub Agents</a>",
+        "summary": "서브에이전트 문서 내 Plan 에이전트 설명이 수정되고, 훅(Hook) 스크립트의 jq 파싱 오류 처리 방식이 개선되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6efa118_sub-agents.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/vs-code-guide\" target=\"_blank\">Vs Code Guide</a>",
+        "summary": "새로운 VS Code 확장 프로그램 가이드 문서가 추가되었습니다. 인터페이스 구성, 프롬프트 사용법 및 권한 관리 방법을 안내합니다.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/vs-code-settings\" target=\"_blank\">Vs Code Settings</a>",
+        "summary": "Claude Code VS Code 확장 프로그램의 설정, 명령어, 단축키에 대한 상세 가이드 문서가 추가되었습니다.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/vs-code-troubleshooting\" target=\"_blank\">Vs Code Troubleshooting</a>",
+        "summary": "Claude Code VS Code 확장 프로그램의 설치, 로그인, 세션 오류 등 다양한 문제 해결 방법을 안내하는 문서가 추가되었습니다.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/worktrees\" target=\"_blank\">Worktrees</a>",
+        "summary": "VS Code 확장 프로그램에서 워크트리 세션을 재개하는 방법이 추가되었고, 워크트리 이름 재사용 시 발생할 수 있는 커밋 손실 위험에 대한 경고가 안내되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6efa118_worktrees.txt"
+      }
+    ]
+  },
+  {
     "date": "2026-12-09T15:08:42Z",
     "commit_hash": "fe6c3e9",
     "entries": [
