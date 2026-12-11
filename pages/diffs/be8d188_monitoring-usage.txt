@@ -1,0 +1,61 @@
+diff --git a/docs/monitoring-usage.md b/docs/monitoring-usage.md
+index d1d048a..2dd8710 100644
+--- a/docs/monitoring-usage.md
++++ b/docs/monitoring-usage.md
+@@ -1,3 +1,11 @@
++---
++agent:
++  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
++  endpoint: https://code.claude.com/docs/.well-known/search?q={query}
++  method: GET
++  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
++---
++
+ > ## Documentation Index
+ > Fetch the complete documentation index at: https://code.claude.com/docs/llms.txt
+ > Use this file to discover all available pages before exploring further.
+@@ -463,14 +471,7 @@ Organizations with multiple teams or departments can add custom attributes to di
+ export OTEL_RESOURCE_ATTRIBUTES="department=engineering,team.id=platform,cost_center=eng-123"
+ ```
+ 
+-These custom attributes are included in all metrics and events, allowing you to:
+-
+-* Filter metrics by team or department
+-* Track costs per cost center
+-* Create team-specific dashboards
+-* Set up alerts for specific teams
+-
+-Claude Code attaches these values as attributes on every metric datapoint and event record, in addition to sending them in the OTLP resource block. Because most metrics backends expose datapoint attributes as queryable labels, you can group and filter metrics by your custom keys directly. Except for the `vcs.*` [repository attributes](#repository-attributes), custom keys never override the [standard attributes](#standard-attributes) such as `user.id` or `session.id`: when a key collides, Claude Code keeps the built-in value.
++Claude Code attaches these values as attributes on every metric datapoint and event record, in addition to sending them in the OTLP resource block. When a custom key matches a [standard attribute](#standard-attributes) that Claude Code sets, such as `user.id` or `session.id`, datapoints and events keep the built-in value. A custom value can replace the `client.platform` attribute and the `vcs.*` [repository attributes](#repository-attributes).
+ 
+ Each custom key becomes a label on every metric series, so high-cardinality values increase storage cost in your metrics backend. To send custom attributes in the resource block only and omit them from datapoint labels, set `OTEL_METRICS_INCLUDE_RESOURCE_ATTRIBUTES=false`. See [Metrics cardinality control](#metrics-cardinality-control).
+ 
+@@ -649,6 +650,7 @@ All metrics and events share these standard attributes:
+ | `user.id` | Random anonymous identifier generated on first run and persisted in `~/.claude.json`. It contains no personal information and is not derived from your Claude account. Deleting the file produces a new unrelated value on next run. | Always included |
+ | `user.email` | User email address, from your sign-in or, in a [cloud session](https://code.claude.com/docs/en/claude-code-on-the-web.md), from the session's own credentials | Always included when available |
+ | `terminal.type` | Terminal type, such as `iTerm.app`, `vscode`, `cursor`, or `tmux` | Always included when detected |
++| `client.platform` | Where a session in a [self-hosted environment](https://code.claude.com/docs/en/self-hosted-environments) was started from, such as `web_claude_ai`, `scheduled_trigger`, or `unknown`. Requires Claude Code v2.1.345 or later | Included on self-hosted sessions |
+ | Keys from `OTEL_RESOURCE_ATTRIBUTES` | Custom attributes you set, such as `department` or `team.id`. See [Multi-team organization support](#multi-team-organization-support) | `OTEL_METRICS_INCLUDE_RESOURCE_ATTRIBUTES` (default: true) |
+ | `vcs.repository.url.full`, `vcs.owner.name`, `vcs.repository.name`, `vcs.provider.name` | The session repository's identity, derived from its `origin` remote. See [Repository attributes](#repository-attributes) | `OTEL_METRICS_INCLUDE_REPOSITORY` (default: false). Requires Claude Code v2.1.269 or later |
+ 
+@@ -671,9 +673,9 @@ Events additionally include the following attributes. These are never attached t
+ 
+ #### Repository attributes
+ 
+-Set `OTEL_METRICS_INCLUDE_REPOSITORY=true` to tag metrics and events with the identity of the session's repository, so a shared collector can attribute usage per repository. Requires Claude Code v2.1.269 or later.
++Set `OTEL_METRICS_INCLUDE_REPOSITORY=true` to tag metrics and events with the identity of the session's repository, so a shared collector can attribute usage per repository. Requires Claude Code v2.1.269 or later. Claude Code derives these attributes once per session from the repository's `origin` remote.
+ 
+-Claude Code derives these attributes once per session from the repository's `origin` remote. When the HTTPS and SSH remotes of a repository name the same host and the same path, as they do on GitHub, GitLab, and Bitbucket Cloud, both produce identical values:
++When the HTTPS and SSH remotes of a repository name the same host and the same path, as they do on GitHub and GitLab, both produce identical values:
+ 
+ | Attribute | Value |
+ | - | - |
+@@ -682,6 +684,8 @@ Claude Code derives these attributes once per session from the repository's `ori
+ | `vcs.repository.name` | The bare repository name, such as `example-repo` |
+ | `vcs.provider.name` | `github`, `gitlab`, `bitbucket`, or `gitea` when Claude Code recognizes the remote's host or URL shape as one of those providers; omitted otherwise |
+ 
++A Bitbucket Cloud remote on `ssh.bitbucket.org` produces the same values as one on `bitbucket.org`, though the hosts differ. Before v2.1.335, that remote's `vcs.repository.url.full` used the host `ssh.bitbucket.org`, and `vcs.provider.name` was omitted.
++
+ Values are lowercased, and credentials, query strings, and fragments from the remote URL never appear in them. The attributes are omitted when the session has no `origin` remote, when the remote isn't URL-shaped, or when the only enclosing repository is your home directory.
+ 
+ To get these attributes from a [cloud session](https://code.claude.com/docs/en/claude-code-on-the-web.md), set the telemetry variables, including `OTEL_METRICS_INCLUDE_REPOSITORY`, on its [cloud environment](https://code.claude.com/docs/en/cloud-environments.md#set-environment-variables). Also allow your collector's domain in the environment's [network access](https://code.claude.com/docs/en/cloud-environments.md#network-access).
