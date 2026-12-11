@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://code.claude.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 > ## Documentation Index
 > Fetch the complete documentation index at: https://code.claude.com/docs/llms.txt
 > Use this file to discover all available pages before exploring further.
@@ -107,8 +115,6 @@ The official marketplace isn't registered on this machine yet. Claude Code norma
 * When a policy blocks the source
 * When `CLAUDE_CODE_DISABLE_OFFICIAL_MARKETPLACE_AUTOINSTALL` is set
 * After a failed attempt that's waiting to retry
-
-The `claude plugin` shell commands never register it for you.
 
 Add it, then retry the install:
 
@@ -433,7 +439,7 @@ Plugin archive integrity check failed for https://artifacts.example.com/claude-p
 
 The fix differs for the publisher and the installer:
 
-* **You publish the plugin**: recompute the digest of the exact file the URL serves and update the `sha256` in the marketplace entry. Use `shasum -a 256 my-plugin.zip`, or `Get-FileHash -Algorithm SHA256 my-plugin.zip` in PowerShell
+* **You publish the plugin**: confirm the URL serves the file you intended, then recompute its digest and update the `sha256` value in the marketplace entry. Use `shasum -a 256 my-plugin.zip`, or `Get-FileHash -Algorithm SHA256 my-plugin.zip` in PowerShell
 * **You install the plugin**: run `/plugin marketplace update <name>` in a session to refresh the catalog in case the entry was corrected, then retry the install. If the digests still disagree after the refresh, ask the marketplace owner which file they pinned before installing
 
 ### `An npm plugin source must name a registry package`
@@ -1182,7 +1188,7 @@ The same managed settings that block a [marketplace source](#marketplace-source-
 
 An install was refused with this line, an enable with the same line ending `cannot be enabled`, or an install or update with one naming the reason: `Plugin "<name>" is from marketplace "<marketplace>", which is blocked by your organization's policy`, or `Plugin "<name>" depends on "<dep>", which is blocked by your organization's policy`.
 
-Managed settings block this plugin, its marketplace, or a dependency it needs. Ask your administrator which entry applies. A blocked dependency means the plugin can't install until the dependency's marketplace is allowed.
+Managed settings block this plugin, its marketplace, or a dependency it needs. Ask your administrator which entry applies.
 
 When you install from `/plugin`, ask your administrator about other forms of the message too, such as:
 

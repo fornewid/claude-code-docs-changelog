@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://code.claude.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 > ## Documentation Index
 > Fetch the complete documentation index at: https://code.claude.com/docs/llms.txt
 > Use this file to discover all available pages before exploring further.
@@ -241,7 +249,9 @@ for await (const message of query({
 
 Both SDKs ship a conformance suite that asserts the behavioral contract `append`, `load`, and the optional methods must satisfy. Tests for optional methods skip automatically when those methods are not implemented.
 
-In TypeScript, copy [`shared/conformance.ts`](https://github.com/anthropics/claude-agent-sdk-typescript/blob/main/examples/session-stores/shared/conformance.ts) from the example directory into your test suite. In Python, the suite ships in the package. To run it with pytest, which isn't an SDK dependency, install pytest first:
+To run the TypeScript suite, import the `runSessionStoreConformance` function from `@anthropic-ai/claude-agent-sdk/testing`. Call it in a test file as `runSessionStoreConformance(() => new MyStore(), { test })`. The first argument returns an empty store, and the `test` function comes from your test runner. Requires Agent SDK v0.3.345 or later.
+
+To run the Python suite with pytest, install pytest first:
 
 ```bash theme={null}
 pip install pytest
