@@ -1,5 +1,223 @@
 [
   {
+    "date": "2026-12-12T15:07:28Z",
+    "commit_hash": "309772f",
+    "entries": [
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/admin-setup\" target=\"_blank\">Admin Setup</a>",
+        "summary": "관리자 설정 문서에 샌드박스 정책, claude.ai 동기화 제어 및 클라우드 환경 설정 관련 내용이 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/309772f_admin-setup.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/agent-sdk__modifying-system-prompts\" target=\"_blank\">Agent Sdk__Modifying System Prompts</a>",
+        "summary": "allowedTools 설정이 git 전체 허용에서 git commit으로 축소되었고, 읽기 전용 명령어에 대한 안내 설명이 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/309772f_agent-sdk__modifying-system-prompts.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/agent-sdk__typescript\" target=\"_blank\">Agent Sdk__Typescript</a>",
+        "summary": "TypeScript SDK 문서 내 모니터, 파일 읽기 및 샌드박스 관련 타입 정의가 확장되고 관련 문서 링크가 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/309772f_agent-sdk__typescript.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/changelog\" target=\"_blank\">Changelog</a>",
+        "summary": "macOS 샌드박스 새 저장소 허용 기능, OpenTelemetry 추적 개선, 플러그인 관리 경고 추가 및 대규모 버그 수정과 플랫폼별 안정성이 향상되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/309772f_changelog.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/cloud-environments\" target=\"_blank\">Cloud Environments</a>",
+        "summary": "개인 클라우드 환경을 비활성화하고 공유 환경으로 강제 전환할 수 있는 관리자 기능과 관련 가이드가 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/309772f_cloud-environments.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/code-review-local\" target=\"_blank\">Code Review Local</a>",
+        "summary": "코드 리뷰 도구의 `--max-findings` 설명이 명확해지고, 과거 버그 감지 및 설정 테스트를 위한 `/eval-builder` 측정 기능이 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/309772f_code-review-local.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/commands\" target=\"_blank\">Commands</a>",
+        "summary": "새로운 명령어 `/eval-builder`가 추가되어 저장소의 과거 버그를 바탕으로 코드 리뷰와 커스텀 분류기를 테스트할 수 있게 되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/309772f_commands.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/debug-your-config\" target=\"_blank\">Debug Your Config</a>",
+        "summary": "CLAUDE.md와 권한 설정의 차이점을 명확히 하고, 보안 관련 안내 문구를 업데이트하여 가이드를 개선했습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/309772f_debug-your-config.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/desktop-ios-simulator\" target=\"_blank\">Desktop Ios Simulator</a>",
+        "summary": "Apple TV 및 Apple Vision Pro 시뮬레이터 지원이 추가되어 tvOS와 visionOS 앱 테스트 방법 및 제어 가이드가 문서에 포함되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/309772f_desktop-ios-simulator.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/errors\" target=\"_blank\">Errors</a>",
+        "summary": "샌드박스 문제해결 문서 링크를 새 경로로 갱신하고, 자체 호스팅 환경 및 음성 딕테이션 관련 오류 메시지를 에러 목록 테이블에 추가했습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/309772f_errors.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/eval-builder\" target=\"_blank\">Eval Builder</a>",
+        "summary": "코드 리뷰 및 승인 분류기 테스트를 위한 새로운 '/eval-builder' 명령어 문서가 추가되어 사용법과 요구사항을 안내합니다.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/feature-availability\" target=\"_blank\">Feature Availability</a>",
+        "summary": "로그인 필수 기능 목록에 '/eval-builder' 명령어가 추가되어 지원 범위가 명확해졌습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/309772f_feature-availability.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/hooks\" target=\"_blank\">Hooks</a>",
+        "summary": "AGENTS.md 이벤트 트리거 버전 변경 및 자동 모드에서의 훅 승인 관련 문서 링크와 설명이 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/309772f_hooks.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/llm-gateway\" target=\"_blank\">Llm Gateway</a>",
+        "summary": "LLM 게이트웨이 세션에서의 동적 워크플로우 제어 방법이 추가되어, 관리자가 워크플로우 비활성화 및 게이트웨이 차단을 설정할 수 있게 되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/309772f_llm-gateway.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/mcp\" target=\"_blank\">Mcp</a>",
+        "summary": "MCP 스킬 활성화 조건, 지원 플랫폼, VS Code 버전 요구사항 및 alwaysLoad 설정 동작이 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/309772f_mcp.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/permission-modes\" target=\"_blank\">Permission Modes</a>",
+        "summary": "권한 모드 문서 내 샌드박스 관련 설정 설명이 갱신되었으며, 네트워크 허용 목록 및 자동 모드 동작에 대한 세부 내용이 수정되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/309772f_permission-modes.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/permissions\" target=\"_blank\">Permissions</a>",
+        "summary": "읽기 전용 명령어의 프롬프트 조건, 작업 디렉토리 외 경로 처리 방식 및 웹 패치 규칙 문서가 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/309772f_permissions.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/plugins__manifest-reference\" target=\"_blank\">Plugins__Manifest Reference</a>",
+        "summary": "플러그인 설정의 민감한(sensitive) 데이터가 저장되는 자격 증명 저장소에 대한 상세 문서 링크가 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/309772f_plugins__manifest-reference.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/plugins__security\" target=\"_blank\">Plugins__Security</a>",
+        "summary": "관리형 설정 문서에서 claude.ai 계정 플러그인의 로딩 차단 대상이 'Claude Code'에서 '터미널 세션'으로 더 정확하게 수정되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/309772f_plugins__security.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/pr-steward-troubleshooting\" target=\"_blank\">Pr Steward Troubleshooting</a>",
+        "summary": "모델 요청 거절로 인해 PR Steward가 중단되는 경우에 대한 트러블슈팅 안내 항목이 새로 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/309772f_pr-steward-troubleshooting.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/sandbox-admin-config\" target=\"_blank\">Sandbox Admin Config</a>",
+        "summary": "조직 전체에 Bash 샌드박싱을 강제하는 관리형 설정 문서가 추가되어, 플랫폼별 준비 사항과 보안 정책 배포 방법을 제공합니다.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/sandbox-reference\" target=\"_blank\">Sandbox Reference</a>",
+        "summary": "Bash 샌드박스 참조 문서가 추가되어 기본 접근 권한, 기본적으로 숨겨진 자격 증명 및 관련 설정에 대한 가이드를 제공합니다.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/sandbox-setup\" target=\"_blank\">Sandbox Setup</a>",
+        "summary": "Bash 샌드박스 설정 방법을 안내하는 새로운 문서가 추가되었습니다. OS별 필수 조건, 활성화 방법 및 접근 권한 변경 방법을 설명합니다.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/sandbox-troubleshooting\" target=\"_blank\">Sandbox Troubleshooting</a>",
+        "summary": "Bash 샌드박스 트러블슈팅 문서가 새로 추가되어 네트워크, Git, 권한 오류 등 다양한 문제 해결 방법을 제공합니다.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/sandboxing\" target=\"_blank\">Sandboxing</a>",
+        "summary": "sandboxing.md 문서의 전반적인 내용이 대폭 간소화 및 재구성되어 Bash 샌드박싱 개요에 집중하도록 변경되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/309772f_sandboxing.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/security\" target=\"_blank\">Security</a>",
+        "summary": "보안 문서 내 명령어 분석 관련 항목의 제목이 변경되었으며, 샌드박스 설정에 대한 문서 링크가 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/309772f_security.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/settings-example\" target=\"_blank\">Settings Example</a>",
+        "summary": "settings-example 문서에서 기본 설정 예시의 git diff 권한이 제거되고, 샌드박스 관련 관리형 설정 링크가 수정되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/309772f_settings-example.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/settings-reference\" target=\"_blank\">Settings Reference</a>",
+        "summary": "샌드박스 관련 설정 항목들의 문서 링크가 업데이트되었고, 새로운 'allowNewRepositories' 설정이 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/309772f_settings-reference.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/skills\" target=\"_blank\">Skills</a>",
+        "summary": "스킬 동기화 및 예약된 이름에 대한 문서 내용이 간소화되고 명확하게 개정되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/309772f_skills.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/troubleshoot-install\" target=\"_blank\">Troubleshoot Install</a>",
+        "summary": "npm 12 버전에서 기본적으로 설치 스크립트를 건너뛰는 문제와 관련된 오류 해결 방법 및 명령어 가이드가 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/309772f_troubleshoot-install.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/web-quickstart\" target=\"_blank\">Web Quickstart</a>",
+        "summary": "조직의 개인 환경 비활성화 정책에 따른 클라우드 환경 생성 제약 및 대체 방법 안내가 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/309772f_web-quickstart.txt"
+      }
+    ]
+  },
+  {
     "date": "2026-12-11T15:08:22Z",
     "commit_hash": "be8d188",
     "entries": [
