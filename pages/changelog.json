@@ -1,5 +1,227 @@
 [
   {
+    "date": "2026-12-15T15:09:18Z",
+    "commit_hash": "30baf5f",
+    "entries": [
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/agent-view\" target=\"_blank\">Agent View</a>",
+        "summary": "백그라운드 세션 및 슈퍼바이저 동작과 관련하여 MCP 태스크 지원 내용이 추가되고 프로세스 관리 설명이 일부 수정되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/30baf5f_agent-view.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/artifacts\" target=\"_blank\">Artifacts</a>",
+        "summary": "Claude Design 서비스 종료에 따라 독립형 디자인 시스템을 아티팩트로 마이그레이션하고 동기화하는 절차가 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/30baf5f_artifacts.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/authentication\" target=\"_blank\">Authentication</a>",
+        "summary": "조직의 LLM 게이트웨이 회사 계정 로그인 시 인증 우선순위가 변경되는 규칙이 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/30baf5f_authentication.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/changelog\" target=\"_blank\">Changelog</a>",
+        "summary": "샌드박스 및 OpenTelemetry 기능 강화, 플러그인 관리 개선, 그리고 대화 누락 및 프롬프트 오류 등 다수의 버그가 수정되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/30baf5f_changelog.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/claude-apps-gateway\" target=\"_blank\">Claude Apps Gateway</a>",
+        "summary": "Claude Apps Gateway 문서의 인증 토큰, 세션 만료 및 접근 제어 관련 설명이 최신 사양에 맞춰 수정되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/30baf5f_claude-apps-gateway.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/cloud-environments\" target=\"_blank\">Cloud Environments</a>",
+        "summary": "통합 HIPAA 설정에 따른 클라우드 환경의 네트워크 접근 제어 및 도메인 허용 정책 관련 가이드가 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/30baf5f_cloud-environments.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/code-review-local\" target=\"_blank\">Code Review Local</a>",
+        "summary": "코드 리뷰의 심각도(Severity) 기준이 추가되고, 기본적으로 숨겨진 넛 및 기존 버그를 표시하는 새로운 플래그(--include-nits, --include-pre-existing) 설명이 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/30baf5f_code-review-local.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/commands\" target=\"_blank\">Commands</a>",
+        "summary": "세션 사용량을 관리할 수 있는 새로운 `/tags` 명령어가 추가되었으며, 종료된 Claude Design 관련 안내 문구가 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/30baf5f_commands.txt"
+      },
+      {
+        "title": "Communications-Kit",
+        "summary": "문서가 삭제되었습니다.",
+        "tag_text": "DELETE",
+        "tag_class": "delete"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/desktop\" target=\"_blank\">Desktop</a>",
+        "summary": "HIPAA 환경에서 데스크톱 토글 및 클라우드 세션/원격 제어 설정 정책이 변경되어 오너의 권한과 설정 방법이 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/30baf5f_desktop.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/env-vars\" target=\"_blank\">Env Vars</a>",
+        "summary": "CLAUDE_CODE_DISABLE_BG_EXIT_HANDOFF 환경 변수 설명이 수정되었고, 클라우드 환경에서의 MCP 서버 스킬 사용 조건이 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/30baf5f_env-vars.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/errors\" target=\"_blank\">Errors</a>",
+        "summary": "클라우드 세션 및 HIPAA 설정 관련 새로운 네트워크 오류 메시지와 대응 가이드가 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/30baf5f_errors.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/gateways\" target=\"_blank\">Gateways</a>",
+        "summary": "게이트웨이 인증 방식에 회사 계정 로그인(company sign-in) 옵션이 추가되었으며, 관련 설명이 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/30baf5f_gateways.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/hipaa-setup\" target=\"_blank\">Hipaa Setup</a>",
+        "summary": "HIPAA 설정 문서가 클라우드 세션, 원격 제어 등을 포함하는 통합 HIPAA 설정(Unified HIPAA Configuration) 지원 내용으로 대폭 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/30baf5f_hipaa-setup.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/legal-and-compliance\" target=\"_blank\">Legal And Compliance</a>",
+        "summary": "HIPAA 설정 및 BAA 적용 범위가 업데이트되어 클라우드 세션과 원격 제어의 커버리지 조건이 명확해졌습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/30baf5f_legal-and-compliance.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/llm-gateway-connect\" target=\"_blank\">Llm Gateway Connect</a>",
+        "summary": "Claude Code 게이트웨이 연결 문서에 기업 계정 로그인 및 상태 확인 항목이 추가되고 추가 구성 제약 사항이 안내되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/30baf5f_llm-gateway-connect.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/llm-gateway-protocol\" target=\"_blank\">Llm Gateway Protocol</a>",
+        "summary": "회사 계정 로그인 기능 지원 및 자동 모드(Auto mode) 오류 디버깅 가이드와 요청 로그 비교 방법이 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/30baf5f_llm-gateway-protocol.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/llm-gateway-rollout\" target=\"_blank\">Llm Gateway Rollout</a>",
+        "summary": "기업 계정(OIDC)을 통한 LLM 게이트웨이 로그인 설정 방법과 관련 환경 설정 가이드가 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/30baf5f_llm-gateway-rollout.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/llm-gateway\" target=\"_blank\">Llm Gateway</a>",
+        "summary": "구독 대체 조건에 회사 계정 로그인(company sign-in) 옵션이 추가되어 인증 관련 설명이 보완되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/30baf5f_llm-gateway.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/managed-settings\" target=\"_blank\">Managed Settings</a>",
+        "summary": "게이트웨이 로그인 키에 새로운 설정(inferenceIdpOidc)이 추가되고 클라우드 Provider 환경에서의 MCP 스킬 제어 옵션이 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/30baf5f_managed-settings.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/model-config\" target=\"_blank\">Model Config</a>",
+        "summary": "기업용 플랜의 모델 제한 설정 방식이 변경되었으며, 자동 모델 설정 및 게이트웨이 인증 관련 예외 사항이 문서에 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/30baf5f_model-config.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/permissions\" target=\"_blank\">Permissions</a>",
+        "summary": "샌드박스 문서 링크가 단순화되어 관련 제한 사항 및 설정 참조로 올바르게 연결되도록 수정되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/30baf5f_permissions.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/plugins__anthropic-marketplaces\" target=\"_blank\">Plugins__Anthropic Marketplaces</a>",
+        "summary": "커뮤니티 플러그인 마켓플레이스(`claude-community`)가 공식적으로 중단됨에 따라, claude.ai를 통한 대체 이용 방법과 마이그레이션 절차가 문서에 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/30baf5f_plugins__anthropic-marketplaces.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/pr-steward-setup\" target=\"_blank\">Pr Steward Setup</a>",
+        "summary": "Renovate나 Dependabot 같은 봇의 풀 리퀘스트에 PR Steward를 연동하여 자동 수정 및 비용 제한을 설정하는 방법이 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/30baf5f_pr-steward-setup.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/pr-steward-troubleshooting\" target=\"_blank\">Pr Steward Troubleshooting</a>",
+        "summary": "봇이 생성한 풀 리퀘스트에 대한 PR Steward 트러블슈팅 가이드와 관련 설정 방법 및 에러 메시지 대응 방안이 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/30baf5f_pr-steward-troubleshooting.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/pr-steward\" target=\"_blank\">Pr Steward</a>",
+        "summary": "PR Steward가 봇의 풀 리퀘스트에서 작동하는 조건과 예외 처리에 대한 정책이 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/30baf5f_pr-steward.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/remote-control\" target=\"_blank\">Remote Control</a>",
+        "summary": "HIPAA 설정 환경에서의 원격 제어 사용 가능 여부와 활성화 방법이 업데이트되었으며, 관련 문제 해결 가이드가 개선되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/30baf5f_remote-control.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/routines\" target=\"_blank\">Routines</a>",
+        "summary": "HIPAA 설정이 적용된 조직을 위한 네트워크 접근 예외 안내가 추가되어 관련 사용자가 올바른 설정을 따를 수 있게 되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/30baf5f_routines.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/sandbox-environments\" target=\"_blank\">Sandbox Environments</a>",
+        "summary": "샌드박스 환경 문서의 보안 경고 내용이 수정되어, 악성 저장소를 통한 우회 가능성과 데이터 유출 및 코드 변조 위험에 대한 설명이 더욱 명확해졌습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/30baf5f_sandbox-environments.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/workflows\" target=\"_blank\">Workflows</a>",
+        "summary": "워크플로우 재개 방법, 실패한 에이전트의 재실행 규칙, 비용 관리 및 중단 관련 설명이 더 명확하게 간소화되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/30baf5f_workflows.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/zero-data-retention\" target=\"_blank\">Zero Data Retention</a>",
+        "summary": "HIPAA 설정 및 BAA 적용 관련 설명이 통합 및 갱신되어 사용자 가이드가 명확해졌습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/30baf5f_zero-data-retention.txt"
+      }
+    ]
+  },
+  {
     "date": "2026-12-13T15:07:41Z",
     "commit_hash": "67188a6",
     "entries": [
