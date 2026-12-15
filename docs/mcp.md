@@ -493,9 +493,9 @@ These calls don't move to the background:
 
 ### MCP tasks that run on the server
 
-An MCP task is a long job, such as a report export or a build, that an MCP server runs itself using the [MCP tasks extension](https://modelcontextprotocol.io/extensions/tasks/overview). In the main conversation, Claude's tool call returns once the server accepts the job, so Claude keeps working unless you [make Claude wait](#make-claude-wait-for-the-result-of-an-mcp-task). When the job ends, the transcript says so and Claude gets the result. Ask Claude for it.
+An MCP task is a long job, such as a report export or a build, that an MCP server runs itself using the [MCP tasks extension](https://modelcontextprotocol.io/extensions/tasks/overview). In the main conversation, Claude's tool call returns once the server accepts the job, so Claude keeps working unless you [make Claude wait](#make-claude-wait-for-the-result-of-an-mcp-task).
 
-Meanwhile, the footer shows a count such as `1 MCP task`, and Claude Code follows the task by checking its status with the server. A task on a remote server keeps running after you exit. To follow it again, [resume the same session](#exit-clear-or-resume-while-an-mcp-task-runs).
+Meanwhile, the footer shows a count such as `1 MCP task`, and Claude Code follows the task by checking its status.
 
 > [!NOTE]
 >
@@ -503,7 +503,7 @@ Meanwhile, the footer shows a count such as `1 MCP task`, and Claude Code follow
 
 #### Stop an MCP task or get its result
 
-To stop a running task, select it in [`/tasks`](https://code.claude.com/docs/en/commands#all-commands) and press `x`, or ask Claude to. Claude Code stops following the task and asks the server to cancel it, though the server may still finish it. Reconnect a disconnected server from `/mcp` first so the cancel request can go out. Claude Code can't follow a stopped task again. Pressing `Esc` doesn't stop a background task.
+To stop a running task, select it in [`/tasks`](https://code.claude.com/docs/en/commands#all-commands) and press `x`, or ask Claude to. Claude Code permanently stops following the task and asks the server to cancel it, though the server may still finish it. Reconnect a disconnected server from `/mcp` first so the cancel request can go out.
 
 When the task ends, a line such as this one appears in the transcript:
 
@@ -511,11 +511,11 @@ When the task ends, a line such as this one appears in the transcript:
 MCP task <server task id> (<server>/<tool>) completed.
 ```
 
-The result goes to Claude, not into the transcript, so ask Claude for it. If Claude is idle when the result arrives, Claude starts on it unprompted. When a [subagent's call](#requirements-for-mcp-tasks) becomes a task in a terminal session, the subagent waits for the result.
+Ask Claude for the result. When a [subagent's call](#requirements-for-mcp-tasks) becomes a task in a terminal session, the subagent waits for the result.
 
 #### Answer a question from an MCP task
 
-A running task can open an [elicitation dialog](#respond-to-mcp-elicitation-requests) to ask you for input. While `/tasks` is open, the dialog stays hidden, so close `/tasks` to answer. Declining is an answer to the server, which then decides whether the task goes on.
+A running task can open an [elicitation dialog](#respond-to-mcp-elicitation-requests) to ask you for input. If `/tasks` is open, close it to see the dialog.
 
 Unless you've set Claude to [wait for the result](#make-claude-wait-for-the-result-of-an-mcp-task), press `Esc` in the dialog to answer later. To reopen the question, run `/tasks`, open the task's details, and press `Enter`. Answering later requires Claude Code v2.1.324 or later.
 
@@ -527,22 +527,23 @@ Outside an interactive terminal session, check whether you can answer, because s
 
 #### Exit, clear, or resume while an MCP task runs
 
-A task on a remote server keeps running after you exit. A stdio server's process stops when Claude Code exits, even though `/tasks` says the server's tasks keep running. Unless that server's documentation says the work outlives the process, let those tasks finish or stop them in `/tasks` first.
+This table shows what happens to a running task when you leave, background, or return to a session:
 
 | Situation | What happens to the task | What you can do |
 | - | - | - |
-| You run `/clear` or `/branch`, or `/resume` another session | While Claude Code stays open, the result arrives in your current conversation | After an exit, `claude --resume` the session the task started in |
-| You exit Claude Code | No exit option cancels a remote server's task, even when the exit dialog lists it under `The following will stop when you exit:` | Stop it in `/tasks` first, or resume the same session later |
-| You return to the task's session interactively: `claude --resume`, `claude --continue`, or `/resume` | Once the server connects, Claude Code follows the task again, and Claude gets the result if it finished meanwhile and the server still knows it | Keep the server's name and connection settings unchanged |
-| You resume the task's session with `--resume` or `--continue` in a one-shot `claude -p "<prompt>"` run | That run doesn't follow the task | Resume interactively, or with `--input-format stream-json` |
-| You start a new session or use `--fork-session` | The new session doesn't follow the task | Resume the session that started it |
+| You run `/clear` or `/branch`, or `/resume` another session that isn't [running in the background](https://code.claude.com/docs/en/sessions.md#resume-a-running-background-session) | While Claude Code stays open, the result arrives in your current conversation | After an exit, `claude --resume` the session the task started in |
+| You exit Claude Code without backgrounding the session | A remote server's task keeps running | Stop it in `/tasks` first, or resume the same session later |
+| You [background the session](https://code.claude.com/docs/en/agent-view.md#send-the-session-to-the-background) and haven't [made Claude wait](#make-claude-wait-for-the-result-of-an-mcp-task) | A task started in the current main conversation moves to the background session if its server is remote, with no `headers` or [`headersHelper`](#use-dynamic-headers-for-custom-authentication) configured. Requires Claude Code v2.1.330 or later | If the task moved, [attach to the background session](https://code.claude.com/docs/en/agent-view.md#attach-to-a-session) and ask Claude for the result |
+| You return interactively to the session that has the task and isn't running in the background: `claude --resume`, `claude --continue`, or `/resume` | Once the server connects, Claude Code follows the task again, and Claude gets the result if it finished meanwhile and the server still knows it | Keep the server's name and connection settings unchanged |
+| You start a new session, use `--fork-session`, or resume in a one-shot `claude -p "<prompt>"` run | That session or run doesn't follow the task | Attach to the session that has the task, or resume that session interactively or with `--input-format stream-json` |
+
+If an MCP task runs on a stdio server, let it finish or stop it in `/tasks` before you exit, unless the server's documentation says tasks continue after it stops. A stdio server's process stops when Claude Code exits.
 
 #### What a call needs to become an MCP task
 
 For the cloud, see [MCP tasks in cloud sessions and claude.ai chats](#mcp-tasks-in-the-cloud). Elsewhere, a tool call can become an MCP task only when it meets all of these conditions, and the server still decides on each call whether to start one:
 
-* The server supports tasks
-* The server is an HTTP, stdio, or claude.ai connector server connected on [protocol revision 2026-07-28](#mcp-client-runtimes). Setting [`MCP_SDK_GENERATION=v1` or `MCP_PROTOCOL_NEGOTIATION=legacy`](https://code.claude.com/docs/en/env-vars) rules that out
+* The server supports tasks and is an HTTP, stdio, or claude.ai connector server connected on [protocol revision 2026-07-28](#mcp-client-runtimes)
 * Anthropic has turned MCP tasks on for your kind of session:
   * Terminal CLI sessions, [Agent SDK](https://code.claude.com/docs/en/agent-sdk/overview.md) sessions, and [GitHub Actions](https://code.claude.com/docs/en/github-actions.md) runs have them on v2.1.304 or later
   * For the VS Code extension and local sessions in the desktop app, see [MCP tasks in VS Code and the desktop app](#mcp-tasks-in-vs-code-and-desktop)
@@ -555,9 +556,7 @@ For the cloud, see [MCP tasks in cloud sessions and claude.ai chats](#mcp-tasks-
   * `CLAUDE_CODE_DISABLE_MCP_TASK_BACKGROUND` not `1`
   * `CLAUDE_CODE_MCP_AUTO_BACKGROUND_MS` not `0`
 
-Any other call is a plain tool call, and [Automatic backgrounding of long tool calls](#automatic-backgrounding-of-long-tool-calls) says which of those move to the background.
-
-Keep an Agent SDK or stream-json session's input open, because the run [doesn't wait for MCP tasks](https://code.claude.com/docs/en/headless.md#mcp-work-when-a-non-interactive-run-ends) after input closes. A one-shot `claude -p "<prompt>"` run doesn't get MCP tasks.
+To get a task's result in an Agent SDK or stream-json session, keep the session's input open [until the task ends](https://code.claude.com/docs/en/headless.md#mcp-work-when-a-non-interactive-run-ends).
 
 #### MCP tasks in VS Code and the desktop app
 
@@ -633,20 +632,18 @@ These are the next steps when Claude reports a problem with the task:
 
 #### Status messages on an MCP task
 
-These messages, in a task's `/tasks` entry or its closing transcript line, mean Claude Code can't reach the server or the task. While one shows in `/tasks`, the job may still be running: Claude Code leaves it alone and keeps checking. The `300s` and configuration messages stay on the entry even after contact returns.
+These messages, in a task's `/tasks` entry or its closing transcript line, mean Claude Code can't reach the server or the task. While one shows in `/tasks`, the job may still be running, and Claude Code keeps checking. The `300s` and configuration messages stay on the entry even after contact returns.
 
-| Message | What is happening | What you can do |
-| - | - | - |
-| `reconnecting…` | The server hasn't answered since a resume, or status checks get no answer | If it stays, reconnect from `/mcp` |
-| `needs a sign-in to <server>` | The server refused a status check | Sign in from `/mcp` |
-| `status requests come back with errors; retrying…` | The server, or a proxy in front of it, answers status checks with errors | Wait while Claude Code retries |
-| `server '<name>' did not reconnect within 300s` | No answered check for five minutes, for example with the connection down or the server disabled | Reconnect from `/mcp` |
-| `server '<name>' asked for a sign-in, and none was accepted within 300s` | After five minutes the server still wants a sign-in | Sign in from `/mcp` |
-| `status requests to server '<name>' came back with errors, and none succeeded in 300s` | Five minutes of error answers | Check the server's own health or logs |
-| `server '<name>' is not configured in this session; the task may still be running on it` | The session has no server by that name, for example it was removed, renamed, or left out of `--mcp-config`, or a claude.ai connector is still loading | Restore the server under the same name, then resume the session again. For a loading connector, nothing: Claude Code follows the task once it appears |
-| A message beginning `server '<name>' was reconfigured to a different transport since this task was created` | A server by that name exists with connection settings that changed since the task started, such as its URL, command, args, env, headers, or timeout | Restore the earlier settings, then resume the session again |
-| `the server rejected this task's id; asking again…` | The server says it doesn't know the task ID. Claude Code keeps asking for up to five minutes | Wait: the message clears if the server recognizes the ID again, or the `outcome unknown.` line follows |
-| A transcript line ending `outcome unknown.`, in one form `expired on the server: outcome unknown.` | The server rejected the ID or refused with another permanent error, and Claude Code stopped following the task | A second call may repeat the work. Before calling the tool again, find out from the server what was done, for example by asking Claude to use the server's other tools |
+| Message | What you can do |
+| - | - |
+| `reconnecting…` | If it remains, reconnect from `/mcp` |
+| `server '<name>' did not reconnect within 300s` | Reconnect from `/mcp` |
+| `needs a sign-in to <server>` or `server '<name>' asked for a sign-in, and none was accepted within 300s` | Sign in from `/mcp` |
+| `status requests come back with errors; retrying…` or `the server rejected this task's id; asking again…` | Wait while Claude Code retries |
+| `status requests to server '<name>' came back with errors, and none succeeded in 300s` | Check the server's health or logs |
+| `server '<name>' is not configured in this session; the task may still be running on it` | If a claude.ai connector is still loading, wait for it. Otherwise, restore the server under the same name, then resume the session again |
+| A message beginning `server '<name>' was reconfigured to a different transport since this task was created` | Restore the earlier connection settings, such as the URL, command, args, env, headers, or timeout, then resume the session again |
+| A transcript line ending `outcome unknown.` | Claude Code stopped following the task, and a second call may repeat the work. Before calling the tool again, find out from the server what was done, for example by asking Claude to use the server's other tools |
 
 #### Time limits on MCP tasks
 
@@ -657,11 +654,11 @@ Outside [cloud sessions and claude.ai chats](#mcp-task-results-in-the-cloud), a 
 To make Claude wait for a task's result in an interactive terminal session, set one of two environment variables, for example in the `env` block of [`settings.json`](https://code.claude.com/docs/en/settings):
 
 * **[`CLAUDE_CODE_MCP_AUTO_BACKGROUND_MS`](https://code.claude.com/docs/en/env-vars) set to `0`**: Claude waits for every MCP tool call until the call ends
-* **[`CLAUDE_CODE_DISABLE_MCP_TASK_BACKGROUND`](https://code.claude.com/docs/en/env-vars) set to `1`**: Claude waits for a task's result. While [automatic backgrounding](#automatic-backgrounding-of-long-tool-calls) is on, it moves the call after two minutes by default, so short tasks finish in place and long ones don't block you. The moved call is a plain background call rather than an MCP task. It doesn't survive exiting the session
+* **[`CLAUDE_CODE_DISABLE_MCP_TASK_BACKGROUND`](https://code.claude.com/docs/en/env-vars) set to `1`**: Claude waits for a task's result. While [automatic backgrounding](#automatic-backgrounding-of-long-tool-calls) is on, the call moves to a background task after two minutes by default. Stay in the session until the call ends, because you lose its result when you exit or background the session
 
 While Claude waits, pressing `Esc` or reaching the [wall-clock limit or idle timeout](#time-limits-on-mcp-tasks) ends the call, and Claude Code asks the server to cancel the task.
 
-If you set `CLAUDE_CODE_DISABLE_BACKGROUND_TASKS` to `1` or start in [bare mode](https://code.claude.com/docs/en/headless.md#start-faster-with-bare-mode), that alone doesn't make Claude wait for MCP tasks. This example sets `CLAUDE_CODE_MCP_AUTO_BACKGROUND_MS` to `0`, so Claude waits for every MCP tool call:
+This example makes Claude wait for every MCP tool call:
 
 ```json settings.json theme={null}
 {
@@ -1973,9 +1970,13 @@ Connector and plugin servers add a prefix, such as `claude_ai_Docs:pdf` for a co
 
 ### Approvals for MCP skills
 
-When Claude loads an MCP skill in [auto mode](https://code.claude.com/docs/en/permission-modes.md#eliminate-prompts-with-auto-mode), the default, you don't see a prompt. The classifier decides whether the skill loads, without reading it. In Manual or `acceptEdits` mode, you see a prompt. Select **Allow this version** to skip the prompt and the classifier until the server changes the skill's files. To remove that approval in the terminal, delete its rule in `/permissions`.
+When Claude tries to load an MCP skill in [auto mode](https://code.claude.com/docs/en/permission-modes.md#eliminate-prompts-with-auto-mode), the classifier replaces [most prompts](https://code.claude.com/docs/en/permission-modes.md#when-auto-mode-falls-back) and decides without reading the skill. In Manual or `acceptEdits` mode, you see a prompt. In the terminal, select **Allow this version**, if shown, to skip the prompt and the classifier until the skill's files change. To remove the approval, delete its rule in `/permissions`.
 
-With an [ask rule](#block-a-servers-skills-or-ask-first) or a connector set to [**Restrict to Always ask**](#restrict-mcp-skills-for-organizations), Claude needs your approval each time, including in auto and `bypassPermissions` modes. In plan mode, you see the prompt even for a version you allowed, unless your terminal session has [bypass available](https://code.claude.com/docs/en/permission-modes.md#skip-all-checks-with-bypasspermissions-mode). Typing a skill's command at the prompt doesn't need approval. For Remote Control, see [Where MCP skills are supported](#where-mcp-skills-are-supported).
+With an [ask rule](#block-a-servers-skills-or-ask-first) or the [**Restrict to Always ask**](#restrict-mcp-skills-for-organizations) option, Claude needs your approval each time it loads a skill, including in auto, plan, and `bypassPermissions` modes. In plan mode without either, you see the prompt for allowed versions too, but the skill can load without a prompt in terminal sessions with [bypass available](https://code.claude.com/docs/en/permission-modes.md#skip-all-checks-with-bypasspermissions-mode).
+
+> [!NOTE]
+>
+> In local sessions, typing a skill's command at the prompt doesn't need approval. For Remote Control, see [supported setups](#where-mcp-skills-are-supported).
 
 #### Set rules for a server's skills
 
@@ -2010,31 +2011,32 @@ Anthropic doesn't scan skills from other connectors or servers, including Direct
 
 ### MCP skill availability
 
-When you sign in with `/login` on a Pro, Max, or Ultra plan, MCP skills are on. With `/login` on a Team or Enterprise plan, they're off until your organization [turns them on](#turn-on-skills-for-an-organization).
+When you sign in with `/login` on a Pro, Max, or Ultra plan, MCP skills are on. With `/login` on a Team or Enterprise plan, they're off until your organization [turns them on](#turn-on-skills-for-an-organization). On a cloud provider such as Amazon Bedrock, MCP skills are off until your administrator [turns them on](#mcp-skills-on-cloud-providers).
 
 With an API key or a Console login, MCP skills are on. They're also on with a [long-lived token](https://code.claude.com/docs/en/authentication.md#generate-a-long-lived-token) from a Pro, Max, Ultra, Team, or Enterprise plan. For these sign-ins, claude.ai connectors don't load, so you can use skills only from other MCP servers.
 
 #### Where MCP skills are supported
 
-You can use MCP skills in the VS Code extension, in local sessions you start in the Desktop app, and in a terminal, including in JetBrains IDEs.
+You can use MCP skills in the VS Code extension, in local sessions you start in the Desktop app, and in a terminal, including in JetBrains IDEs. You can also use them in [cloud sessions](https://code.claude.com/docs/en/claude-code-on-the-web.md) you start at claude.ai/code or in the Desktop or mobile app.
 
-You also need a Fable model, or Claude Opus 4.8, Sonnet 5, Haiku 5.5, or later, and a direct connection to Anthropic with [feature flag fetching](https://code.claude.com/docs/en/env-vars.md#features-that-need-feature-flag-fetching) on. If your setup matches one of these, MCP skills aren't supported:
+You also need a Fable model, or Claude Opus 4.8, Sonnet 5, Haiku 5.5, or later. Unless you use a [cloud provider](#mcp-skills-on-cloud-providers), you need a direct connection to Anthropic with [feature flag fetching](https://code.claude.com/docs/en/env-vars.md#features-that-need-feature-flag-fetching) on. If your setup matches one of these, MCP skills aren't supported:
 
-* **Sessions**: cloud sessions, `claude -p`, `claude remote-control` server mode, [GitHub Actions](https://code.claude.com/docs/en/github-actions.md), and the Agent SDK
-* **Servers in the Desktop app**: connectors, Desktop extensions, and servers from [`claude_desktop_config.json`](https://code.claude.com/docs/en/desktop#mcp-servers-from-the-claude-desktop-chat-app)
-* **Connections**: cloud providers, a custom `ANTHROPIC_BASE_URL`, `apiKeyHelper`, and `ANTHROPIC_AUTH_TOKEN`
-* **Compliance settings**: organizations with a setting such as [HIPAA](https://code.claude.com/docs/en/hipaa-setup.md) or [zero data retention](https://code.claude.com/docs/en/zero-data-retention.md). For connectors, this includes [customer-managed encryption keys](https://platform.claude.com/docs/en/manage-claude/cmek).
+* **Sessions**: `claude -p`, `claude remote-control` server mode, [GitHub Actions](https://code.claude.com/docs/en/github-actions.md), and the Agent SDK
+* **Cloud sessions**: those started with `claude --cloud` or from Slack, [scheduled tasks](https://code.claude.com/docs/en/routines.md), [claude.ai project](https://code.claude.com/docs/en/claude-projects.md) threads, and [self-hosted environments](https://code.claude.com/docs/en/self-hosted-environments)
+* **Servers in the Desktop app**: claude.ai connectors outside cloud sessions, Desktop extensions, and servers from [`claude_desktop_config.json`](https://code.claude.com/docs/en/desktop#mcp-servers-from-the-claude-desktop-chat-app)
+* **Connections**: a custom `ANTHROPIC_BASE_URL`, `apiKeyHelper`, and `ANTHROPIC_AUTH_TOKEN`. On a cloud provider, see the [endpoint requirement](#mcp-skills-on-cloud-providers) instead.
+* **Compliance settings**: organizations with a setting such as [HIPAA](https://code.claude.com/docs/en/hipaa-setup.md) or [zero data retention](https://code.claude.com/docs/en/zero-data-retention.md). For connectors, this includes [customer-managed encryption keys](https://platform.claude.com/docs/en/manage-claude/cmek). On a cloud provider, [your administrator decides](#mcp-skills-on-cloud-providers) instead.
 
 With an API key, a Console login, or a long-lived token, MCP skills are also off if your organization uses customer-managed encryption keys or has product feedback turned off.
 
-To use an MCP skill from your phone or browser, connect to an interactive terminal session over [Remote Control](https://code.claude.com/docs/en/remote-control.md), then ask Claude to use the skill. In Claude Code v2.1.332 or later, you can also send the skill's command. A command you send needs the same [approval](#approvals-for-mcp-skills) as a skill Claude loads.
+To use an interactive terminal session's MCP skills from your phone or browser, connect to the session over [Remote Control](https://code.claude.com/docs/en/remote-control.md), then ask Claude to use a skill. In Claude Code v2.1.332 or later, you can also send the skill's command. A command you send needs the same [approval](#approvals-for-mcp-skills) as a skill Claude loads.
 
 ### MCP skill limitations
 
 Each server shows up to 100 skills. [Scanned skills](#safety-of-mcp-skills) have limits:
 
 * **Size**: 100 KB per text file, 400 KB per skill
-* **Unscanned files**: PNG, JPEG, GIF, BMP, ICO, SVG, PDF, WOFF, WOFF2, TTF, EOT, MP3, MP4, WAV, AVI, MOV, and dependency lock files aren't scanned or counted
+* **Files the scan and these size limits skip**: PNG, JPEG, GIF, BMP, ICO, SVG, PDF, WOFF, WOFF2, TTF, EOT, MP3, MP4, WAV, AVI, MOV, and common dependency lock files
 * **Unsupported files**: skills with an archive, another binary file such as WebP or OTF, or text in folders such as `dist/` don't load
 
 ### Turn on MCP skills for organizations
@@ -2042,11 +2044,23 @@ Each server shows up to 100 skills. [Scanned skills](#safety-of-mcp-skills) have
 To turn on MCP skills for Team or Enterprise members who sign in with `/login`:
 
 * **Connectors**: an [Owner](https://code.claude.com/docs/en/server-managed-settings.md#access-control) turns on the **Skills over MCP** setting in [**Organization settings > Connectors**](https://claude.ai/admin-settings/connectors). Your organization's [**Plugins and skills** setting](https://claude.ai/admin-settings/skills?tab=policy) must also be on.
-* **Other servers, including plugin servers**: set [`disableDirectMcpSkills`](https://code.claude.com/docs/en/settings-reference#disabledirectmcpskills) to `false` in [managed settings](https://code.claude.com/docs/en/managed-settings.md), in the highest-ranked [admin source](https://code.claude.com/docs/en/managed-settings.md#how-claude-code-combines-managed-sources) you use
+* **Other servers, including plugin servers**: set [`disableDirectMcpSkills`](https://code.claude.com/docs/en/settings-reference#disabledirectmcpskills) to `false` in [managed settings](https://code.claude.com/docs/en/managed-settings.md), in the highest-ranked [admin source](https://code.claude.com/docs/en/managed-settings.md#how-claude-code-combines-managed-sources) you use. For cloud sessions, set it in server-managed settings, after you check [how they affect your device settings](https://code.claude.com/docs/en/server-managed-settings.md#settings-precedence)
 
 > [!WARNING]
 >
 > Turn skills on only if you trust your members' servers: skill instructions or code can make Claude take unintended actions, including through [prompt injection](https://code.claude.com/docs/en/security.md#protect-against-prompt-injection).
+
+#### Turn on MCP skills on cloud providers
+
+To turn on MCP skills on a cloud provider, set [`disableDirectMcpSkills`](https://code.claude.com/docs/en/settings-reference#disabledirectmcpskills) to `false` in [managed settings](https://code.claude.com/docs/en/managed-settings.md), in the highest-ranked [admin source](https://code.claude.com/docs/en/managed-settings.md#how-claude-code-combines-managed-sources) that [reaches cloud provider sessions](https://code.claude.com/docs/en/server-managed-settings.md#platform-availability). If that source already sets `disableDirectMcpSkills` to `false` for Team or Enterprise members, MCP skills turn on for cloud provider sessions too.
+
+These cloud providers support MCP skills: Amazon Bedrock, Claude Platform on AWS, Google Cloud's Agent Platform, Claude Models on Google Cloud (Anthropic managed), and Microsoft Foundry. Your developers need Claude Code v2.1.347 or later and a [supported model and session type](#where-mcp-skills-are-supported).
+
+Before you set `disableDirectMcpSkills` to `false`, check your MCP servers, endpoints, and compliance requirements:
+
+* **MCP servers**: turn skills on only if you trust the servers that your developers add. Anthropic [doesn't scan these skills](#safety-of-mcp-skills).
+* **Endpoints**: connect Claude Code to your cloud provider's endpoint. MCP skills stay off when Claude Code connects through a [Claude apps gateway](https://code.claude.com/docs/en/claude-apps-gateway), or when `ANTHROPIC_BEDROCK_BASE_URL` or a similar variable points at a proxy or [LLM gateway](https://code.claude.com/docs/en/llm-gateway).
+* **Compliance**: decide whether your HIPAA or zero data retention requirements allow MCP skills. On a cloud provider, Claude Code doesn't check the compliance settings of your Anthropic organization.
 
 #### Restrict MCP skills for organizations
 
@@ -2055,7 +2069,7 @@ To restrict one connector's skills, open the connector in [**Organization settin
 * **Restrict to Always ask**: Claude needs approval each time it loads a skill
 * **Restrict to Blocked**: no skill loads, including typed commands
 
-Either way, you also restrict the connector's tools that have no restriction of their own. [Per-tool controls](#organization-controls-on-connector-tools) don't apply to skills.
+Either way, you also restrict the connector's unconfigured tools. [Per-tool controls](#organization-controls-on-connector-tools) don't apply to skills.
 
 On devices you manage, people can also sign in with a personal plan, an API key, or a long-lived token, where your organization's defaults don't apply. To turn skills off on those devices, set these keys to `true` in a [managed settings file or MDM policy](https://code.claude.com/docs/en/server-managed-settings.md#platform-availability):
 
@@ -2087,7 +2101,7 @@ If skills from MCP servers are missing, check the [supported setups](#requiremen
 | `Claude Code could not read whether your organization limits this connector` in a prompt | Restart Claude Code |
 | `scan of this skill has no result yet` | Retry in a minute, then tell the server's owner. Some [unsupported files](#limitations-of-mcp-skills) get no result. |
 | `scan cannot take it` or `scan stopped this version` | Tell the server's owner |
-| A connector shows tools but no skills | Ask its provider whether it serves skills to Claude Code. During the beta, Anthropic keeps skills off for some connectors, and no setting changes that. |
+| A connector or server shows tools but no skills | Ask its provider whether it serves skills to Claude Code. During the beta, Anthropic keeps skills off for some connectors. |
 | No **Protocol** row on a connected server's `/mcp` page | Confirm the server supports [MCP revision](#mcp-client-runtimes) 2026-07-28 or later, over HTTP or stdio. If a stdio server takes over 3 seconds to start, change its command from `npx` to the installed program, then select **Reconnect**. |
 | On v2.1.331, a **Protocol** row but no **View skills** option on a connected server's `/mcp` page | Update to Claude Code v2.1.332 or later. Some servers don't list skills to earlier versions. |
 
