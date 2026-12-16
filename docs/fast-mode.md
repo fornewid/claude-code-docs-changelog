@@ -73,7 +73,7 @@ You can run `/fast` while Claude is working, and the speed change takes effect f
 
 Fast mode follows your model switches:
 
-* **Switch away**: when you switch to an unsupported model other than Opus 4.8, such as Opus 4.7, Claude Code turns fast mode off. Before v2.1.221, fast mode stayed on after a switch to Opus 4.7 and the API rejected the requests.
+* **Switch away**: when you switch to an unsupported model other than Opus 4.8, such as Opus 4.7, Claude Code turns fast mode off.
 * **Switch back**: fast mode comes back on a supported Opus model when your saved preference is on. With [per-session opt-in](#require-per-session-opt-in), run `/fast` instead.
 * **Switch to Opus 4.8 on the Anthropic API**: requests fail while fast mode is on. Fast mode stays on through the switch, or comes back when your saved preference is on and [per-session opt-in](#require-per-session-opt-in) isn't set. To use Opus 4.8 at standard speed, run `/fast off`.
 * **Switch to Fable 5.2**: fast mode turns off unless you turned it on while using Fable 5.2. To turn it on, run `/fast` on Fable 5.2. Unless you've set [per-session opt-in](#require-per-session-opt-in), that choice lasts across sessions on the Anthropic API until you turn fast mode off or turn it on with another model.
@@ -168,7 +168,7 @@ Fast mode requires all of the following:
 
 Where you enable fast mode depends on which product your organization uses:
 
-* **Console** (API customers): an admin enables it in [Claude Code preferences](https://platform.claude.com/claude-code/preferences)
+* **Console** (API customers): an admin enables it at [**Capabilities > Claude Code**](https://platform.claude.com/settings/claude-code)
 * **Claude AI** (Team and Enterprise): an Owner enables it at [**Organization settings > Claude Code**](https://claude.ai/admin-settings/claude-code)
 
 Console organizations that use Claude Opus 5 also need provisioned access, as described in [fast mode on the Claude API](https://platform.claude.com/docs/en/build-with-claude/fast-mode). Until your organization has that access, fast mode requests on Opus 5 hit the [fast mode rate limit](#handle-rate-limits) and fall back to standard speed.

@@ -37,6 +37,7 @@ Every key below links to its entry. Scope lists the [files](https://code.claude.
 | [`allowManagedHooksOnly`](#allowmanagedhooksonly) | Run only the [hooks](https://code.claude.com/docs/en/hooks.md) your organization deploys | Hooks and automation | Managed |
 | [`allowManagedMcpServersOnly`](#allowmanagedmcpserversonly) | Make the managed [MCP](https://code.claude.com/docs/en/mcp.md) allowlist the only one that applies | MCP | Managed |
 | [`allowManagedPermissionRulesOnly`](#allowmanagedpermissionrulesonly) | Make [managed settings](https://code.claude.com/docs/en/managed-settings.md) the only settings source of [permission rules](https://code.claude.com/docs/en/permissions.md#managed-settings) | Permission settings | Managed |
+| [`allowNestedModelAccessUnderForceLogin`](#allownestedmodelaccessunderforcelogin) | Allow [`--nested-model-access`](https://code.claude.com/docs/en/self-hosted-environments-reference#runner-cli-flags) on a self-hosted runner host that restricts login | Authentication and providers | Managed |
 | [`alwaysThinkingEnabled`](#alwaysthinkingenabled) | Turn [extended thinking](https://code.claude.com/docs/en/model-config.md#extended-thinking) off for every session | Model and responses | Any file |
 | [`apiKeyHelper`](#apikeyhelper) | Generate the [API credential](https://code.claude.com/docs/en/authentication.md#credential-management) with your own command | Authentication and providers | Any file |
 | [`askUserQuestionTimeout`](#askuserquestiontimeout) | Let an unanswered question [auto-continue](https://code.claude.com/docs/en/tools-reference.md#question-auto-continue-timeout) after idle time | Interface and terminal | User or managed |
@@ -244,9 +245,9 @@ Every key below links to its entry. Scope lists the [files](https://code.claude.
 | [`spinnerTipsEnabled`](#spinnertipsenabled) | Hide tips in the spinner while Claude works | Interface and terminal | Any file |
 | [`spinnerTipsOverride`](#spinnertipsoverride) | Add your own tips to the spinner rotation, or replace the built-in tips | Interface and terminal | Any file |
 | [`spinnerVerbs`](#spinnerverbs) | Add or replace the verbs shown while a turn runs | Interface and terminal | Any file |
-| [`sshConfigs`](#sshconfigs) | Add [SSH connections](https://code.claude.com/docs/en/desktop.md#pre-configure-ssh-connections-for-your-team) to the Desktop environment selector | Remote, desktop, and notifications | User or managed |
-| [`sshHostAllowlist`](#sshhostallowlist) | Limit which hosts [Desktop SSH sessions](https://code.claude.com/docs/en/desktop.md#restrict-which-ssh-hosts-users-can-connect-to) can reach | Remote, desktop, and notifications | Managed |
-| [`sshHostCommands`](#sshhostcommands) | Add [SSH connections whose host comes from a command](https://code.claude.com/docs/en/desktop.md#create-an-ssh-connection-from-a-command) to the Desktop environment selector | Remote, desktop, and notifications | User or managed |
+| [`sshConfigs`](#sshconfigs) | Add [SSH connections](https://code.claude.com/docs/en/desktop-ssh-admin.md#pre-configure-ssh-connections-for-your-team) to the Desktop environment selector | Remote, desktop, and notifications | User or managed |
+| [`sshHostAllowlist`](#sshhostallowlist) | Limit which hosts [Desktop SSH sessions](https://code.claude.com/docs/en/desktop-ssh-admin.md#restrict-which-ssh-hosts-users-can-connect-to) can reach | Remote, desktop, and notifications | Managed |
+| [`sshHostCommands`](#sshhostcommands) | Add [SSH connections whose host comes from a command](https://code.claude.com/docs/en/desktop-ssh-admin.md#create-an-ssh-connection-from-a-command) to the Desktop environment selector | Remote, desktop, and notifications | User or managed |
 | [`statusLine`](#statusline) | Run your own command to render a [status line](https://code.claude.com/docs/en/statusline.md) below the prompt | Interface and terminal | Any file |
 | [`strictKnownMarketplaces`](#strictknownmarketplaces) | Allowlist the [marketplace](https://code.claude.com/docs/en/plugins/overview.md) sources users can add and install from | Plugins and skills | Managed |
 | [`strictPluginOnlyCustomization`](#strictpluginonlycustomization) | Block [skills](https://code.claude.com/docs/en/skills.md), [agents](https://code.claude.com/docs/en/sub-agents.md), [hooks](https://code.claude.com/docs/en/hooks.md), and [MCP servers](https://code.claude.com/docs/en/mcp.md) from user and project sources | Plugins and skills | Managed |
@@ -281,7 +282,7 @@ Every key below links to its entry. Scope lists the [files](https://code.claude.
 | [`worktree`](#worktree) | Configure how Claude Code creates git [worktrees](https://code.claude.com/docs/en/worktrees.md) | Agents, sessions, and worktrees | Any file |
 | [`worktree.baseRef`](#worktree-baseref) | Branch new [worktrees](https://code.claude.com/docs/en/worktrees.md) from the remote default branch or your local HEAD | Agents, sessions, and worktrees | Any file |
 | [`worktree.bgIsolation`](#worktree-bgisolation) | Let background sessions edit the working copy without a [worktree](https://code.claude.com/docs/en/worktrees.md) | Agents, sessions, and worktrees | Any file |
-| [`worktree.location`](#worktree-location) | Choose where [Desktop SSH sessions](https://code.claude.com/docs/en/desktop.md#ssh-sessions) create their worktrees on a remote machine | Agents, sessions, and worktrees | User |
+| [`worktree.location`](#worktree-location) | Choose where [Desktop SSH sessions](https://code.claude.com/docs/en/desktop-ssh.md) create their worktrees on a remote machine | Agents, sessions, and worktrees | User |
 | [`worktree.sparsePaths`](#worktree-sparsepaths) | Check out only the directories you need in each [worktree](https://code.claude.com/docs/en/worktrees.md) | Agents, sessions, and worktrees | Any file |
 | [`worktree.symlinkDirectories`](#worktree-symlinkdirectories) | Symlink large directories into each [worktree](https://code.claude.com/docs/en/worktrees.md) instead of duplicating them | Agents, sessions, and worktrees | Any file |
 | [`wslInheritsWindowsSettings`](#wslinheritswindowssettings) | Have WSL read [managed settings](https://code.claude.com/docs/en/managed-settings.md) from the Windows policy chain | Enterprise and managed settings | Managed |
@@ -657,7 +658,7 @@ This example sets contracted rates for Sonnet 4.6 and then reduces every figure,
 
 Set `multiplier` above 1, up to 10, to mark every figure up. A markup requires Claude Code v2.1.271 or later. Earlier versions ignore a `multiplier` above 1 with a warning and keep the rest of the setting.
 
-For the steps, including how to confirm the rates are in effect, see [Report spend at your contracted rates](https://code.claude.com/docs/en/costs.md#report-spend-at-your-contracted-rates).
+For the steps, including how to confirm the setting loaded, see [Report spend at your contracted rates](https://code.claude.com/docs/en/costs.md#report-spend-at-your-contracted-rates).
 
 #### Fields for `modelPricing`
 
@@ -715,7 +716,7 @@ Run `/effort auto` to clear your saved level for the model you're using. Claude 
 
 Select an [output style](https://code.claude.com/docs/en/output-styles.md) by name. An output style is a saved set of instructions that changes Claude's role, tone, and output format, such as the built-in Explanatory and Learning styles or one you wrote yourself.
 
-If you change this key during a session, Claude uses the new style starting with your next message. For what that message costs in prompt caching, see [Changing output style](https://code.claude.com/docs/en/prompt-caching.md#changing-output-style). Before v2.1.251, the edit applied only after you ran `/clear` or started a new session.
+If you change this key during a session, Claude uses the new style starting with your next message. For what that message costs in prompt caching, see [Changing output style](https://code.claude.com/docs/en/prompt-caching.md#changing-output-style).
 
 * **Scope**: [`Any file`](#scopes)
 * **Type**: string, the name of a [built-in](https://code.claude.com/docs/en/output-styles.md#built-in-output-styles) or [custom](https://code.claude.com/docs/en/output-styles.md#create-a-custom-output-style) output style
@@ -1210,7 +1211,7 @@ In `~/.claude/settings.json`, this example starts sessions in auto mode and deni
 }
 ```
 
-The key applies in `-p` runs, interactive terminal sessions, the [VS Code extension](https://code.claude.com/docs/en/vs-code.md), local sessions and [SSH sessions](https://code.claude.com/docs/en/desktop.md#why-a-task-waits-in-auto-mode-or-bypass-permissions) in the [Desktop app](https://code.claude.com/docs/en/desktop.md), [subagents](https://code.claude.com/docs/en/sub-agents.md), and [agent teams](https://code.claude.com/docs/en/agent-teams.md). To deny what would prompt in a single [non-interactive](https://code.claude.com/docs/en/headless.md) run instead, pass [`--permission-prompts none`](https://code.claude.com/docs/en/headless#turn-off-permission-prompts-in-unattended-runs) with `-p`.
+The key applies in `-p` runs, interactive terminal sessions, the [VS Code extension](https://code.claude.com/docs/en/vs-code.md), local sessions and [SSH sessions](https://code.claude.com/docs/en/desktop-ssh.md) in the [Desktop app](https://code.claude.com/docs/en/desktop.md), [subagents](https://code.claude.com/docs/en/sub-agents.md), and [agent teams](https://code.claude.com/docs/en/agent-teams.md). To deny what would prompt in a single [non-interactive](https://code.claude.com/docs/en/headless.md) run instead, pass [`--permission-prompts none`](https://code.claude.com/docs/en/headless#turn-off-permission-prompts-in-unattended-runs) with `-p`.
 
 #### What else `denyInsteadOfPrompting` stops
 
@@ -1612,13 +1613,13 @@ Claude Code merges entries across every settings scope the session loads. When [
 
 Re-open reading for specific paths inside a region that [`denyRead`](#sandbox-filesystem-denyread) blocks or that's [hidden by default](https://code.claude.com/docs/en/sandbox-reference.md#credentials-hidden-by-default). An exact or wildcard `denyRead` entry stays blocked inside a broader `allowRead` directory.
 
-When a wildcard `denyRead` entry such as `~/**/.env` matches a directory, Claude Code blocks reads of its contents as well. Before v2.1.236 on macOS, Claude Code re-opened the paths a wildcard `denyRead` entry matched wherever a broader `allowRead` entry covered them, and left a matched directory's contents readable.
+When a wildcard `denyRead` entry such as `~/**/.env` matches a directory, Claude Code blocks reads of its contents as well.
 
 * **Scope**: [`Any file`](#scopes), with [limits on project and local settings](https://code.claude.com/docs/en/sandbox-admin-config.md#repository-settings-under-an-admin-required-sandbox). In project or local settings, Claude Code ignores an entry for a credential location that's [hidden by default](https://code.claude.com/docs/en/sandbox-reference.md#credentials-hidden-by-default) or for a path inside one.
 * **Type**: array of path strings, using the [sandbox path prefixes](#sandbox-path-prefixes)
 * **Default**: unset
 
-This blocks reads of your home directory except the project itself:
+In project settings, this example limits what sandboxed commands can read in your home directory and keeps the project readable:
 
 ```json settings.json theme={null}
 {
@@ -1645,7 +1646,7 @@ Honor only the [`allowRead`](#sandbox-filesystem-allowread) entries that come fr
   * `false`: `allowRead` entries from other settings files can merge in
 * **Default**: `false`
 
-This example blocks sandboxed commands from reading the home directory, re-opens `~/work`, and ignores `allowRead` entries from other settings files:
+This example limits what sandboxed commands can read in the home directory, re-opens `~/work`, and ignores `allowRead` entries from other settings files:
 
 ```json managed-settings.json theme={null}
 {
@@ -2122,6 +2123,7 @@ This links three custom-named variables into one AWS credential for re-signing:
 Each named variable must be a whole-value `mask` entry in [`sandbox.credentials.envVars`](#sandbox-credentials-envvars), without `extract` or `decode`, and can fill only one slot across all pairs. These rules also apply:
 
 * The proxy can re-sign requests on the hosts listed in the access key ID entry's `injectHosts`
+* For AWS STS and IAM, the proxy re-signs only `GetCallerIdentity` calls unless that `injectHosts` list has the host's exact name, such as `sts.us-east-1.amazonaws.com`. Other calls can return credentials the sandbox can't mask. Setting the list replaces the default, so keep the key's other hosts in it
 * When `sessionTokenVar` is set, the proxy sends the real token as `x-amz-security-token` on re-signed requests
 * Naming any of the conventional variables in a pair replaces the automatic pairing
 
@@ -2571,8 +2573,9 @@ This example turns off automatic compaction and routes API requests through a pr
 
 #### When Claude Code applies `env` values
 
-* From user settings, `--settings`, and managed settings: at startup, and again in the running session when a saved change alters the merged `env`.
-* From project and local settings: after you trust the workspace, or at startup in `-p` mode, which never shows the trust dialog, and again when a saved change alters the merged `env`.
+* From user settings and managed settings: at startup, and again in a running local session when a saved change alters the merged `env`.
+* From `--settings`: at startup.
+* From project and local settings: after you trust the workspace, or at startup in `-p` mode, which skips the trust dialog. A running [local session](https://code.claude.com/docs/en/glossary.md#cloud-session) reapplies the values when a saved change alters the merged `env`.
 * Variables Claude Code classifies as safe, such as model selection, timeouts and limits, and feature toggles: at startup from every settings file, apart from the [variables project and local settings can't set](#variables-claude-code-ignores-in-env).
 * After you [move the session with `/cd`](https://code.claude.com/docs/en/permissions#move-the-session-to-another-directory) on v2.1.246 or later: the new directory's project and local `env` values, on top of the previous directory's.
 
@@ -2868,7 +2871,7 @@ Set the key to `true` to record them in every permission mode. Requires Claude C
 
 ### `companyAnnouncements`
 
-Show your organization's announcements to users at startup. When you list more than one, Claude Code picks one at random for each session; on a person's very first launch it shows the first entry.
+Show your organization's announcements to users at startup. If you list more than one, users can see a different entry, picked at random, at each launch after their first.
 
 * **Scope**: [`Any file`](#scopes)
 * **Type**: array of strings
@@ -3185,7 +3188,7 @@ Underline misspelled words in the prompt input as you type, using a spell checke
 
 ### `spinnerTipsEnabled`
 
-While Claude works, the spinner line rotates through short tips about Claude Code features, such as "Use Plan Mode to prepare for a complex request before making changes. Press Shift+Tab twice to enable." Set this key to `false` to hide them. Appears in `/config` as **Show tips**.
+While Claude works, the spinner line rotates through short tips about Claude Code features, such as "Use Plan Mode to prepare for a complex request before making changes." Set this key to `false` to hide them. Appears in `/config` as **Show tips**.
 
 * **Scope**: [`Any file`](#scopes)
 * **Type**: Boolean
@@ -3793,7 +3796,7 @@ The reach depends on which file carries the key:
 
 * **In managed settings**: Claude Code disables every configured hook, including managed ones, and keeps running the hooks the [Agent SDK](https://code.claude.com/docs/en/agent-sdk/overview.md) registers in process
 * **In the Agent SDK's `managedSettings` option**: on a machine where an administrator deploys managed settings, Claude Code ignores this key unless the administrator [lets an embedding host add policy](https://code.claude.com/docs/en/managed-settings.md#let-an-embedding-host-add-policy). Where the key takes effect, user, project, local, and plugin hooks stop, as do any in the SDK's `settings` option. An administrator's managed hooks, [force-enabled](#enabledplugins) plugins' hooks, and your [SDK hook callbacks](https://code.claude.com/docs/en/agent-sdk/hooks.md) keep running. Requires Claude Code v2.1.309 or later.
-* **In any other settings file**: Claude Code disables user, project, local, and plugin hooks; managed hooks, Agent SDK hooks, and hooks from plugins force-enabled in managed [`enabledPlugins`](#enabledplugins) keep running
+* **In any other settings file**: Claude Code disables project and local hooks, and in most cases user and plugin hooks. Managed hooks, Agent SDK hooks, and hooks from plugins force-enabled in managed [`enabledPlugins`](#enabledplugins) keep running.
 
 The key also stops [mods](https://code.claude.com/docs/en/plugins/mods/overview.md), which are plugins whose code registers hooks:
 
@@ -3998,7 +4001,7 @@ This example lists `legacy-context` to Claude by name only and hides `deploy` fr
 }
 ```
 
-Overrides don't apply to plugin skills, which you manage through `/plugin`.
+Overrides don't apply to skills from plugins installed from a marketplace, which you manage through `/plugin`.
 
 In managed settings and files passed with `--settings`, a key on a bundled skill's alias, such as `checkup` for `/doctor`, also applies to the skill; see [how alias keys combine with keys on the skill's own name](https://code.claude.com/docs/en/skills.md#override-skill-visibility-from-settings).
 
@@ -4008,7 +4011,7 @@ Turn off the download of the [skills enabled for your claude.ai account](https:/
 
 * **Scope**: [`User, local, or managed`](#scopes), and files passed with `--settings`.
 * **Type**: Boolean
-  * `false`: Claude Code stops downloading synced skills and stops loading the ones already in `~/.claude/skills/synced/`. In user or managed settings, it also moves them to `~/.claude/skills/.trash/`
+  * `false`: Claude Code stops downloading synced skills and can move the ones already downloaded to a [`.trash/` folder](https://code.claude.com/docs/en/claude-directory#cleaned-up-automatically)
   * `true`: the same as unset
 * **Default**: unset, so sessions signed in with your claude.ai account sync your skills
 
@@ -4030,7 +4033,7 @@ Turn off the download of the [plugins enabled for your claude.ai account](https:
   * `true`: the same as unset
 * **Default**: unset, so sessions signed in with your claude.ai account sync your plugins
 
-To turn off one synced plugin rather than all of them, set `"<name>@synced": false` in [`enabledPlugins`](#enabledplugins).
+To turn off one synced plugin that your organization doesn't require, set `"<name>@synced": false` in [`enabledPlugins`](#enabledplugins).
 
 This example stops terminal sessions from downloading the account's plugins:
 
@@ -4200,7 +4203,7 @@ Some source types carry rules beyond the table:
   * Any other form without a scheme: no host, so no `strictKnownMarketplaces` `hostPattern` entry matches it. For a `blockedMarketplaces` `hostPattern`, Claude Code takes a host from a wider set of forms, so a blocklist entry can still match such a form. Before v2.1.234, a `strictKnownMarketplaces` `hostPattern` also matched some forms that git doesn't treat as SSH addresses.
 
   `file` and `directory` sources have no host and never match a `hostPattern` entry.
-* **`pathPattern`**: use it to allow filesystem marketplaces alongside `hostPattern` entries for network sources. `".*"` allows every local path; a narrower pattern such as `"^/opt/approved/"` restricts to a directory.
+* **`pathPattern`**: use it to allow filesystem marketplaces alongside `hostPattern` entries for network sources. A pattern such as `"^/opt/approved/"` matches paths that start with `/opt/approved/`.
 * **`skills-dir`**: any allowlist, even an empty one, stops Claude Code loading [`@skills-dir` plugins](https://code.claude.com/docs/en/plugins/loading#plugins-shared-through-a-repository) from both `~/.claude/skills/` and a project's `.claude/skills/`. To keep loading them, add the `{ "source": "skills-dir" }` entry and leave [`strictPluginOnlyCustomization`](#strictpluginonlycustomization) unset. The entry has no meaning outside this key and `blockedMarketplaces`.
 
 #### Owner wildcards
@@ -4440,7 +4443,7 @@ This example registers a GitHub marketplace and a marketplace from a self-hosted
 
 [What runs before you trust a folder](https://code.claude.com/docs/en/permissions.md#what-runs-before-you-trust-a-folder) compares the trust gate with the other content a repository can supply. You can also write this key as `additionalMarketplaces`; see [Marketplace key aliases](#marketplace-key-aliases).
 
-Set `"autoUpdate": true` alongside `source` to make Claude Code refresh that marketplace and update its installed plugins in the background after startup. When omitted, `claude-plugins-official` and most other official Anthropic marketplaces default to `true`, and third-party marketplaces default to `false`. See [Configure auto-updates](https://code.claude.com/docs/en/plugins/install.md#keep-plugins-updated).
+Set `"autoUpdate": true` alongside `source` to include that marketplace and its installed plugins in [background auto-update](https://code.claude.com/docs/en/plugins/loading.md#when-auto-update-runs). When omitted, `claude-plugins-official` and most other official Anthropic marketplaces default to `true`, and third-party marketplaces default to `false`. See [Configure auto-updates](https://code.claude.com/docs/en/plugins/install.md#keep-plugins-updated).
 
 When more than one settings file defines a marketplace entry under the same name, Claude Code uses the entry from the [highest-precedence file](https://code.claude.com/docs/en/settings.md#settings-precedence) whole. That entry replaces the lower-precedence entry and inherits none of its fields, so a redefinition can't combine one file's `source.headers` credential with a URL another file controls. Before v2.1.228, Claude Code merged same-name entries field by field, so an entry in a higher-precedence file could inherit fields it didn't set, including another file's `headers`.
 
@@ -4449,15 +4452,15 @@ When more than one settings file defines a marketplace entry under the same name
 The `source` object takes one of these forms:
 
 * **`github`**: a GitHub repository, with `repo`
-* **`git`**: any git URL, with `url`
+* **`git`**: a git repository, with `url`
 * **`url`**: a direct URL to a `marketplace.json` file, with `url` and optional `headers` and `headersHelper` for authenticated access. `headersHelper` names a command that prints headers whose values are too short-lived to list in `headers`, and requires Claude Code v2.1.238 or later
 * **`file`**: a local path to a `marketplace.json` file, with `path`
 * **`directory`**: a local filesystem path, with `path`. Use it for development, or for a marketplace your organization [deploys to each machine](https://code.claude.com/docs/en/plugins/mods/admin.md#install-your-organizations-mods).
 * **`settings`**: an inline marketplace declared directly in the settings file without a hosted repository, with `name` and `plugins`
 
-The `git` source type works with any git hosting service, including self-hosted GitLab and Bitbucket. Claude Code clones the repository with the same authentication that `git clone` would use on that machine: configured credential helpers or SSH keys. A provider token such as `GITHUB_TOKEN` takes effect through a credential helper that reads it. See [Private repositories](https://code.claude.com/docs/en/plugins/host-marketplace.md#grant-access-to-a-private-marketplace) for setup details.
+The `git` source type works with any git hosting service, including self-hosted GitLab and Bitbucket. Claude Code clones the repository with git's prompts turned off, using the machine's configured credential helpers or SSH keys. A provider token such as `GITHUB_TOKEN` takes effect through a credential helper that reads it. See [Private repositories](https://code.claude.com/docs/en/plugins/host-marketplace.md#grant-access-to-a-private-marketplace) for setup details.
 
-For `github` and `git` sources, Claude Code never downloads [Git LFS](https://git-lfs.com) content when it clones the marketplace repository to add or update it. LFS-tracked files are checked out as pointer files, and the add or update output reports how many.
+For `github` and `git` sources, Claude Code skips [Git LFS](https://git-lfs.com) content when it clones the marketplace repository to add or update it. LFS-tracked files are checked out as pointer files.
 
 The `skipLfs` field inside the `source` object is accepted and has no effect. Before v2.1.274, Claude Code downloaded LFS content unless you set `"skipLfs": true`.
 
@@ -4919,7 +4922,7 @@ Choose where Claude Code shows [agent team](https://code.claude.com/docs/en/agen
 * **Type**: string, one of:
   * `"in-process"`: teammates run inside your main terminal pane
   * `"auto"`: split panes when you're running inside tmux, or inside iTerm2 with `it2` on your `PATH` or tmux installed; in-process otherwise
-  * `"tmux"`: split panes using tmux or iTerm2, detected from your terminal
+  * `"tmux"`: on macOS, Linux, or WSL, split panes using tmux or iTerm2, detected from your terminal
   * `"iterm2"`: iTerm2 native split panes through the `it2` CLI
 * **Default**: `"in-process"`
 * **Per-session overrides**: `--teammate-mode` takes precedence over this key for one session
@@ -4973,13 +4976,13 @@ Inside a linked worktree, `"head"` resolves to that worktree's `HEAD`, not the m
 
 ### `worktree.symlinkDirectories`
 
-Symlink directories from the main repository into each worktree so you don't duplicate large directories on disk.
+Symlink directories from the main repository into git worktrees that the `--worktree` flag, `EnterWorktree` tool, [isolated subagents](https://code.claude.com/docs/en/worktrees.md#isolate-subagents-with-worktrees), and background sessions create, so you don't duplicate large directories on disk.
 
 * **Scope**: [`Any file`](#scopes)
 * **Type**: array of strings, directory paths relative to the repository root
 * **Default**: unset, so Claude Code symlinks no directories
 
-This example symlinks `node_modules` and `.cache` from the main repository into every new worktree:
+This example symlinks `node_modules` and `.cache` from the main repository:
 
 ```json settings.json theme={null}
 {
@@ -4991,7 +4994,7 @@ This example symlinks `node_modules` and `.cache` from the main repository into 
 
 ### `worktree.sparsePaths`
 
-Check out the listed directories in each worktree through git sparse-checkout. Claude Code writes those directories plus root-level files to disk, which is faster in large monorepos; see [Check out only the directories you need](https://code.claude.com/docs/en/large-codebases.md#check-out-only-the-directories-you-need).
+Check out the listed directories through git sparse-checkout, in the git worktrees that the `--worktree` flag, the `EnterWorktree` tool, [isolated subagents](https://code.claude.com/docs/en/worktrees.md#isolate-subagents-with-worktrees), and background sessions create. Claude Code writes those directories plus root-level files to disk, which is faster in large monorepos; see [Check out only the directories you need](https://code.claude.com/docs/en/large-codebases.md#check-out-only-the-directories-you-need).
 
 * **Scope**: [`Any file`](#scopes)
 * **Type**: array of strings, directory paths relative to the repository root
@@ -4999,7 +5002,7 @@ Check out the listed directories in each worktree through git sparse-checkout. C
 
 Include `.claude` in the list so that each worktree also has the repository's `.claude/settings.json` and `.claude/rules/`.
 
-This example checks out `.claude`, `packages/my-app`, and `shared/utils`, plus root-level files, in each worktree:
+This example checks out `.claude`, `packages/my-app`, and `shared/utils`, plus root-level files:
 
 ```json settings.json theme={null}
 {
@@ -5013,11 +5016,11 @@ While a sparse worktree exists, git enables `extensions.worktreeConfig` in the r
 
 ### `worktree.bgIsolation`
 
-Choose how [background sessions](https://code.claude.com/docs/en/agent-view.md#how-file-edits-are-isolated) isolate their file edits. If you moved a session to the background with `←` or `/background`, that session edits files in place whatever this key says. With `"worktree"`, Claude Code blocks `Edit` and `Write` in the main checkout until the session calls `EnterWorktree`; with `"none"`, background jobs edit the working copy directly. Set `"none"` for a repository where git worktrees are impractical.
+Choose how [background sessions](https://code.claude.com/docs/en/agent-view.md#how-file-edits-are-isolated) isolate their file edits. If you moved a session to the background with `←` or `/background`, that session edits files in place whatever this key says. Set `"none"` for a repository where git worktrees are impractical.
 
 * **Scope**: [`Any file`](#scopes)
 * **Type**: string, one of:
-  * `"worktree"`: Claude Code blocks `Edit` and `Write` in the main checkout until the session calls `EnterWorktree`
+  * `"worktree"`: Claude Code blocks `Edit` and `Write` under the session's current directory in the main checkout until the session calls the `EnterWorktree` tool
   * `"none"`: background jobs edit the working copy directly
 * **Default**: `"worktree"`
 
@@ -5033,7 +5036,7 @@ Outside a git repository, a [`WorktreeCreate` hook](https://code.claude.com/docs
 
 ### `worktree.location`
 
-Choose the folder on a remote machine where [Desktop SSH sessions](https://code.claude.com/docs/en/desktop.md#choose-where-ssh-session-worktrees-go) create their worktrees, instead of `<project-root>/.claude/worktrees/`. Only the desktop app reads this key: `--worktree`, the `EnterWorktree` tool, isolated subagents, and background sessions ignore it. Requires Claude Desktop v1.44121.0 or later.
+Choose the folder on a remote machine where [Desktop SSH sessions](https://code.claude.com/docs/en/desktop-ssh.md) create their worktrees, instead of `<project-root>/.claude/worktrees/`. Only the desktop app reads this key: `--worktree`, the `EnterWorktree` tool, isolated subagents, and background sessions ignore it. Requires Claude Desktop v1.44121.0 or later.
 
 * **Scope**: [`User`](#scopes), in `~/.claude/settings.json` on the remote machine
 * **Type**: string, an absolute path or one that starts with `~/`
@@ -5134,7 +5137,7 @@ Stop Claude Code from registering the `claude-cli://` protocol handler with the 
 Turn off Code sessions that run on the device in the [desktop app](https://code.claude.com/docs/en/desktop.md#local-sessions-on-managed-devices), for deployments where developers should work on remote machines over SSH. With the key set to `true`, users see this in the Code tab:
 
 * **Environment selector**: the entry for the user's computer is grayed out and unselectable, with the tooltip **Disabled by your organization**. On Windows the WSL entry is grayed out the same way, though whether WSL sessions run on a managed device at all is [governed separately](https://code.claude.com/docs/en/admin-setup.md#wsl-sessions-in-claude-code-desktop).
-* **New sessions**: default to the first [SSH connection](https://code.claude.com/docs/en/desktop.md#ssh-sessions) if one is configured
+* **New sessions**: default to the first [SSH connection](https://code.claude.com/docs/en/desktop-ssh.md) if one is configured
 * **Sessions on the device**: the app refuses to start or resume a session on the device, including an SSH connection back to the same machine
 * **SSH sessions to other hosts and cloud sessions**: unaffected
 
@@ -5220,7 +5223,7 @@ Get a push notification on your phone when a permission prompt or question is wa
 
 * **Scope**: [`Any file`](#scopes). Claude Code also reads a value left in `~/.claude.json` by older versions.
 * **Type**: Boolean
-* **Default**: unset, so Claude Code uses the value saved to your account
+* **Default**: unset
 
 ```json settings.json theme={null}
 {
@@ -5228,7 +5231,7 @@ Get a push notification on your phone when a permission prompt or question is wa
 }
 ```
 
-You don't receive notifications with this key alone. To set them up, follow the steps in [Mobile push notifications](https://code.claude.com/docs/en/remote-control.md#mobile-push-notifications).
+If you set this key in `~/.claude/settings.json`, the **Push when actions required** row in `/config` shows that value. To save a value to your account, which notifications follow, change the row. If it already shows the value you want, change it and change it back. To set up notifications, follow the steps in [Mobile push notifications](https://code.claude.com/docs/en/remote-control.md#mobile-push-notifications).
 
 ### `preferredNotifChannel`
 
@@ -5260,7 +5263,7 @@ Pick the default [cloud environment](https://code.claude.com/docs/en/cloud-envir
 * **Scope**: [`Any file`](#scopes). For a self-hosted environment ID, user or managed settings, or the `--settings` flag only.
 * **Type**: string, an environment ID such as `env_...` or `ccpool_...`
 * **Default**: unset, so Claude Code uses the Anthropic-hosted environment when your list has one, and otherwise the first environment in your list that isn't a [Remote Control bridge environment](https://code.claude.com/docs/en/cloud-environments.md#the-default-environment), or the first environment when every one is a bridge environment
-* **Per-session overrides**: `--environment` takes precedence over this key for the one cloud session it creates
+* **Per-session overrides**: `--environment` with a `ccpool_` ID takes precedence over this key for the one cloud session it creates
 
 ```json settings.json theme={null}
 {
@@ -5281,7 +5284,7 @@ Connect [Remote Control](https://code.claude.com/docs/en/remote-control.md) auto
   * `true`: Claude Code connects Remote Control automatically when each interactive session starts, depending on [where you set the key](https://code.claude.com/docs/en/remote-control.md#enable-remote-control-for-all-sessions)
   * `false`: Claude Code waits for `/remote-control`
 * **Default**: unset, so the [auto-connect default](https://code.claude.com/docs/en/remote-control.md#enable-remote-control-for-all-sessions) applies
-* **Per-session overrides**: `--remote-control` turns Remote Control on for one session even when this key is `false`, and no flag turns it off for one session
+* **Per-session overrides**: the `--remote-control` flag turns Remote Control on for one session even when this key is `false`
 
 ```json settings.json theme={null}
 {
@@ -5293,13 +5296,13 @@ Claude Code ignores a `true` from project or local settings, so a repository can
 
 ### `sshConfigs`
 
-Add SSH connections to the [Desktop](https://code.claude.com/docs/en/desktop.md#pre-configure-ssh-connections-for-your-team) environment selector. Administrators use `sshConfigs` to distribute shared connections to a team. Users can select a managed connection and [set their own **Worktree folder**](https://code.claude.com/docs/en/desktop.md#set-the-worktree-folder-on-an-existing-connection) for it. They can't edit its other fields or delete it in the app.
+Add SSH connections to the [Desktop](https://code.claude.com/docs/en/desktop-ssh-admin.md#pre-configure-ssh-connections-for-your-team) environment selector. Administrators use `sshConfigs` to distribute shared connections to a team. Users can select a managed connection and [set their own **Worktree folder**](https://code.claude.com/docs/en/desktop-ssh.md#set-the-worktree-folder-on-an-existing-connection) for it. They can't edit its other fields or delete it in the app.
 
 * **Scope**: [`User or managed`](#scopes). The desktop app reads this key. By default, it reads managed connections from [one managed source](https://code.claude.com/docs/en/managed-settings.md#how-claude-code-combines-managed-sources).
 * **Type**: array of objects, each with required `id`, `name`, and `sshHost` and optional `sshPort` and `sshIdentityFile`
 * **Default**: unset
 
-This example adds one connection named `Dev VM` that connects to `user@dev.example.com`:
+This example adds one connection named `Dev VM` that connects to `dev.example.com`:
 
 ```json settings.json theme={null}
 {
@@ -5307,7 +5310,7 @@ This example adds one connection named `Dev VM` that connects to `user@dev.examp
     {
       "id": "dev-vm",
       "name": "Dev VM",
-      "sshHost": "user@dev.example.com"
+      "sshHost": "dev.example.com"
     }
   ]
 }
@@ -5315,9 +5318,9 @@ This example adds one connection named `Dev VM` that connects to `user@dev.examp
 
 ### `sshHostAllowlist`
 
-Limit the hosts a [Desktop SSH session](https://code.claude.com/docs/en/desktop.md#restrict-which-ssh-hosts-users-can-connect-to) can connect to. Only the Desktop app reads this key; the CLI doesn't. Patterns are case-insensitive: `*` matches any host, `*.example.com` matches `example.com` and every subdomain, and anything else is an exact match against the hostname after `~/.ssh/config` resolution. An empty array turns SSH sessions off.
+Limit the hosts a [Desktop SSH session](https://code.claude.com/docs/en/desktop-ssh-admin.md#restrict-which-ssh-hosts-users-can-connect-to) can connect to. Only the Desktop app reads this key; the CLI doesn't. Patterns are case-insensitive: `*` matches any host, `*.example.com` matches `example.com` and every subdomain, and anything else is an exact match against the hostname after `~/.ssh/config` resolution. An empty array turns SSH sessions off.
 
-With Claude Desktop v3.1623.0 or later, a session's [jump hosts](https://code.claude.com/docs/en/desktop.md#allow-jump-hosts) have to match a pattern too.
+With Claude Desktop v3.1623.0 or later, a session's [jump hosts](https://code.claude.com/docs/en/desktop-ssh-admin.md#allow-jump-hosts) have to match a pattern too.
 
 * **Scope**: [`Managed`](#scopes). If you deliver server-managed settings, set the same list there and on each computer: see [Which SSH host allowlists apply](https://code.claude.com/docs/en/desktop.md#which-ssh-host-allowlists-apply). Without server-managed settings, Desktop reads the key from [one managed source](https://code.claude.com/docs/en/managed-settings.md#how-claude-code-combines-managed-sources) by default. Desktop doesn't read this key from a policy helper, so [set it in the policy or file that names the helper](#keys-that-only-claude-desktop-uses).
 * **Type**: array of hostname patterns
@@ -5337,12 +5340,16 @@ If you set [`managedSourcesBehavior`](#managedsourcesbehavior) to `"merge"` in y
 
 ### `sshHostCommands`
 
-Add SSH connections whose host comes from a command to the [Desktop](https://code.claude.com/docs/en/desktop.md#create-an-ssh-connection-from-a-command) environment selector. When you create a connection or create another machine for it, Desktop runs the entry's command on your computer and connects to the host that the command prints.
+Add SSH connections whose host comes from a command to the [Desktop](https://code.claude.com/docs/en/desktop-ssh-admin.md#create-an-ssh-connection-from-a-command) environment selector. When you create a connection or create another machine for it, Desktop runs the entry's command on your computer and connects to the host that the command prints.
 
-Requires Claude Desktop v3.6556.0 or later on macOS or Linux, or v4.16336.0 or later on Windows, signed in with a Claude account. On Windows, Desktop also has to [connect through the OpenSSH client](https://code.claude.com/docs/en/desktop.md#use-your-ssh-configuration).
+Requires Claude Desktop v3.6556.0 or later on macOS or Linux, or v4.16336.0 or later on Windows, signed in with a Claude account. On Windows, Desktop also has to [connect through the OpenSSH client](https://code.claude.com/docs/en/desktop-ssh.md#use-your-ssh-configuration).
 
-* **Scope**: [`User or managed`](#scopes). Only the desktop app reads this key. It reads managed entries from [one managed settings file or MDM policy](https://code.claude.com/docs/en/desktop.md#distribute-commands-to-your-team) on the computer, and ignores the key in [server-managed settings](https://code.claude.com/docs/en/server-managed-settings.md).
-* **Type**: array of objects, each with required `id`, `name`, and `command` and optional `sshIdentityFile` and `startDirectory`. Desktop doesn't read `command` as shell syntax, so pipes and variables don't work: [write it as a program and its arguments](https://code.claude.com/docs/en/desktop.md#write-the-command).
+* **Scope**: [`User or managed`](#scopes). Only the desktop app reads this key. It reads managed entries from [one managed settings file or MDM policy](https://code.claude.com/docs/en/desktop-ssh-admin.md#distribute-commands-to-your-team) on the computer, and ignores the key in [server-managed settings](https://code.claude.com/docs/en/server-managed-settings.md).
+* **Type**: array of objects, each with required `id`, `name`, and `command` and optional `sshIdentityFile` and `startDirectory`. Desktop doesn't read `command` as shell syntax, so pipes and variables don't work: [write it as a program and its arguments](https://code.claude.com/docs/en/desktop-ssh-admin.md#write-the-command).
+  * `id`: up to 64 ASCII letters, digits, `.`, `_`, and `-`, starting with a letter or digit. Use an `id` that no other entry in `sshHostCommands` or [`sshConfigs`](#sshconfigs) has. Desktop keeps the connection's host under it, so if you change it, the connection starts over with no host, its machines keep running, and Desktop can [still connect to them](https://code.claude.com/docs/en/desktop-ssh-admin.md#remove-an-entry).
+  * `name`: the connection's name in the environment selector, up to 200 characters on one line
+  * `sshIdentityFile`: path to your private key, such as `~/.ssh/id_ed25519`. Omit it to use your SSH configuration or SSH agent.
+  * `startDirectory`: the default folder on the remote machine. Start it with `/` or `~/`, or use `~`.
 * **Default**: unset
 
 This example adds one connection named `Dev box`, where `acme-dev create` stands for your own tool:
@@ -5359,7 +5366,7 @@ This example adds one connection named `Dev box`, where `acme-dev create` stands
 }
 ```
 
-On Windows, a bare name such as `acme-dev` doesn't work, so [start the command with the program's full path](https://code.claude.com/docs/en/desktop.md#write-the-command-on-windows).
+On Windows, [start the command with the program's full path](https://code.claude.com/docs/en/desktop-ssh-admin.md#write-the-command-on-windows).
 
 Before Claude Code v2.1.307, the Edit tool refused a change that added this key to a valid settings file, with the error `Unrecognized field: sshHostCommands`. On those versions, add the key in a text editor instead; Claude Code loads a file that holds the key. In Desktop, the version that counts is the [Code tab's Claude Code version](https://code.claude.com/docs/en/desktop.md#claude-code-version-in-the-code-tab), not your terminal's.
 
@@ -5426,6 +5433,25 @@ Which `env` blocks count as pins depends on where the list is set:
 * **Only server-managed settings set a list**: an `env` value in those server-managed settings counts too
 
 The list doesn't judge a cloud provider's credential and tenancy variables or the network path, such as `HTTPS_PROXY` and certificate settings. Set those for the fleet in the managed `env` block.
+
+### `allowNestedModelAccessUnderForceLogin`
+
+Let `claude -p` commands in a self-hosted runner's sessions use [`--nested-model-access`](https://code.claude.com/docs/en/self-hosted-environments-reference#runner-cli-flags) on a host whose managed settings set [`forceLoginOrgUUID`](#forceloginorguuid), or set [`forceLoginMethod`](#forceloginmethod) to `"claudeai"`. Requires Claude Code v2.1.327 or later.
+
+Set this key on runner hosts only. Any program on the machine can pose as the runner, so with this key set to `true`, `forceLoginOrgUUID` and `forceLoginMethod` aren't a security boundary.
+
+* **Scope**: [`Managed`](#scopes). Set it in the MDM policy if the machine has one, otherwise in a managed settings file. If a [`policyHelper`](#policyhelper) supplies the machine's settings, set it in the helper's output. Claude Code ignores the key in server-managed settings and the [HKCU registry](https://code.claude.com/docs/en/managed-settings.md#where-each-mechanism-stores-the-policy).
+* **Type**: Boolean
+* **Default**: unset
+
+This example allows nested model access on a host that restricts login to one organization:
+
+```json managed-settings.json theme={null}
+{
+  "forceLoginOrgUUID": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+  "allowNestedModelAccessUnderForceLogin": true
+}
+```
 
 ### `apiKeyHelper`
 
@@ -5617,17 +5643,17 @@ Without this key, `/login` connects to any gateway on a private address and noth
 
 Replace the documentation range in the example with your own block. Claude Code refuses the documentation ranges, the ranges that VPN and NAT64 clients use locally, and reserved space that no network is numbered from, such as multicast.
 
-If an entry is invalid, or the value isn't a list of strings, `/login` names the problem and refuses every new gateway sign-in on the machine until you fix the value. Existing sign-ins keep working. See [Allow a gateway on public address space you own](https://code.claude.com/docs/en/claude-apps-gateway#allow-a-gateway-on-public-address-space-you-own) for the full rules and what developers see.
+If an entry is invalid, or the value isn't a list of strings, `/login` names the problem and refuses new gateway sign-ins on the machine until you fix the value. See [Allow a gateway on public address space you own](https://code.claude.com/docs/en/claude-apps-gateway#allow-a-gateway-on-public-address-space-you-own) for the full rules and what developers see.
 
 ### `gcpAuthRefresh`
 
-Run your own command to refresh Google Cloud Application Default Credentials when Claude Code finds they've expired or can't be loaded, so [Google Cloud's Agent Platform](https://code.claude.com/docs/en/google-vertex-ai.md) requests keep working without you re-authenticating by hand.
+Run your own command to refresh Application Default Credentials for a Google Cloud provider, such as [Google Cloud's Agent Platform](https://code.claude.com/docs/en/google-vertex-ai.md), when Claude Code finds they've expired or can't be loaded.
 
 When several Claude Code processes that use the same command and credentials, such as separate terminals or IDE windows, find them expired at the same time, one process runs the command and the rest wait for that run instead of starting their own. A process that has waited 60 seconds with a request pending runs the command itself. To turn this off, set [`CLAUDE_CODE_DISABLE_AUTH_REFRESH_LOCK`](https://code.claude.com/docs/en/env-vars) to `1`.
 
 * **Scope**: [`Any file`](#scopes)
 * **Type**: string, a shell command line
-* **Default**: unset, so Claude Code's credential error tells you to run `gcloud auth application-default login` yourself
+* **Default**: unset, so you refresh the credentials yourself
 
 ```json settings.json theme={null}
 {
@@ -5680,11 +5706,11 @@ Claude Desktop ignores this key, and reads [one of the same name](https://claude
 
 ### `otelHeadersHelper`
 
-Run your own command to generate the headers Claude Code sends with OpenTelemetry exports, for backends whose tokens rotate. Claude Code runs it at startup and periodically after that, and expects a JSON object of string header values on stdout.
+Run your own command to generate the headers Claude Code sends with OpenTelemetry exports over `http/protobuf` or `http/json`, for backends whose tokens rotate. Claude Code runs it at startup and periodically after that, and expects a JSON object of string header values on stdout.
 
 * **Scope**: [`Any file`](#scopes)
 * **Type**: string, an executable path or a shell command line
-* **Default**: unset, so Claude Code adds no helper-generated headers
+* **Default**: unset
 
 ```json settings.json theme={null}
 {
@@ -5864,7 +5890,7 @@ The next time you start an interactive session, a line at startup names the Proj
 This session names claude.ai Project 4b1d7e2a-9c3f-4e8a-b6d1-2f5a7c9e0b13 for usage reports (~/.claude/settings.json)
 ```
 
-Claude Code checks only the value's format, so if the line shows a UUID, compare it with the Project's address. No startup line appears in any `claude -p` or SDK run.
+If the line shows a UUID, check that it matches the address of a Project you can open. No startup line appears in any `claude -p` or SDK run.
 
 * **Scope**: [`Any file`](#scopes)
 * **Type**: string, a Project UUID or a Project ID, or a billing group on a Claude apps gateway
@@ -6020,7 +6046,7 @@ Reject the `--plugin-dir`, `--plugin-url`, `--agents`, and `--mcp-config` CLI fl
 }
 ```
 
-Claude Code still accepts a `--mcp-config` whose servers are all in-process `type: "sdk"` entries, so the Agent SDK and VS Code extension keep working. Users can still add servers with `claude mcp add` or a `.mcp.json` file; for per-server control, set [`allowedMcpServers`](https://code.claude.com/docs/en/managed-mcp) as well. Requires Claude Code v2.1.193 or later.
+Claude Code still accepts a `--mcp-config` whose servers are all in-process `type: "sdk"` entries, so the VS Code extension keeps working. Users can still add servers with `claude mcp add` or a `.mcp.json` file; for per-server control, set [`allowedMcpServers`](https://code.claude.com/docs/en/managed-mcp) as well. Requires Claude Code v2.1.193 or later.
 
 `disableSideloadFlags` also rejects plugin folders from these sources:
 
@@ -6115,7 +6141,7 @@ A few keys add a condition that the table doesn't show:
 * **[`modelOverrides`](#modeloverrides)**: pairs with `availableModels`. Claude Code takes `modelOverrides` from the highest source that sets it, unless a higher source sets `availableModels` without `modelOverrides`. In that case it ignores `modelOverrides` from every source.
 * **[`forceLoginGatewayUrl`](#forcelogingatewayurl), [`gatewayInternalNetworks`](#gatewayinternalnetworks), and the `"gateway"` value of [`forceLoginMethod`](#forceloginmethod)**: Claude Code never reads any of them from server-managed settings, so a value there neither applies nor hides one set in an MDM policy or managed settings file. Among the admin sources on the machine, only the highest-ranked one that carries a policy key supplies them, whether or not server-managed settings are also present.
 * **[`forceLoginOrgUUID`](#forceloginorguuid) and the `"claudeai"` and `"console"` values of [`forceLoginMethod`](#forceloginmethod)**: look up which value applies in [Which managed source supplies login keys](https://code.claude.com/docs/en/managed-settings.md#which-managed-source-supplies-login-keys) rather than in the table.
-* **[`enforceAnthropicSignIn`](#enforceanthropicsignin) and [`allowedAdminConsoleOrgUUIDs`](#allowedadminconsoleorguuids)**: each entry's Scope note says which sources supply the key.
+* **[`enforceAnthropicSignIn`](#enforceanthropicsignin), [`allowedAdminConsoleOrgUUIDs`](#allowedadminconsoleorguuids), and [`allowNestedModelAccessUnderForceLogin`](#allownestedmodelaccessunderforcelogin)**: each entry's Scope note says which sources supply the key.
 * **[`allowedProviders`](#allowedproviders)**: after the table's rule, the machine's own list still limits the result, as its entry's Scope note states.
 
 To confirm which sources combined on a machine, run `/status` and [read the `Setting sources` line](https://code.claude.com/docs/en/managed-settings#read-the-source-in-/status).
@@ -6403,11 +6429,11 @@ Claude Code ignores this key in `settings.json`.
 
 ### `diffTool`
 
-Choose where Claude Code shows the diff of an `Edit` or `Write` change it proposes when a [VS Code](https://code.claude.com/docs/en/vs-code.md) or [JetBrains](https://code.claude.com/docs/en/jetbrains.md#features) IDE is connected: `"auto"` opens it in the IDE's diff viewer, `"terminal"` keeps it in the terminal. Appears in `/config` as **Diff tool** only while Claude Code is connected to a VS Code or JetBrains IDE.
+Choose where Claude Code shows the diff of an `Edit` or `Write` change that it asks you to approve when a [VS Code](https://code.claude.com/docs/en/vs-code.md) or [JetBrains](https://code.claude.com/docs/en/jetbrains.md#features) IDE is connected. Appears in `/config` as **Diff tool** only while Claude Code is connected to a VS Code or JetBrains IDE.
 
 * **Scope**: [`Global config`](#scopes)
 * **Type**: string, one of:
-  * `"auto"`: Claude Code opens the diff in the IDE's diff viewer when a VS Code or JetBrains IDE is connected
+  * `"auto"`: Claude Code opens a diff awaiting your approval in a connected VS Code or JetBrains IDE's diff viewer
   * `"terminal"`: Claude Code keeps the diff in the terminal
 * **Default**: `"auto"`
 
@@ -6514,9 +6540,9 @@ Through v2.1.233, you set this key to the model for [agent team](https://code.cl
 ## See also
 
 * [Configure permissions](https://code.claude.com/docs/en/permissions.md): rule syntax, permission modes, and workspace trust
-* [Environment variables](https://code.claude.com/docs/en/env-vars.md): every `CLAUDE_*`, `ANTHROPIC_*`, and provider variable Claude Code reads
-* [Tools available to Claude](https://code.claude.com/docs/en/tools-reference.md): the built-in tools and which need approval
+* [Environment variables](https://code.claude.com/docs/en/env-vars.md): variables that control Claude Code
+* [Tools available to Claude](https://code.claude.com/docs/en/tools-reference.md): the built-in tools and how each one behaves
 * [Example settings files](https://code.claude.com/docs/en/settings-example.md): a personal file, a team file, and an organization's managed file
 * [Set up managed settings](https://code.claude.com/docs/en/admin-setup.md): how organizations decide what to enforce
 * [Deploy managed settings](https://code.claude.com/docs/en/managed-settings.md): delivery mechanisms, precedence within the managed tier, and invalid entries in managed settings
-* [Debug your configuration](https://code.claude.com/docs/en/debug-your-config.md): `claude doctor` and the Settings Error dialog
+* [Debug your configuration](https://code.claude.com/docs/en/debug-your-config.md): find invalid settings files with the `claude doctor` command

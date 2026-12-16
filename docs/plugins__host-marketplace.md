@@ -110,7 +110,7 @@ When a user adds, installs from, or updates your marketplace, Claude Code runs `
 
 You choose whether the clone runs over SSH or HTTPS by the form of the add command you send users:
 
-* **GitHub `owner/repo`**: Claude Code probes `ssh -T git@github.com` and clones over SSH when the probe succeeds. If the probe fails, or the SSH clone itself fails, it clones over HTTPS. Users on machines without a GitHub SSH key can set `CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1` to skip the probe and clone over HTTPS.
+* **GitHub `owner/repo`**: Claude Code probes `ssh -T git@github.com` and clones over SSH when the probe succeeds. If the probe fails, or the SSH clone itself fails, it usually clones over HTTPS. Users on machines without a GitHub SSH key can set `CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1` to skip the probe and clone over HTTPS.
 * **`git@host:path.git`**: SSH.
 * **`https://example.com/repo.git`**: HTTPS.
 
@@ -300,6 +300,8 @@ To uninstall a removed plugin from users' machines rather than leave a copy behi
 1. Compares what users installed from your marketplace against the entries and the `renames` map, and treats any plugin that is neither listed nor renamed as removed.
 2. Uninstalls each removed plugin from the user, project, and local scopes. Plugins that only managed settings installed stay in place.
 3. Lists each uninstalled plugin under **Needs attention** on the **Installed** tab in `/plugin`.
+
+On v2.1.348 or later, removed plugins stay installed for users whose `github` or `git` marketplace source has a [`path` field](https://code.claude.com/docs/en/plugins/marketplace-reference#fields-by-type) other than `.claude-plugin/marketplace.json`.
 
 ## Authenticate archive downloads
 
