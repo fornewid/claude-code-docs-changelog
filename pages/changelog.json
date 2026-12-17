@@ -1,5 +1,473 @@
 [
   {
+    "date": "2026-12-17T15:07:01Z",
+    "commit_hash": "920e73a",
+    "entries": [
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/admin-setup\" target=\"_blank\">Admin Setup</a>",
+        "summary": "모니터링 및 ZDR(Zero Data Retention) 관련 문서 내용이 구체화되어 관리자가 데이터 처리 정책을 더 정확히 파악할 수 있게 되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/920e73a_admin-setup.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/agent-sdk__agent-loop\" target=\"_blank\">Agent Sdk__Agent Loop</a>",
+        "summary": "ResultMessage에 is_error 필드가 추가되어 성공 상태 내에서의 API 오류를 구분하고 처리하는 로직이 Python과 TypeScript 예제에 반영되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/920e73a_agent-sdk__agent-loop.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/agent-sdk__claude-code-features\" target=\"_blank\">Agent Sdk__Claude Code Features</a>",
+        "summary": "~/.claude.json 글로벌 설정 로딩 방식이 변경되었으며, MCP 서버 로드를 위해 settingSources 지정이 필요해졌습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/920e73a_agent-sdk__claude-code-features.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/agent-sdk__cost-tracking\" target=\"_blank\">Agent Sdk__Cost Tracking</a>",
+        "summary": "다중 결과 메시지(Result Message) 처리 및 비용 누적 방식에 대한 가이드가 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/920e73a_agent-sdk__cost-tracking.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/agent-sdk__secure-deployment\" target=\"_blank\">Agent Sdk__Secure Deployment</a>",
+        "summary": "신뢰할 수 없는 작업 디렉토리 처리 및 settingSources 옵션을 통한 보안 설정 방법이 추가되어 안전한 에이전트 실행을 지원합니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/920e73a_agent-sdk__secure-deployment.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/agent-sdk__subagents\" target=\"_blank\">Agent Sdk__Subagents</a>",
+        "summary": "서브에이전트 상속 및 출력 스캔 관련 문서 내용이 간소화되고 재구성되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/920e73a_agent-sdk__subagents.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/artifacts\" target=\"_blank\">Artifacts</a>",
+        "summary": "아티팩트 권한, 디자인 동기화 단계, 지원되는 소스 파일 형식(HTML 중심) 및 지원 환경(VS Code 확장 등 추가)이 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/920e73a_artifacts.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/authentication\" target=\"_blank\">Authentication</a>",
+        "summary": "API 키 없는 로그인을 조직에서 비활성화하는 방법과 관련 가이드가 추가되어 보안 설정 내용이 보강되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/920e73a_authentication.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/auto-mode-classifier-billing\" target=\"_blank\">Auto Mode Classifier Billing</a>",
+        "summary": "자동 모드 분류기 결제 및 프롬프트 동작 변경사항이 반영되었으며, v2.1.337 이상 버전의 거부 동작 및 게이트웨이 설정 안내가 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/920e73a_auto-mode-classifier-billing.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/auto-mode-config\" target=\"_blank\">Auto Mode Config</a>",
+        "summary": "autoMode.allow 설정 방법이 구체화되어, 설정 파일 위치 지정과 $defaults 포함 및 CLAUDE.md와의 관계에 대한 설명이 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/920e73a_auto-mode-config.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/changelog\" target=\"_blank\">Changelog</a>",
+        "summary": "MCP 서버 이벤트 구독 및 Claude Platform 플러그인 추가, 세션 복원 오류, 서브에이전트 메모리 및 백그라운드 작업 처리 등 대규모 버그 수정과 안정성 개선이 이루어졌습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/920e73a_changelog.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/chrome\" target=\"_blank\">Chrome</a>",
+        "summary": "권한 모드별 브라우저 작업 프롬프트 동작 방식이 더 명확하게 세분화되어 설명되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/920e73a_chrome.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/claude-code-on-the-web\" target=\"_blank\">Claude Code On The Web</a>",
+        "summary": "클라우드 세션에서 로컬 컴퓨터 폴더를 사용하는 기능이 업데이트되어 팀 플랜 및 Windows 지원이 추가되고 설정 방법이 변경되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/920e73a_claude-code-on-the-web.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/claude-directory\" target=\"_blank\">Claude Directory</a>",
+        "summary": "커넥터 다운로드 파일 경로가 추가되고 피드백 임시 보관함 및 세션 파일 정리 동작에 대한 설명이 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/920e73a_claude-directory.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/claude-projects\" target=\"_blank\">Claude Projects</a>",
+        "summary": "Claude 데스크톱 앱의 원격 제어 및 절전 모드 설정 UI 변경 사항을 반영하여 관련 가이드가 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/920e73a_claude-projects.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/cloud-environments\" target=\"_blank\">Cloud Environments</a>",
+        "summary": "Claude를 사용한 환경 설정 기능이 추가되고, 타사 API 키 차단 예외 처리 방법과 보안 주의사항이 문서에 반영되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/920e73a_cloud-environments.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/code-mode\" target=\"_blank\">Code Mode</a>",
+        "summary": "HIPAA 조직 관련 오류 메시지가 추가되어 해당 상황에서의 대응 방법을 제공합니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/920e73a_code-mode.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/code-review-local\" target=\"_blank\">Code Review Local</a>",
+        "summary": "/code-review 명령어의 타겟 미지정 시 동작 조건이 구체화되고, 지원 플랫폼 및 모델별 기본 동작 범위가 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/920e73a_code-review-local.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/commands\" target=\"_blank\">Commands</a>",
+        "summary": "종료된 Claude Design 서비스와 관련된 명령어(/design consent, /design revoke, /design-login)가 삭제되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/920e73a_commands.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/computer-use\" target=\"_blank\">Computer Use</a>",
+        "summary": "macOS 27.0~27.2 버전에서 시스템 설정 내 접근성 권한 항목 위치 변경에 따른 안내가 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/920e73a_computer-use.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/context-window\" target=\"_blank\">Context Window</a>",
+        "summary": "컴팩션 후 토큰 사용량 수치가 갱신되고, 파일 유지 방식이 최신 버전 기준으로 변경되어 컨텍스트 관리 효율성이 높아졌습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/920e73a_context-window.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/costs\" target=\"_blank\">Costs</a>",
+        "summary": "사용량 크레딧 관리 명령어(`/usage-credits`)의 조건 및 콘솔에서의 사용자별 비용 그룹화 조회 방법 문서가 명확하게 개정되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/920e73a_costs.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/cross-session-messaging\" target=\"_blank\">Cross Session Messaging</a>",
+        "summary": "세션 간 메시징 문서에 Agent SDK 앱 관련 설정 예외 사항과 보안 주의사항 노트가 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/920e73a_cross-session-messaging.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/data-usage\" target=\"_blank\">Data Usage</a>",
+        "summary": "Claude-drafted feedback 관련 내용이 삭제되고 클라우드 세션 네트워크 트래픽 설명 및 피드백 제출 안내 문구가 가독성 좋게 수정되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/920e73a_data-usage.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/desktop-ssh\" target=\"_blank\">Desktop Ssh</a>",
+        "summary": "SSH 연결 설정 단계 및 보안 경고 문구가 업데이트되었으며, 야간 작업 유지 시 로그인 갱신 조건과 절차가 명확해졌습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/920e73a_desktop-ssh.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/desktop\" target=\"_blank\">Desktop</a>",
+        "summary": "데스크톱 문서에 중앙 프롬프트 박스 사용법, dontAsk 권한 모드 설정 방법, 제3자 제공자의 자동 모드 지원 내용이 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/920e73a_desktop.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/env-vars\" target=\"_blank\">Env Vars</a>",
+        "summary": "새로운 환경 변수(ANTHROPIC_CONFIG_DIR, CLAUDE_CODE_AUTO_BACKGROUND_TIMEOUT_MS, CLAUDE_CODE_DIM_BEHIND_DIALOGS)가 추가되어 설정 기능이 확장되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/920e73a_env-vars.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/errors\" target=\"_blank\">Errors</a>",
+        "summary": "오류 문서 테이블에 조직 사용 중지, 원격 제어, SSL 인증서 오류 및 모델 폴백 관련 신규 에러 메시지가 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/920e73a_errors.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/feature-availability\" target=\"_blank\">Feature Availability</a>",
+        "summary": "클라우드 제공업체별 기능 가용성 문서가 업데이트되어, 자동 모드(Auto mode)의 모델 지원 및 버전 요구사항이 명시되고 마이크로소프트 파운드리 관련 내용이 수정되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/920e73a_feature-availability.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/github-enterprise-server\" target=\"_blank\">Github Enterprise Server</a>",
+        "summary": "데이터 거주지가 있는 GitHub Enterprise Cloud에서 클라우드 세션을 실행하는 방법에 대한 설정 안내가 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/920e73a_github-enterprise-server.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/headless\" target=\"_blank\">Headless</a>",
+        "summary": "JSON 출력 모드에서 에러 발생 시 처리 방법을 안내하는 가이드가 추가되어, is_error 필드 확인의 중요성이 강조되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/920e73a_headless.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/hipaa-setup\" target=\"_blank\">Hipaa Setup</a>",
+        "summary": "개발자 환경에서 Claude Code가 접근할 수 있는 범위와 리소스를 제한하는 방법이 추가되었으며, 로컬 세션 데이터를 완전히 삭제하기 위한 `claude purge` 명령어 사용법이 구체화되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/920e73a_hipaa-setup.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/hooks\" target=\"_blank\">Hooks</a>",
+        "summary": "훅 환경변수 상속 규칙, 자격 증명 오류 매칭, \"defer\" 동작 방식 및 설정 변경 감지 범위 등 관련 문서가 최신 버전 기준 내용으로 갱신되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/920e73a_hooks.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/keybindings\" target=\"_blank\">Keybindings</a>",
+        "summary": "아티팩트 재개, 워크플로우 키워드 토글, 커스텀 테마 편집 및 설정 관련 단축키가 추가되어 사용성 대폭 향상",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/920e73a_keybindings.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/large-codebases\" target=\"_blank\">Large Codebases</a>",
+        "summary": "additionalDirectories 설정에서 스킬 로드 조건이 변경되고 관련 제약 사항이 수정되어 권한 및 스킬 동작 방식이 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/920e73a_large-codebases.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/llm-gateway-connect\" target=\"_blank\">Llm Gateway Connect</a>",
+        "summary": "게이트웨이 토큰 제한 에러 발생 시 세션 복구 및 예방을 위한 대응 방법이 상세히 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/920e73a_llm-gateway-connect.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/llm-gateway-protocol\" target=\"_blank\">Llm Gateway Protocol</a>",
+        "summary": "Amazon Bedrock 연동 시 자동 모드 유지 방법, 시스템 프롬프트 캐싱 가이드 및 오류 처리 기준이 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/920e73a_llm-gateway-protocol.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/managed-mcp\" target=\"_blank\">Managed Mcp</a>",
+        "summary": "v2.1.337 이상에서 허용 목록 검사 없이 로드되는 claude-artifacts 서버 관련 내용이 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/920e73a_managed-mcp.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/mcp\" target=\"_blank\">Mcp</a>",
+        "summary": "MCP 문서 전반에 걸쳐 디스커버리 캐시, 클라우드 작업 질문 처리, OAuth 스코프 설정, 커넥터 및 MCP 스킬의 지원 범위와 보안 스캐닝 관련 동작 설명이 구체화 및 수정되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/920e73a_mcp.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/model-config\" target=\"_blank\">Model Config</a>",
+        "summary": "모델 가용성 오류 시 대체 모델 전환 메커니즘이 추가되고, 자동 모델 폴백 및 폴백 체인 관련 설명이 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/920e73a_model-config.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/monitoring-usage\" target=\"_blank\">Monitoring Usage</a>",
+        "summary": "OTEL 도구 상세 로깅 옵션, W3C 트레이스 컨텍스트 전파 조건, LLM 요청 스팬 속성 및 재시도 토큰 집계 방식이 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/920e73a_monitoring-usage.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/network-config\" target=\"_blank\">Network Config</a>",
+        "summary": "클라우드 및 Claude Desktop 세션에서의 네트워크 변수 설정 규칙과 제한 사항 문서가 명확하게 개정되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/920e73a_network-config.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/permission-modes\" target=\"_blank\">Permission Modes</a>",
+        "summary": "작업 디렉토리 외부에 대한 읽기 권한 검사 및 서버 측 분류기 리뷰 조건이 구체화되었으며, 데스크톱 모드 선택기 및 자동 모드의 모델 지원 요구사항이 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/920e73a_permission-modes.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/permissions\" target=\"_blank\">Permissions</a>",
+        "summary": "추가된 디렉토리 설정에서 스킬, 커맨드, 서브에이전트를 로드하는 방법에 대한 새로운 가이드와 버전 요구사항이 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/920e73a_permissions.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/plugin-evals\" target=\"_blank\">Plugin Evals</a>",
+        "summary": "plugin eval 명령어의 대상 지정 방식에 `name@inline` 옵션이 추가되어 특정 플러그인 폴더의 케이스 평가가 가능해졌습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/920e73a_plugin-evals.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/plugins__cli-reference\" target=\"_blank\">Plugins__Cli Reference</a>",
+        "summary": "플러그인 CLI 레퍼런스에 v2.1.349 신규 기능 추가: 사용 가능한 플러그인 필드 확장, 상세 에러 원인 및 권한 정보 표시, 인라인 플러그인 평가 타겟 및 `/plugin errors` 명령어 도입.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/920e73a_plugins__cli-reference.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/plugins__create\" target=\"_blank\">Plugins__Create</a>",
+        "summary": "플러그인 생성 후 중복 파일 정리 과정이 상세화되어, 에이전트 설정 유지 여부와 CI 환경 등 예외 상황에 따른 대처법이 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/920e73a_plugins__create.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/plugins__host-marketplace\" target=\"_blank\">Plugins__Host Marketplace</a>",
+        "summary": "플러그인 자동 업데이트 문서 링크 문구가 간결해지고, 마켓플레이스에서 삭제된 플러그인의 제거 범위와 조건에 대한 설명이 보다 명확하게 구체화되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/920e73a_plugins__host-marketplace.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/plugins__marketplace-reference\" target=\"_blank\">Plugins__Marketplace Reference</a>",
+        "summary": "플러그인 마켓플레이스 문서에 새로운 오류 및 경고 메시지(심볼릭 링크 관련 등)가 추가되고, 훅(hooks) 검증 관련 설명이 수정되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/920e73a_plugins__marketplace-reference.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/plugins__mods__admin\" target=\"_blank\">Plugins__Mods__Admin</a>",
+        "summary": "플러그인 관리 문서가 업데이트되어 `$.agent.spawn` API가 추가되고, `http.fetch` 훅의 오류 처리 및 필터링 동작에 대한 설명이 개선되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/920e73a_plugins__mods__admin.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/plugins__mods__create\" target=\"_blank\">Plugins__Mods__Create</a>",
+        "summary": "mods API에 네임스페이스를 추가하는 방법이 새로 문서화되어 커스텀 API 확장 기능 개발이 더욱 용이해졌습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/920e73a_plugins__mods__create.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/plugins__mods__reference\" target=\"_blank\">Plugins__Mods__Reference</a>",
+        "summary": "agent.spawn 이벤트 설명이 구체화되고 mods API 이벤트 반환 조건 및 origin 필드 정보가 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/920e73a_plugins__mods__reference.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/plugins__security\" target=\"_blank\">Plugins__Security</a>",
+        "summary": "플러그인 설치 및 활성화 시 권한 경고 관련 설명이 추가되었으며, 텔레메트리 이벤트 기록에 대한 문구가 명확하게 수정되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/920e73a_plugins__security.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/pr-steward-pull-requests\" target=\"_blank\">Pr Steward Pull Requests</a>",
+        "summary": "PR Steward 지침 편집 버튼 활성화를 위한 설정 변경 안내가 추가되어 사용자의 설정 과정을 더 명확하게 돕습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/920e73a_pr-steward-pull-requests.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/remote-control\" target=\"_blank\">Remote Control</a>",
+        "summary": "폰이나 브라우저에서 새로운 원격 제어 세션을 시작하는 방법이 추가되었으며, 관련 설정 안내가 개선되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/920e73a_remote-control.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/sandbox-admin-config\" target=\"_blank\">Sandbox Admin Config</a>",
+        "summary": "Windows 환경에서 샌드박스 설정 및 동작 방식(failIfUnavailable, credentials 키 등)에 대한 설명이 명확하게 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/920e73a_sandbox-admin-config.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/sandbox-reference\" target=\"_blank\">Sandbox Reference</a>",
+        "summary": "sandbox-reference 문서의 권한 모드 표에서 auto 및 bypassPermissions 모드의 동작 설명에 자동 승인되지 않는 예외 액션 관련 링크가 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/920e73a_sandbox-reference.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/self-hosted-environments-quickstart\" target=\"_blank\">Self Hosted Environments Quickstart</a>",
+        "summary": "셀프 호스팅 러너 설정 가이드와 시크릿 교체 방법이 최신 클로드 코드 버전 요구사항 및 절차에 맞게 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/920e73a_self-hosted-environments-quickstart.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/self-hosted-environments-reference\" target=\"_blank\">Self Hosted Environments Reference</a>",
+        "summary": "자체 호스팅 환경 문서에 헬스체크 호스트 설정, HTTP 준비 상태 프로브(/readyz), 그리고 새로운 프로메테우스 메트릭들이 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/920e73a_self-hosted-environments-reference.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/sessions\" target=\"_blank\">Sessions</a>",
+        "summary": "대화 재개 시 'Resume from summary' 옵션 안내 및 원격 제어 시 세션 표시 이름 규칙에 대한 최신 버전 변경 사항이 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/920e73a_sessions.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/settings-reference\" target=\"_blank\">Settings Reference</a>",
+        "summary": "설정 문서에 알림 미리보기 제어 설정이 추가되고, 피드백 초안 설정이 삭제되었으며, 대체 모델 및 권한 관련 설명이 명확해졌습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/920e73a_settings-reference.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/ship-command-troubleshooting\" target=\"_blank\">Ship Command Troubleshooting</a>",
+        "summary": "GitLab, Bitbucket, Azure DevOps 지원 및 데스크톱 앱 관련 트러블슈팅 안내가 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/920e73a_ship-command-troubleshooting.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/sub-agents\" target=\"_blank\">Sub Agents</a>",
+        "summary": "서브에이전트 설명 제한 경고 안내 문구 수정, Explore 에이전트 오버라이드 보안 제약 추가 및 사용 불가 도구 목록에 CodeHost가 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/920e73a_sub-agents.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/tools-reference\" target=\"_blank\">Tools Reference</a>",
+        "summary": "CodeHost 도구 추가 및 SendFeedback 도구 제거 등 내장 도구 목록이 갱신되었으며, Bash 및 Worktree 도구 관련 설명이 수정되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/920e73a_tools-reference.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/troubleshooting\" target=\"_blank\">Troubleshooting</a>",
+        "summary": "자동 압축(Auto-compaction) 스레싱 에러의 발생 원인 설명이 수정되어 사용자 이해와 원인 파악이 용이해졌습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/920e73a_troubleshooting.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/web-quickstart\" target=\"_blank\">Web Quickstart</a>",
+        "summary": "원격 제어 시작 옵션 확대, /web-setup 명령어의 GitHub 토큰 처리 방식 및 환경 자동 생성 동작이 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/920e73a_web-quickstart.txt"
+      }
+    ]
+  },
+  {
     "date": "2026-12-16T15:07:23Z",
     "commit_hash": "3d7a53a",
     "entries": [

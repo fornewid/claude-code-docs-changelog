@@ -1,0 +1,33 @@
+diff --git a/docs/plugins__mods__create.md b/docs/plugins__mods__create.md
+index adcecdd..2424c59 100644
+--- a/docs/plugins__mods__create.md
++++ b/docs/plugins__mods__create.md
+@@ -54,7 +54,7 @@ Run `/plugin` at the Claude Code prompt and press Tab until the **Installed** ta
+ 
+ **4. Try the mod**
+ 
+-Use what you asked for. For the example prompt, the current branch name appears above the prompt box. To adjust the mod, tell Claude what to change. The mod reloads at the end of each turn that changes its code, so you can try the change as soon as Claude finishes.
++Use what you asked for. If you asked for the git branch mod in the first step, the current branch name appears above the prompt box. To adjust the mod, tell Claude what to change.
+ 
+ If a transcript line that starts with the mod's name says the [change didn't load](https://code.claude.com/docs/en/plugins/mods/troubleshoot.md#this-mods-change-didnt-load), paste that line into your next message when you ask Claude for a fix. Claude doesn't see the line unless you paste it.
+ 
+@@ -321,6 +321,19 @@ You can pass `$` to a function declared at the top level of your hook's file, an
+ 
+ On Claude Code v2.1.299 or later, you can also pass `$` to a function you import from another of your files. Declare it there with the `function` keyword, as in `export function loadNotes($) { ... }`. An imported arrow function fails with `a name bound to a function expression, outside the hook's own file`.
+ 
++### Add a namespace to the mods API
++
++To add a namespace to the mods API, return it from an [`engine.create`](https://code.claude.com/docs/en/plugins/mods/reference#other-mods) hook in your `register` function.
++
++This hook adds `$.greeter.hello`:
++
++```javascript theme={null}
++on('engine.create', async ($, e, next) => {
++  const api = await next(e)
++  return { ...api, greeter: { hello: async ({ name }) => 'Hello, ' + name } }
++})
++```
++
+ ### Test the mod
+ 
+ You can write automated tests for a mod and run them from your shell with `claude plugin test`, with no session, sign-in, or network. A test fires the events your hooks handle and checks what the hooks did.
