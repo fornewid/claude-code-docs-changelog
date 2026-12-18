@@ -1,5 +1,227 @@
 [
   {
+    "date": "2026-12-18T15:07:23Z",
+    "commit_hash": "00cc57d",
+    "entries": [
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/approvals-classifiers\" target=\"_blank\">Approvals Classifiers</a>",
+        "summary": "repo/ 분류기의 실행 트리거 조건 및 커밋 메시지 읽기 권한 등 세부 동작 사양이 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/00cc57d_approvals-classifiers.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/approvals-github-rules\" target=\"_blank\">Approvals Github Rules</a>",
+        "summary": "Claude 조직 내 권한 범위가 Admin 또는 Owner에서 Owner 단독으로 변경되어 보안 제어가 강화되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/00cc57d_approvals-github-rules.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/approvals-policy\" target=\"_blank\">Approvals Policy</a>",
+        "summary": "승인 정책 문서에 조건식(if), 승인 재사용(reuse), 보호된 파일 관련 보안 주의사항 및 예시가 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/00cc57d_approvals-policy.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/approvals-troubleshooting\" target=\"_blank\">Approvals Troubleshooting</a>",
+        "summary": "리뷰 스레드 해결 후 승인 체크가 통과되지 않을 때의 원인 확인 방법과 findings 키 수정 및 재오픈 절차가 상세히 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/00cc57d_approvals-troubleshooting.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/authentication\" target=\"_blank\">Authentication</a>",
+        "summary": "클라우드 제공자 인증 및 게이트웨이 로그인 조건 관련 문서가 가독성을 높이기 위해 간결한 문장과 글머리 기호 형태로 개정되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/00cc57d_authentication.txt"
+      },
+      {
+        "title": "Champion-Kit",
+        "summary": "문서가 삭제되었습니다.",
+        "tag_text": "DELETE",
+        "tag_class": "delete"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/changelog\" target=\"_blank\">Changelog</a>",
+        "summary": "Claude Code 2.1.352 릴리스: 스택 브랜치 코드 리뷰, MCP 규칙 설정 및 플러그인 리다이렉트 기능이 추가되었으며, 다수의 버그 수정과 안정성 개선이 포함되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/00cc57d_changelog.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/claude-apps-gateway-deploy\" target=\"_blank\">Claude Apps Gateway Deploy</a>",
+        "summary": "Okta, Entra ID, Google Workspace 등의 IdP 설정 가이드가 하위 섹션으로 분리 및 구조화되었으며, 리프레시 토큰 및 다중 게이트웨이 동작 설명이 개선되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/00cc57d_claude-apps-gateway-deploy.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/claude-apps-gateway-on-aws\" target=\"_blank\">Claude Apps Gateway On Aws</a>",
+        "summary": "AWS 상의 Claude 앱 게이트웨이 배포 문서가 전반적으로 명확하고 간결한 표현으로 개선되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/00cc57d_claude-apps-gateway-on-aws.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/claude-apps-gateway-on-gcp\" target=\"_blank\">Claude Apps Gateway On Gcp</a>",
+        "summary": "GCP Claude 앱 게이트웨이 문서 내 프록시 설정, trusted_proxies 구성 가이드 및 Cloud Run 배포 설명이 구체화되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/00cc57d_claude-apps-gateway-on-gcp.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/claude-apps-gateway-spend-limits\" target=\"_blank\">Claude Apps Gateway Spend Limits</a>",
+        "summary": "지출 한도 설정 가이드 문서가 개정되어, Admin API 사용법, 그룹별 예산 풀링, 그리고 PostgreSQL 장애 시 페일오픈/페일클로즈 동작 방식 등이 명확하게 정리되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/00cc57d_claude-apps-gateway-spend-limits.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/claude-apps-gateway\" target=\"_blank\">Claude Apps Gateway</a>",
+        "summary": "Claude apps gateway 문서의 가독성 향상을 위해 불필요한 목차와 본문 내용을 간소화하고, 보안 관련 주의사항을 일부 수정했습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/00cc57d_claude-apps-gateway.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/cloud-environments\" target=\"_blank\">Cloud Environments</a>",
+        "summary": "설정 스크립트에서 네트워크 보안 비밀을 사용하는 방법이 추가되었으며, 관련 제약 조건과 캐싱 동작 변경 사항이 반영되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/00cc57d_cloud-environments.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/costs\" target=\"_blank\">Costs</a>",
+        "summary": "계약 요금 설정(modelPricing) 가이드가 업데이트되어 overrides 및 multiplier 옵션 설명이 명확해졌습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/00cc57d_costs.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/data-usage\" target=\"_blank\">Data Usage</a>",
+        "summary": "로컬에서 실행한 세션 데이터의 삭제 방법이 추가되어 사용자가 개인 데이터를 더 쉽게 관리할 수 있게 되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/00cc57d_data-usage.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/desktop-ios-simulator\" target=\"_blank\">Desktop Ios Simulator</a>",
+        "summary": "엄격한 샌드박스 모드에서의 시뮬레이터 동작 방식, 관리자 설정(Managed Settings) 및 iOS 시뮬레이터 도구 사용에 대한 정책이 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/00cc57d_desktop-ios-simulator.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/desktop-ssh-troubleshooting\" target=\"_blank\">Desktop Ssh Troubleshooting</a>",
+        "summary": "구형 암호화 방식 및 Incompatible SSH server 오류에 대한 트러블슈팅 가이드가 추가되고 관련 문서 링크가 수정되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/00cc57d_desktop-ssh-troubleshooting.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/desktop-ssh\" target=\"_blank\">Desktop Ssh</a>",
+        "summary": "데스크톱 SSH 연결 문서가 개정되어, 호스트 입력 방법, 워크트리 폴더 설정 단계, 호스트 키 확인 절차 등이 더 명확하게 정리되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/00cc57d_desktop-ssh.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/desktop\" target=\"_blank\">Desktop</a>",
+        "summary": "claude.ai 채팅을 Claude Code로 이동하는 기능과 새로운 관리형 설정 옵션(`allowMobileSimulatorToolsOutsideSandbox`)이 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/00cc57d_desktop.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/fast-mode\" target=\"_blank\">Fast Mode</a>",
+        "summary": "Google Cloud 내 Anthropic 관리형 Claude 모델에 대한 빠른 모드(Fast mode) 지원 내용이 새롭게 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/00cc57d_fast-mode.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/feature-availability\" target=\"_blank\">Feature Availability</a>",
+        "summary": "Google Cloud(Anthropic 관리형) 환경에서 빠른 모드(Fast mode) 지원 여부가 조건부 사용 가능으로 변경되고 관련 안내가 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/00cc57d_feature-availability.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/gateways\" target=\"_blank\">Gateways</a>",
+        "summary": "게이트웨이 문서의 내용이 간소화되고, CI 파이프라인 및 인증 관련 주의사항이 노트 형식으로 재구성되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/00cc57d_gateways.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/llm-gateway-protocol\" target=\"_blank\">Llm Gateway Protocol</a>",
+        "summary": "LLM 게이트웨이 프로토콜 문서에서 백그라운드 작업 모델의 동작 방식 설명이 업데이트되었고 문서 내 링크와 텍스트 표현이 수정되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/00cc57d_llm-gateway-protocol.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/managed-settings\" target=\"_blank\">Managed Settings</a>",
+        "summary": "관리형 설정의 제한 사항에 저장소 API 키와 관련된 보안 항목이 추가되어 서버 관리형 설정의 예외 상황을 명시합니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/00cc57d_managed-settings.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/mcp\" target=\"_blank\">Mcp</a>",
+        "summary": "Team 및 Enterprise 플랜에서 MCP 스킬이 기본 활성화되는 일정과 보안 검사, 컴라이언스 설정 관련 가이드가 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/00cc57d_mcp.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/monitoring-usage\" target=\"_blank\">Monitoring Usage</a>",
+        "summary": "비용 및 토큰 카운터의 측정 기준이 업데이트되었으며, 스트리밍 응답 관련 측정 설명이 삭제되어 모니터링 정확도가 개선되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/00cc57d_monitoring-usage.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/network-config\" target=\"_blank\">Network Config</a>",
+        "summary": "Claude Desktop 로컬 세션에서의 프록시 및 NO_PROXY 설정 방법이 추가되었으며, 관련 환경 변수 및 설정 파일 적용 가이드가 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/00cc57d_network-config.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/self-hosted-environments-deploy\" target=\"_blank\">Self Hosted Environments Deploy</a>",
+        "summary": "러너 종료 타이밍, 드레인 설정, 그리고 자동 모드(Auto mode) 관련 설정 가이드가 최신 변경 사항을 반영하여 명확하게 수정되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/00cc57d_self-hosted-environments-deploy.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/server-managed-settings\" target=\"_blank\">Server Managed Settings</a>",
+        "summary": "저장소 설정에서 콘솔 API 키를 사용할 때 서버 관리형 설정 적용이 중단되는 시나리오와 대응 방안이 문서에 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/00cc57d_server-managed-settings.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/settings-reference\" target=\"_blank\">Settings Reference</a>",
+        "summary": "iOS 시뮬레이터 도구 제어 설정이 추가되고, modelPricing의 캐시 라이트 필드가 세분화되었으며, MCP 스킬 기본 활성화 일정 등 주요 설정 옵션이 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/00cc57d_settings-reference.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/skills\" target=\"_blank\">Skills</a>",
+        "summary": "claude.ai 커넥터 기반 MCP 스킬 사용을 위한 최소 버전 요구사항(v2.1.347 이상)이 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/00cc57d_skills.txt"
+      }
+    ]
+  },
+  {
     "date": "2026-12-17T15:07:01Z",
     "commit_hash": "920e73a",
     "entries": [
