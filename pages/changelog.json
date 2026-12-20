@@ -1,5 +1,109 @@
 [
   {
+    "date": "2026-12-20T15:06:52Z",
+    "commit_hash": "304296a",
+    "entries": [
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/advisor\" target=\"_blank\">Advisor</a>",
+        "summary": "어드바이저(Advisor) 도구의 지원 중단(Deprecated) 일정 및 대체 사용 방법이 안내되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/304296a_advisor.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/agent-sdk__permissions\" target=\"_blank\">Agent Sdk__Permissions</a>",
+        "summary": "plan 모드에서 자동 모드 분류기 동작 조건이 수정되었으며, 2027년 2월 16일 이후 세션에 대한 권한 처리 변경 사항이 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/304296a_agent-sdk__permissions.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/auto-mode-classifier-billing\" target=\"_blank\">Auto Mode Classifier Billing</a>",
+        "summary": "자동 모드 분류기 청구 문서에서 2027년 2월 정책 변경 관련 예외 조항과 제공자 조건 등의 세부 내용이 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/304296a_auto-mode-classifier-billing.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/changelog\" target=\"_blank\">Changelog</a>",
+        "summary": "Claude Code 2.1.353 릴리스: JSON 출력 개선, 샌드박스 및 권한 관리 강화, VSCode 및 웹 환경 기능 추가와 다수의 버그가 수정되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/304296a_changelog.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/claude-security\" target=\"_blank\">Claude Security</a>",
+        "summary": "샌드박스 인증 방식 지원 여부 안내가 추가되고, GitHub Actions 워크플로우의 버전 업데이트 및 설정 방법이 개선되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/304296a_claude-security.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/cli-reference\" target=\"_blank\">Cli Reference</a>",
+        "summary": "--advisor 플래그 설명에 어드바이저 기능이 20년에 걸쳐 지원 중단 및 종료될 예정이라는 안내가 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/304296a_cli-reference.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/commands\" target=\"_blank\">Commands</a>",
+        "summary": "어드바이저(Advisor) 도구가 2027년 1월부터 폐지 및 비활성화될 예정이라는 내용이 명령어 문서에 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/304296a_commands.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/desktop-ssh-admin\" target=\"_blank\">Desktop Ssh Admin</a>",
+        "summary": "데스크톱 연결 해제 시 작업 유지 조건에 Microsoft OpenSSH Server 9.5가 명시되어 호환성 정보가 구체화되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/304296a_desktop-ssh-admin.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/desktop-ssh\" target=\"_blank\">Desktop Ssh</a>",
+        "summary": "Windows 원격 머신에서 OpenSSH Server 9.5 사용 시 연결 종료 후에도 태스크가 유지된다는 세부 동작 조건이 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/304296a_desktop-ssh.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/feature-availability\" target=\"_blank\">Feature Availability</a>",
+        "summary": "Advisor 기능이 2027년 1월에 종료될 예정이라는 지원 중단(deprecated) 공지가 기능 가용성 문서에 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/304296a_feature-availability.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/glossary\" target=\"_blank\">Glossary</a>",
+        "summary": "Advisor 모델 기능이 폐기 예정(deprecated)으로 변경되었으며 2027년 1월부터 종료된다는 안내가 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/304296a_glossary.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/google-vertex-ai\" target=\"_blank\">Google Vertex Ai</a>",
+        "summary": "Google Cloud 연동 방식별 안내 노트 내용이 명확하게 재구성되어 사용자가 적절한 설정 문서를 쉽게 찾을 수 있도록 개선되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/304296a_google-vertex-ai.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/pr-steward-setup\" target=\"_blank\">Pr Steward Setup</a>",
+        "summary": "셀프 호스팅 환경에서 PR Steward 실행 시 필요한 최소 버전 업데이트 일정 및 임시 환경 변수 관련 주의사항이 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/304296a_pr-steward-setup.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/settings-reference\" target=\"_blank\">Settings Reference</a>",
+        "summary": "advisorModel 설정의 2027년 1월 deprecation 안내가 추가되었고, skipAutoPermissionPrompt 설정이 v2.1.353부터 동작하지 않도록 변경되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/304296a_settings-reference.txt"
+      }
+    ]
+  },
+  {
     "date": "2026-12-19T15:06:20Z",
     "commit_hash": "e244de7",
     "entries": [
