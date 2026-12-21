@@ -60,7 +60,7 @@ This file ranks above `.claude/settings.json` and below the `--settings` flag an
 
 **`.claude/rules/`**
 
-**When it loads**: Rules without `paths:` frontmatter load at session start. Rules with `paths:` load when Claude reads, writes, or edits a matching file
+**When it loads**: Rules without `paths:` frontmatter load at session start. Rules with `paths:` load [on demand](https://code.claude.com/docs/en/memory.md#path-specific-rules) for matching files
 
 Project instructions split into topic files. Like CLAUDE.md, rules are guidance that Claude Code doesn't enforce. For enforced behavior use [hooks](https://code.claude.com/docs/en/hooks.md) or [permissions](https://code.claude.com/docs/en/permissions.md).
 
@@ -162,7 +162,7 @@ An example of a topic file. Claude saves each memory in its own topic file, pick
 
 **`~/.claude/rules/`**
 
-**When it loads**: Rules without `paths:` frontmatter load at session start. Rules with `paths:` load when Claude reads, writes, or edits a matching file
+**When it loads**: Rules without `paths:` frontmatter load at session start. Rules with `paths:` load [on demand](https://code.claude.com/docs/en/memory.md#path-specific-rules) for matching files
 
 Same format as project [`.claude/rules/`](#ce-rules), applied to every project on this machine. Use this for conventions you want across all your work, like personal code style or commit message format.
 
@@ -344,7 +344,7 @@ Claude Code deletes the files in the paths below once they're older than [`clean
 
 Session files in `sessions/`, auto memory, and Claude Desktop and Cowork transcripts each follow their own retention rule:
 
-* **`sessions/`**: contains one small file per running session, used to detect concurrent sessions and crashes. Claude Code removes each file when its session exits and can clear crash leftovers when a later session starts.
+* **`sessions/`**: contains small files for each running session, including one used to detect concurrent sessions and crashes. Claude Code removes each file when its session exits and can clear crash leftovers when a later session starts.
 * **`seed-admin/`**: scratch git directories Claude Code makes while packaging your repository for an [ultrareview](https://code.claude.com/docs/en/ultrareview.md) or a [cloud session upload](https://code.claude.com/docs/en/claude-code-on-the-web.md#send-local-repositories-without-github). When an upload ends, or in a later session if it was interrupted, Claude Code removes that upload's directory and leaves `seed-admin/` in place.
 * **Auto memory**: the sweep doesn't delete the memory files in a project's [auto memory](https://code.claude.com/docs/en/memory.md#auto-memory) directory, `projects/<project>/memory/`. Claude Code removes that directory only if it has been empty for the whole retention period. Before v2.1.228, the sweep treated folders inside the memory directory as session data and could delete old files beneath it.
 * **Claude Desktop and Cowork transcripts**: Claude Code keeps the transcript of a session you started or most recently continued in Claude Desktop or Cowork at any age. To give these transcripts an age limit, set [`desktopSessionCleanupPeriodDays`](https://code.claude.com/docs/en/settings-reference#desktopsessioncleanupperioddays). Requires Claude Code v2.1.248 or later; earlier versions delete them after `cleanupPeriodDays`.
