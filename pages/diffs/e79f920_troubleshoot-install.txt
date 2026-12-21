@@ -1,0 +1,60 @@
+diff --git a/docs/troubleshoot-install.md b/docs/troubleshoot-install.md
+index d25c1ea..1551d4f 100644
+--- a/docs/troubleshoot-install.md
++++ b/docs/troubleshoot-install.md
+@@ -39,6 +39,7 @@ The following table lists install and login error messages and symptoms, with a
+ | `CRYPT_E_NO_REVOCATION_CHECK` or `CRYPT_E_REVOCATION_OFFLINE` | [Work around blocked revocation checks](#tls-or-ssl-connection-errors) |
+ | `Failed to fetch version` or can't reach download server | [Check network and proxy settings](#check-network-connectivity), or for a certificate error, [configure corporate CA certificates](#tls-or-ssl-connection-errors) |
+ | `The connection dropped while downloading the update` or `Download timed out: exceeded the total deadline` | [Run the update again or set your proxy](#the-connection-dropped-while-downloading-the-update) |
++| `Failed to get latest version`, `Failed to get manifest`, or `Failed to download binary` | [Find the error behind the message and fix it](#windows-install-script-download-errors) |
+ | `Release verification failed for Claude Code` | [Run `claude update` or `claude install` again](#release-verification-failed) |
+ | `Auto-update failed · Run claude doctor` in red in the session footer | [Run `claude update` from your shell](#auto-update-failed) |
+ | `did not return a version` from `claude update` or `claude install` | To see what the download server returns, run `curl -s https://downloads.claude.ai/claude-code-releases/latest`. In PowerShell, type `curl.exe` instead of `curl`. If the output isn't a version number, allow `downloads.claude.ai` through your network filter or proxy. Then retry the update or install |
+@@ -61,6 +62,7 @@ The following table lists install and login error messages and symptoms, with a
+ | `running scripts is disabled on this system` or `PSSecurityException` | [Allow the npm shims to run](#running-scripts-is-disabled-on-this-system) |
+ | `Error: claude native binary not installed` | [Complete the npm install](#native-binary-not-found-after-npm-install) |
+ | `npm skipped the install script` | [Fix an npm 12 install](#fix-an-npm-12-install) |
++| `Native package "<name>" not found in full` during an npm install or update | Free up space if the disk is full, then run the install again |
+ | `npm error code ENOTEMPTY` during update or reinstall | [Remove the leftover package directory](#npm-enotempty-during-update-or-reinstall) |
+ | `'claude' is not recognized` right after an update on Windows | [Restore `claude.exe` from its backup](#claude-exe-missing-after-an-update-on-windows) |
+ | On Windows, the install command prints script text and nothing installs | [Run the complete install command](#wrong-install-command-on-windows) |
+@@ -125,6 +127,10 @@ This example sets both proxy variables, then runs the installer through your pro
+ 
+ > [tab] Windows PowerShell
+ >
++> In Windows PowerShell 5.1, the version included with Windows, make sure your proxy is also set on the Windows **Settings > Network & internet > Proxy** page. The install script downloads through that proxy.
++>
++> Then run these commands in a new PowerShell window:
++>
+ > ```powershell theme={null}
+ > $env:HTTP_PROXY = 'http://proxy.example.com:8080'
+ > $env:HTTPS_PROXY = 'http://proxy.example.com:8080'
+@@ -222,7 +228,7 @@ First check that the program is there at all, then check whether its folder is i
+ >
+ > ```powershell theme={null}
+ > $currentPath = [Environment]::GetEnvironmentVariable('PATH', 'User')
+-> [Environment]::SetEnvironmentVariable('PATH', "$currentPath;$env:USERPROFILE\.local\bin", 'User')
++> [Environment]::SetEnvironmentVariable('PATH', ("$currentPath;$env:USERPROFILE\.local\bin" -replace ';+', ';').TrimStart(';'), 'User')
+ > ```
+ >
+ > Restart your terminal for the change to take effect.
+@@ -633,6 +639,19 @@ For `CRYPT_E_NO_REVOCATION_CHECK` or `CRYPT_E_REVOCATION_OFFLINE`, go to step 4.
+ 
+ The end of the message gives the reason. If it's a certificate error such as `unable to verify the first certificate`, see [TLS or SSL connection errors](#tls-or-ssl-connection-errors). For any other reason, see [Check network connectivity](#check-network-connectivity).
+ 
++### `Failed to get latest version`, `Failed to get manifest`, or `Failed to download binary`
++
++These messages mean the Windows install script stopped while getting the version number, the manifest, or the binary from `downloads.claude.ai`. Find the specific error after the message's first colon in PowerShell, or in the `curl` line printed above the message in CMD.
++
++Fix the cause if it's a locked file, a TLS error, or your network, then run the install command again:
++
++* **`The process cannot access the file`**: [clear the Claude Code downloads folder](#the-process-cannot-access-the-file-during-windows-install)
++* **A TLS or certificate error, such as `SSL/TLS secure channel` or `schannel`**: follow [TLS or SSL connection errors](#tls-or-ssl-connection-errors)
++* **Any other error with `Failed to get latest version`**: run the check in [Check network connectivity](#check-network-connectivity) and fix any problem it shows
++* **Any other error with `Failed to get manifest` or `Failed to download binary`**: run the install command again
++
++If the same specific error comes back, [report the problem](#still-stuck).
++
+ ### The connection dropped while downloading the update
+ 
+ The connection to the download server closed while `claude install` or `claude update` was fetching the Claude Code binary, and the retries didn't recover. Claude Code retries the download when the connection drops, the transfer stalls, or the downloaded file fails its checksum, up to three attempts in total. A completed HTTP error, such as a 404, isn't retried because the server already answered. Before v2.1.202, a single dropped connection failed the download immediately with the bare error `aborted` instead of retrying.

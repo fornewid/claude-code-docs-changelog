@@ -1,5 +1,179 @@
 [
   {
+    "date": "2026-12-21T15:07:44Z",
+    "commit_hash": "e79f920",
+    "entries": [
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/best-practices\" target=\"_blank\">Best Practices</a>",
+        "summary": "CLAUDE.md 및 훅 설정과 관련된 가이드라인이 명확하게 개선되었으며, AGENTS.md 파일 통합 방법 및 세부 명령어 사용법이 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e79f920_best-practices.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/claude-apps-gateway-config\" target=\"_blank\">Claude Apps Gateway Config</a>",
+        "summary": "게이트웨이 세션의 기본 모델 설정 방법, 버전 고정 기능, 그리고 Claude Code 외의 프로그램을 차단하는 `require_loaded_settings` 옵션이 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e79f920_claude-apps-gateway-config.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/claude-apps-gateway-deploy\" target=\"_blank\">Claude Apps Gateway Deploy</a>",
+        "summary": "감사 이벤트 목록에 device.token이 추가되고, 개발자 게이트웨이 토큰을 사용하는 다른 프로그램을 감지하는 방법이 문서화되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e79f920_claude-apps-gateway-deploy.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/claude-projects\" target=\"_blank\">Claude Projects</a>",
+        "summary": "데스크톱 앱에서 로컬 세션을 프로젝트로 이동하는 기능에 대한 안내와 관련 세부 사항이 문서에 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e79f920_claude-projects.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/env-vars\" target=\"_blank\">Env Vars</a>",
+        "summary": "새로운 환경 변수(CLAUDE_CODE_DISABLE_IN_PROCESS_SHELL_READS)가 추가되고 기존 동시 서브에이전트 제한 설명이 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e79f920_env-vars.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/errors\" target=\"_blank\">Errors</a>",
+        "summary": "오류 문서(errors.md)에 크레딧 부족, GitLab 토큰 제거, 원격 제어, 로그인 만료 및 모델 가용성과 관련된 새로운 오류 메시지 항목들이 대거 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e79f920_errors.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/google-vertex-ai\" target=\"_blank\">Google Vertex Ai</a>",
+        "summary": "모델 핀 설정 후 구버전 숨기기 기능과 1M 컨텍스트 윈도우 설정 관련 문서 내용이 일부 수정 및 보완되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e79f920_google-vertex-ai.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/headless\" target=\"_blank\">Headless</a>",
+        "summary": "백그라운드 작업 결과 출력을 위한 earlier_results 배열과 서브에이전트 대기 시간 설정 환경 변수가 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e79f920_headless.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/hooks\" target=\"_blank\">Hooks</a>",
+        "summary": "훅 이벤트 JSON 필드에 model과 context_window가 추가되었고, Agent SDK를 통한 지연된 툴 호출 재개 방법 및 Stop 훅 동작 설명이 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e79f920_hooks.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/large-codebases\" target=\"_blank\">Large Codebases</a>",
+        "summary": "대규모 코드베이스 문서의 경로별 규칙 로딩 방식과 조건에 대한 설명이 최신화되어 정확한 동작 이해를 돕습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e79f920_large-codebases.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/llm-gateway-protocol\" target=\"_blank\">Llm Gateway Protocol</a>",
+        "summary": "클로드 앱스 Gateway에서 토큰 카운팅 501 응답 시 유료 모델 요청으로 대체하는 동작 및 관련 상세 내용이 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e79f920_llm-gateway-protocol.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/mcp\" target=\"_blank\">Mcp</a>",
+        "summary": "MCP 구독 중단 조건이 변경되어, 사용자의 메시지 없이 20회 응답 시 이벤트 응답이 중단되도록 수정되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e79f920_mcp.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/memory\" target=\"_blank\">Memory</a>",
+        "summary": "쉘 명령어를 통한 파일 변경 시 경로 범위 규칙이 로드되지 않는 제약사항과 세션 시작 시 규칙 설정의 필요성이 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e79f920_memory.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/model-config\" target=\"_blank\">Model Config</a>",
+        "summary": "모델 설정 문서에 Sonnet 4.6 요금제 변경 사항, 클라우드 제공자 모델 거부 시 자동 전환 안내, 그리고 사용 제한 및 허용 목록 관련 내용이 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e79f920_model-config.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/plugin-evals\" target=\"_blank\">Plugin Evals</a>",
+        "summary": "플러그인 평가(plugin-evals) 문서에 플러그인 권한 훅(mod) 승인 기능, JSON 결과 필드, 신뢰 및 권한 부여 관련 설명이 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e79f920_plugin-evals.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/plugins__loading\" target=\"_blank\">Plugins__Loading</a>",
+        "summary": "플러그인 및 마켓플레이스 자동 업데이트 조건과 환경변수 설정에 대한 설명이 명확하게 개선되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e79f920_plugins__loading.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/plugins__troubleshooting\" target=\"_blank\">Plugins__Troubleshooting</a>",
+        "summary": "데스크톱 앱에서 플러그인이 업데이트되지 않는 문제를 해결하기 위한 터미널 명령어 기반의 수동 업데이트 가이드가 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e79f920_plugins__troubleshooting.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/remote-control\" target=\"_blank\">Remote Control</a>",
+        "summary": "팀/기업용 신뢰할 수 있는 기기 설정 가이드가 개정되었으며, 새로운 명령어(/plan, /subtask, /autofix-pr, /ultrareview) 지원이 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e79f920_remote-control.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/self-hosted-environments-configuration\" target=\"_blank\">Self Hosted Environments Configuration</a>",
+        "summary": "오케스트레이터의 헬스 및 메트릭스 엔드포인트를 루프백(127.0.0.1)에만 노출하는 방법과 관련된 쿠버네티스 프로브 설정 가이드가 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e79f920_self-hosted-environments-configuration.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/self-hosted-environments-deploy\" target=\"_blank\">Self Hosted Environments Deploy</a>",
+        "summary": "셀프 호스팅 환경 배포 문서의 문제 해결 섹션에 stdin 차단 확인 방법과 메모리 부족 및 오류 출력 관련 새 문제 해결 항목이 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e79f920_self-hosted-environments-deploy.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/self-hosted-environments-reference\" target=\"_blank\">Self Hosted Environments Reference</a>",
+        "summary": "오케스트레이터의 헬스 및 메트릭스 엔드포인트를 로컬 루프백 인터페이스로 제한하는 새로운 `--health-host` 플래그가 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e79f920_self-hosted-environments-reference.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/sub-agents\" target=\"_blank\">Sub Agents</a>",
+        "summary": "claude-code-guide 서브에이전트의 모델 대체 규칙이 구체화되었고, v2.1.349부터 시스템 메모리에 따라 동시 실행 가능한 서브에이전트 기본 제한이 변경되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e79f920_sub-agents.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/tools-reference\" target=\"_blank\">Tools Reference</a>",
+        "summary": "Bash 도구의 기능 설명과 Windows 환경에서의 읽기 전용 명령어 설정이 추가되었으며, Worktree 관련 제약 조건이 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e79f920_tools-reference.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/troubleshoot-install\" target=\"_blank\">Troubleshoot Install</a>",
+        "summary": "설치 및 업데이트 오류(Windows 스크립트 및 npm 오류)에 대한 문제 해결 가이드가 추가되고, PowerShell 환경 변수 설정 경로 정제 로직이 개선되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/e79f920_troubleshoot-install.txt"
+      }
+    ]
+  },
+  {
     "date": "2026-12-20T15:06:52Z",
     "commit_hash": "304296a",
     "entries": [
