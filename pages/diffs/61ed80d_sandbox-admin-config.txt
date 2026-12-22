@@ -1,0 +1,12 @@
+diff --git a/docs/sandbox-admin-config.md b/docs/sandbox-admin-config.md
+index b0a9f5b..311d600 100644
+--- a/docs/sandbox-admin-config.md
++++ b/docs/sandbox-admin-config.md
+@@ -139,6 +139,7 @@ Developers can add entries to the following keys, on top of your managed entries
+ 
+ * `excludedCommands`
+ * [`filesystem.allowWrite`](https://code.claude.com/docs/en/settings-reference#sandbox-filesystem-allowwrite)
++* [`filesystem.ask`](https://code.claude.com/docs/en/settings-reference#sandbox-filesystem-ask)
+ * [`network.allowUnixSockets`](https://code.claude.com/docs/en/settings-reference#sandbox-network-allowunixsockets)
+ * [`network.allowMachLookup`](https://code.claude.com/docs/en/settings-reference#sandbox-network-allowmachlookup)
+ * [`ignoreViolations`](https://code.claude.com/docs/en/settings-reference#sandbox-ignoreviolations)

@@ -1,5 +1,452 @@
 [
   {
+    "date": "2026-12-22T15:07:58Z",
+    "commit_hash": "61ed80d",
+    "entries": [
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/accessibility\" target=\"_blank\">Accessibility</a>",
+        "summary": "접근성 설정 테이블에 새로운 환경 변수(CLAUDE_AX_ANNOUNCEMENT_HOLD_MS)가 추가되고 기존 설명이 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/61ed80d_accessibility.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/admin-setup\" target=\"_blank\">Admin Setup</a>",
+        "summary": "관리자 설정 문서에서 구독 요구 사항 표현이 변경되고, GitHub 계정 연결 및 해제 방법과 관련된 설명이 명확하게 재구성되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/61ed80d_admin-setup.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/advisor\" target=\"_blank\">Advisor</a>",
+        "summary": "Claude Code 어드바이저 모델의 역량 순위 및 지원 버전 테이블이 최신 모델 스펙에 맞추어 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/61ed80d_advisor.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/agent-sdk__python\" target=\"_blank\">Agent Sdk__Python</a>",
+        "summary": "1M 토큰 컨텍스트 설정 안내가 개정되고, 파일 검색 결과에 메시지 중단 여부를 나타내는 stoppedByMessage 필드가 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/61ed80d_agent-sdk__python.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/agent-sdk__typescript\" target=\"_blank\">Agent Sdk__Typescript</a>",
+        "summary": "세션 포크, 원격 제어, 사용량 통계를 위한 알파 함수와 MCP 서버 설정 옵션, 훅 입력 필드 등이 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/61ed80d_agent-sdk__typescript.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/agent-sdk__user-input\" target=\"_blank\">Agent Sdk__User Input</a>",
+        "summary": "SandboxNetworkAccess 툴 추가에 따른 사용자 입력 및 툴 승인 가이드라인이 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/61ed80d_agent-sdk__user-input.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/amazon-bedrock\" target=\"_blank\">Amazon Bedrock</a>",
+        "summary": "Amazon Bedrock 문서에 Claude Opus 5.6 및 Sonnet 5.6 기본 모델 업데이트, 데이터 retention 요구사항, 그리고 시작 모델 검사 로직 변경 사항이 반영되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/61ed80d_amazon-bedrock.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/approvals-classifiers\" target=\"_blank\">Approvals Classifiers</a>",
+        "summary": "승인 분류기 문서에서 리뷰어 제거 방법이 구체화되었고, 분류기 재실행 조건에 동일 diff 내 세 번의 답변 제한 항목이 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/61ed80d_approvals-classifiers.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/approvals-policy\" target=\"_blank\">Approvals Policy</a>",
+        "summary": "클라우드 세션(Cloud Session) 커밋 처리 방식, 승인 정책의 작성자 좌석(Seat) 규칙, 그리고 대규모 PR 제한에 대한 문서가 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/61ed80d_approvals-policy.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/approvals-pull-requests\" target=\"_blank\">Approvals Pull Requests</a>",
+        "summary": "특정 분류기를 개별 재실행하는 새로운 명령어(`@claude approvals rerun <classifier>`)와 관련 가이드가 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/61ed80d_approvals-pull-requests.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/artifacts\" target=\"_blank\">Artifacts</a>",
+        "summary": "아티팩트 정의, 공유 권한에 따른 표시 규칙, 그리고 CSP 제약 사항 등 전반적인 가이드라인이 최신 정책에 맞게 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/61ed80d_artifacts.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/auto-mode-config\" target=\"_blank\">Auto Mode Config</a>",
+        "summary": "Auto 모드에서 Claude가 거부 규칙을 읽고 차단된 행동을 회피할 수 있게 되며, 관련 보안 주의사항과 설정 방법이 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/61ed80d_auto-mode-config.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/changelog\" target=\"_blank\">Changelog</a>",
+        "summary": "Claude Code 2.1.353 버전을 통해 JSON 출력 기능 개선, 샌드박스 및 권한 관리 강화, UI/UX 편의성 향상, 그리고 다수의 버그가 수정되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/61ed80d_changelog.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/chrome\" target=\"_blank\">Chrome</a>",
+        "summary": "크롬 브라우저 연동 문서가 전면 개편되어 사전 요구사항, 미지원 환경, 설치 프롬프트 및 사용법 관련 가이드가 더욱 명확하게 정리되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/61ed80d_chrome.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/claude-apps-gateway-config\" target=\"_blank\">Claude Apps Gateway Config</a>",
+        "summary": "Opus 5.6 및 Sonnet 5.6 모델 설정 가이드가 추가되고, 게이트웨이 보안 설정 및 권한 규칙 관련 설명이 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/61ed80d_claude-apps-gateway-config.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/claude-apps-gateway-deploy\" target=\"_blank\">Claude Apps Gateway Deploy</a>",
+        "summary": "데이터 흐름 및 규정 준수(Compliance) 섹션의 설명이 구체화되었으며, v2.1.354 이후 버전에서 발생할 수 있는 TLS 키 교환 관련 부팅 오류 및 해결 방법이 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/61ed80d_claude-apps-gateway-deploy.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/claude-apps-gateway\" target=\"_blank\">Claude Apps Gateway</a>",
+        "summary": "Claude Apps Gateway 문서가 데이터 흐름, 모델 설정(Opus/Sonnet 5.6 추가), 그리고 Claude Desktop 부모 설정(parent settings) 동작에 대한 설명이 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/61ed80d_claude-apps-gateway.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/claude-code-on-the-web\" target=\"_blank\">Claude Code On The Web</a>",
+        "summary": "고가치 작업 발굴을 위한 `/big-bets` 명령어 추가, 클라우드 세션 설정 및 만료 관련 안내가 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/61ed80d_claude-code-on-the-web.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/claude-directory\" target=\"_blank\">Claude Directory</a>",
+        "summary": "도구 결과 디렉토리 설명에 긴 메시지 저장 내용이 추가되고, 멀티 디바이스 환경에서 세션 누락 가능성에 대한 주의사항이 새로 안내됩니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/61ed80d_claude-directory.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/claude-projects\" target=\"_blank\">Claude Projects</a>",
+        "summary": "Claude 프로젝트 문서에 세션 이동 및 클라우드 세션 관련 기능 설명이 업데이트되었으며, 새로운 '다른 프로젝트에 메시지 보내기' 섹션이 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/61ed80d_claude-projects.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/cloud-environments\" target=\"_blank\">Cloud Environments</a>",
+        "summary": "클라우드 환경 문서 내 Claude Tag 채널 설정, 네트워크 접근 제어, 그리고 클라우드 세션에서 로드되는 설정 및 MCP 서버 관련 조건이 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/61ed80d_cloud-environments.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/code-mode\" target=\"_blank\">Code Mode</a>",
+        "summary": "Code Mode 요구사항에 향후 출시될 최신 모델 지원 항목이 추가되어 선택의 폭이 넓어졌습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/61ed80d_code-mode.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/code-review-customize\" target=\"_blank\">Code Review Customize</a>",
+        "summary": "AGENTS.md 파일 지원 추가 및 관련 규칙 설명이 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/61ed80d_code-review-customize.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/commands\" target=\"_blank\">Commands</a>",
+        "summary": "새로운 명령어 `/big-bets`가 추가되었으며 `/desktop` 명령어 설명이 플랫폼 및 로그인 요구사항을 반영하여 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/61ed80d_commands.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/computer-use\" target=\"_blank\">Computer Use</a>",
+        "summary": "macOS 15 백그라운드 제어 및 전체 화면 모드 관련 가이드가 추가되고, 권한 설정 및 문제 해결 내용이 수정되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/61ed80d_computer-use.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/corporate-launcher\" target=\"_blank\">Corporate Launcher</a>",
+        "summary": "VS Code 확장 프로그램의 챗 패널이 런처 외부에서 시작되는 문제를 해결하기 위해 claudeProcessWrapper 설정 방법을 추가했습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/61ed80d_corporate-launcher.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/data-usage\" target=\"_blank\">Data Usage</a>",
+        "summary": "claude.ai 계정에서 로컬 실행 세션 삭제 시 원격 제어 세션 및 아카이브된 세션의 처리 방법에 대한 설명이 구체화되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/61ed80d_data-usage.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/debug-your-config\" target=\"_blank\">Debug Your Config</a>",
+        "summary": "MCP 서버 승인 절차 및 문제 해결 가이드가 대화형 터미널 세션 기준으로 명확하게 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/61ed80d_debug-your-config.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/desktop-ios-simulator\" target=\"_blank\">Desktop Ios Simulator</a>",
+        "summary": "데스크톱 앱의 iOS 시뮬레이터에 화면 요소를 직접 선택하여 클로드에게 전달하는 기능과 관련 요구 버전이 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/61ed80d_desktop-ios-simulator.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/desktop-ssh-admin\" target=\"_blank\">Desktop Ssh Admin</a>",
+        "summary": "원격 머신 프로세스 종료 단계, 멤버 오프보딩 및 SCIM 처리 절차, 파일 접근 감사 방법 등이 명확하게 재구성 및 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/61ed80d_desktop-ssh-admin.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/desktop-ssh-troubleshooting\" target=\"_blank\">Desktop Ssh Troubleshooting</a>",
+        "summary": "구형 암호화 방법 및 SSH 세션 환경 변수 설정에 대한 문제 해결 가이드가 더 상세한 단계별 지침으로 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/61ed80d_desktop-ssh-troubleshooting.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/desktop\" target=\"_blank\">Desktop</a>",
+        "summary": "세션 시작 옵션, 브라우저 보안 승인 규칙, PR 자동 수정 및 병합 기능, SSH/WSL 환경에서의 파일 편집 권한 등이 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/61ed80d_desktop.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/env-vars\" target=\"_blank\">Env Vars</a>",
+        "summary": "새로운 환경 변수(CLAUDE_AX_ANNOUNCEMENT_HOLD_MS, CLAUDE_CODE_EMIT_STARTUP_TIMING)가 추가되고 기존 설명이 갱신되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/61ed80d_env-vars.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/errors\" target=\"_blank\">Errors</a>",
+        "summary": "원격 제어, MCP 인증, 이미지 처리, 모델 가용성 및 데이터 보존 정책 등과 관련된 새로운 오류 메시지와 대응 가이드가 문서에 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/61ed80d_errors.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/feature-availability\" target=\"_blank\">Feature Availability</a>",
+        "summary": "기능 가용성 문서가 업데이트되어 새로운 `/big-bets` 기능이 추가되고, Fast 모드 및 음성 통화 지원 범위와 조건이 변경되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/61ed80d_feature-availability.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/github-actions\" target=\"_blank\">Github Actions</a>",
+        "summary": "GitHub Actions 문서의 리뷰 및 자동화 모드 설명, 일일 리포트 설정, API 키 및 모델 설정 관련 가이드가 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/61ed80d_github-actions.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/github-enterprise-server\" target=\"_blank\">Github Enterprise Server</a>",
+        "summary": "GitHub Enterprise Server 문서가 업데이트되어 조직 플러그인 설정 요구사항, 관리형 설정 예시 및 클라우드 세션 트러블슈팅 내용이 개선되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/61ed80d_github-enterprise-server.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/google-vertex-ai\" target=\"_blank\">Google Vertex Ai</a>",
+        "summary": "Agent Platform의 데이터 공유 정책 추가, 기본 모델 버전 업데이트(Opus/Sonnet 5.6) 및 시작 모델 검증 로직이 개선되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/61ed80d_google-vertex-ai.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/interactive-mode\" target=\"_blank\">Interactive Mode</a>",
+        "summary": "인터랙티브 모드 문서에 세부 단축키가 추가되고 확장된 사고(extended thinking) 관련 설명이 최신 모델 정책에 맞게 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/61ed80d_interactive-mode.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/keybindings\" target=\"_blank\">Keybindings</a>",
+        "summary": "세션의 모델 노력(Effort) 단계를 조절할 수 있는 새로운 단축키(`chat:increaseEffort`, `chat:decreaseEffort`)가 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/61ed80d_keybindings.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/llm-gateway-connect\" target=\"_blank\">Llm Gateway Connect</a>",
+        "summary": "LLM 게이트웨이 연동 문서에서 인증 충돌 해결 방법, 데스크톱 앱 설정 가이드, GitHub Actions 환경 변수 설정 방식 등이 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/61ed80d_llm-gateway-connect.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/llm-gateway-protocol\" target=\"_blank\">Llm Gateway Protocol</a>",
+        "summary": "연결 방식별 모델 ID 기본값, 백그라운드 작업용 모델 선택 로직, MCP 툴 검색 관련 동작이 업데이트되어 연동 명세가 개선되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/61ed80d_llm-gateway-protocol.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/llm-gateway-rollout\" target=\"_blank\">Llm Gateway Rollout</a>",
+        "summary": "서버 관리 설정 우선순위 주의사항이 추가되고, ID 공급자 등록 및 토큰 검증 단계가 세분화되어 상세한 설정 가이드가 제공됩니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/61ed80d_llm-gateway-rollout.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/mcp\" target=\"_blank\">Mcp</a>",
+        "summary": "MCP v2 런타임이 기본값으로 고정되며, 프로토콜 협상 규칙 업데이트 및 호환성 모드(v1 런타임) 관련 가이드가 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/61ed80d_mcp.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/mobile\" target=\"_blank\">Mobile</a>",
+        "summary": "모바일 앱의 코드 탭 UI 설명과 접근 권한 오류 안내가 추가되었으며, 클라우드 세션 시작 방법 및 음성 통화 기능 안내가 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/61ed80d_mobile.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/model-config\" target=\"_blank\">Model Config</a>",
+        "summary": "Claude Code의 기본 모델 버전이 Opus 5.6 및 Sonnet 5.6 등으로 업데이트되었으며, 관련 제공자별 매핑 테이블과 요구 버전 정보가 갱신되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/61ed80d_model-config.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/monitoring-usage\" target=\"_blank\">Monitoring Usage</a>",
+        "summary": "Bash 툴 속성 설명, 관리형 설정 소스 값 목록, 그리고 Claude Tag 세션의 사용자 속성 관련 문서가 명확하게 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/61ed80d_monitoring-usage.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/platforms\" target=\"_blank\">Platforms</a>",
+        "summary": "원격 머신에서 Claude Code를 사용할 수 있는 새로운 'SSH 세션' 플랫폼 및 관련 가이드가 추가되어 원격 작업 지원이 강화되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/61ed80d_platforms.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/plugins__cli-reference\" target=\"_blank\">Plugins__Cli Reference</a>",
+        "summary": "플러그인 검증(validate) 명령어에 Anthropic 디렉토리 제출 기준을 검사하는 `--profile directory` 옵션과 관련 JSON 리포트 필드가 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/61ed80d_plugins__cli-reference.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/plugins__manifest-reference\" target=\"_blank\">Plugins__Manifest Reference</a>",
+        "summary": "플러그인 매니페스트 필드 설명에서 Claude Code가 디렉토리 리스팅 필드를 읽지 않는다는 문구가 제거되어 의미가 변경되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/61ed80d_plugins__manifest-reference.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/plugins__troubleshooting\" target=\"_blank\">Plugins__Troubleshooting</a>",
+        "summary": "데스크톱 앱의 플러그인 업데이트 방법이 마켓플레이스 및 스코프 기준으로 구체화되었고, 엔터프라이즈 정책 관련 문구가 일부 수정되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/61ed80d_plugins__troubleshooting.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/prompt-caching\" target=\"_blank\">Prompt Caching</a>",
+        "summary": "프롬프트 캐싱 문서에 모델별 노력 수준 변경 시 캐시 유지 조건과 조직 단위 캐싱 정책 설정 방법이 상세히 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/61ed80d_prompt-caching.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/remote-control\" target=\"_blank\">Remote Control</a>",
+        "summary": "모바일 앱 문서 링크 업데이트, Git Diff 설명 명확화, SSH 세션 옵션 추가 및 인증 오류 해결 가이드가 개선되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/61ed80d_remote-control.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/routines\" target=\"_blank\">Routines</a>",
+        "summary": "자동 모드 실행 시 커넥터 도구 제약 사항 및 아티팩트 발행 관련 권한 처리 동작이 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/61ed80d_routines.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/sandbox-admin-config\" target=\"_blank\">Sandbox Admin Config</a>",
+        "summary": "샌드박스 관리자 설정 문서에 파일 시스템 접근 확인을 위한 'filesystem.ask' 키가 추가되어 보안 제어 옵션이 확장되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/61ed80d_sandbox-admin-config.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/server-managed-settings\" target=\"_blank\">Server Managed Settings</a>",
+        "summary": "보안 승인 다이얼로그 조건(v2.1.337 추가 등)과 승인 동작 설명이 갱신되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/61ed80d_server-managed-settings.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/settings\" target=\"_blank\">Settings</a>",
+        "summary": "권한 규칙 병합 동작 및 클라우드 환경에서의 설정 적용 범위에 대한 설명이 명확하게 수정되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/61ed80d_settings.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/tools-reference\" target=\"_blank\">Tools Reference</a>",
+        "summary": "ListConnectors, ReadNotifications, SearchMcpRegistry 등 클라우드 세션용 MCP 및 커넥터 관련 빌트인 도구가 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/61ed80d_tools-reference.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/ultrareview\" target=\"_blank\">Ultrareview</a>",
+        "summary": "셀프 호스팅 환경에서의 ultrareview 실행 제한 조건이 추가되어 관련 제약 사항이 명확해졌습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/61ed80d_ultrareview.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/vs-code-settings\" target=\"_blank\">Vs Code Settings</a>",
+        "summary": "OS 알림 기능을 제어하는 새로운 'systemNotifications' 설정이 추가되어 작업 효율성이 향상되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/61ed80d_vs-code-settings.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/web-quickstart\" target=\"_blank\">Web Quickstart</a>",
+        "summary": "GitHub 연동 및 앱 설치 절차가 명확하게 세분화되었으며, PR 리뷰 및 다음 단계 안내 문구가 간결하게 개정되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/61ed80d_web-quickstart.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/worktrees\" target=\"_blank\">Worktrees</a>",
+        "summary": "워크트레이 터스크 설정, workspace trust 조건, 플러그인 로드 방식, 그리고 worktree.baseRef 동작 설명이 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/61ed80d_worktrees.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/zero-data-retention\" target=\"_blank\">Zero Data Retention</a>",
+        "summary": "Claude Opus 5.6의 데이터 보존 정책 요구사항이 추가되고, ZDR 사용 모델로 전환하는 방법 안내가 신설되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/61ed80d_zero-data-retention.txt"
+      }
+    ]
+  },
+  {
     "date": "2026-12-21T15:07:44Z",
     "commit_hash": "e79f920",
     "entries": [
