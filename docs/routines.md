@@ -408,23 +408,27 @@ When a run starts a new session on Anthropic's cloud, that session begins in [au
 A run still stops and waits for an answer in cases such as these:
 
 * **Actions that prompt even in auto mode**: for example, an action that matches an [ask rule](https://code.claude.com/docs/en/permissions.md#manage-permissions). See [How auto mode evaluates actions](https://code.claude.com/docs/en/permission-modes.md#how-auto-mode-evaluates-actions)
-* **Repeated blocks**: one block doesn't end the run. Once blocks reach auto mode's [repeated-block thresholds](https://code.claude.com/docs/en/permission-modes.md#repeated-block-thresholds), a permission prompt appears in the run's session and waits until someone answers it
+* **Repeated blocks**: once blocks reach auto mode's [repeated-block thresholds](https://code.claude.com/docs/en/permission-modes.md#repeated-block-thresholds), a permission prompt appears in the run's session and waits until someone answers it
 
 If auto mode is unavailable, such as when your organization turned it off or the task's model doesn't support it, the run keeps the permission mode it launched in. To answer a waiting prompt, open the run from the task's [detail page](#view-and-interact-with-runs).
 
-In a [project](https://code.claude.com/docs/en/claude-projects.md), a run can continue a thread rather than start a new session. That run keeps whatever permission mode the thread is in at the time. When that thread was made, it started in auto mode unless auto mode was unavailable. To answer a prompt waiting in that thread, see [Unblock a thread waiting on approval](https://code.claude.com/docs/en/claude-projects.md#unblock-a-thread-waiting-on-approval).
+> [!NOTE]
+>
+> If your organization [set a connector tool to `ask`](https://code.claude.com/docs/en/mcp#organization-controls-on-connector-tools), a scheduled task can run without that tool instead of waiting for your approval. If the task needs the tool, ask an [Owner](https://code.claude.com/docs/en/server-managed-settings.md#access-control) to remove the `ask` restriction.
+
+In a [project](https://code.claude.com/docs/en/claude-projects.md), a run can continue a thread rather than start a new session. That run keeps whatever permission mode the thread is in at the time. To answer a permission prompt waiting in that thread, see [Unblock a thread waiting on approval](https://code.claude.com/docs/en/claude-projects.md#unblock-a-thread-waiting-on-approval).
 
 ### When a run publishes an artifact without asking
 
 During a run in [auto mode](#permission-prompts-during-a-run), Claude publishes an [artifact](https://code.claude.com/docs/en/artifacts.md) without asking you once the classifier allows the publish. You're still asked first when, for example, the publish matches an [ask rule](https://code.claude.com/docs/en/permissions.md#manage-permissions). A new artifact is visible only to you until you [share it](https://code.claude.com/docs/en/artifacts.md#share-an-artifact). The [Accept edits rules](#artifacts-in-accept-edits-mode) that follow don't apply in auto mode.
 
-When a scheduled task's job is to keep a page current, give it an artifact you already published.
+To keep a page current with a scheduled task, give the task an artifact you already published. If a run doesn't update the artifact, open the run from the task's [detail page](#view-and-interact-with-runs) to answer a permission prompt or see what Claude couldn't change.
 
 #### Artifacts in Accept edits mode
 
-When a scheduled task's schedule or **Run now** starts a run, Claude can publish a new [artifact](https://code.claude.com/docs/en/artifacts.md) without asking. The new artifact is visible only to you until you [share it](https://code.claude.com/docs/en/artifacts.md#share-an-artifact). If the publish declares runtime capabilities for the page, such as [connector calls](https://code.claude.com/docs/en/artifacts.md#pull-live-data-with-mcp-connectors) or [file downloads](https://code.claude.com/docs/en/artifacts.md#offer-a-file-download), Claude asks first.
+When a scheduled task's schedule or **Run now** starts a run, Claude can publish a new [artifact](https://code.claude.com/docs/en/artifacts.md) without asking. The new artifact is visible only to you until you [share it](https://code.claude.com/docs/en/artifacts.md#share-an-artifact). If the publish declares runtime capabilities for the page, such as [connector calls](https://code.claude.com/docs/en/artifacts.md#pull-live-data-with-mcp-connectors) or [file downloads](https://code.claude.com/docs/en/artifacts.md#offer-a-file-download), Claude either asks first or can't add those capabilities.
 
-In those runs, Claude republishes an existing artifact without asking only when all of these hold:
+In those runs, Claude can republish an existing artifact without asking when all of these are true:
 
 * You can edit the artifact and it belongs to your own organization
 * If the publish carries more than the page, such as supporting files, you own the artifact
@@ -434,7 +438,7 @@ In those runs, Claude republishes an existing artifact without asking only when 
 * The publish doesn't declare runtime capabilities for the page
 * The existing page holds no grant that reaches beyond the page, such as [connector calls](https://code.claude.com/docs/en/artifacts.md#pull-live-data-with-mcp-connectors)
 
-In every other case, including a run that an API or GitHub trigger starts, Claude asks first.
+In other cases, including a run that an API or GitHub trigger starts, Claude either asks first or can't make the change.
 
 ### Environments and network access
 

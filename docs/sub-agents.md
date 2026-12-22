@@ -704,8 +704,8 @@ When memory is enabled:
 ##### Persistent memory tips
 
 * `project` is the recommended default scope. It makes subagent knowledge shareable via version control.
-* Ask the subagent to consult its memory before starting work: "Review this PR, and check your memory for patterns you've seen before."
-* Ask the subagent to update its memory after completing a task: "Now that you're done, save what you learned to your memory."
+* [@-mention the subagent](#invoke-subagents-explicitly) and ask it to consult its memory before starting work: `@agent-code-reviewer Review this PR, and check your memory for patterns you've seen before.`
+* In the prompt that starts the task, ask the subagent to update its memory: `@agent-code-reviewer Review this PR, then save what you learned to your memory.`
 * Include memory instructions directly in the subagent's markdown file so it proactively maintains its own knowledge base:
 
   ```markdown theme={null}

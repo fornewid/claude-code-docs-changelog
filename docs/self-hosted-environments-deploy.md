@@ -181,11 +181,11 @@ RUN git config --system user.name "Claude" && \
 
 Without an identity, `git commit` fails with `Please tell me who you are` and sessions can't make progress. You can use your own bot identity instead; the runner doesn't override these values.
 
-Don't bake long-lived or broadly scoped push credentials into a shared runner image: a credential in the image is available to every session the image runs, whoever started it. Instead, mint a short-lived, least-scoped token per session from your [wrapper script](https://code.claude.com/docs/en/self-hosted-environments-configuration.md#wrapper-scripts), using the session creator's identity decoded from the session JWT. Pair it with an ephemeral per-session container, which requires `--capacity 1`, so no credential outlives the session that minted it; see the [hardening section](#harden-your-deployment).
+Don't bake long-lived or broadly scoped push credentials into a shared runner image: a credential in the image is available to every session the image runs, whoever started it. Instead, have your [wrapper script](https://code.claude.com/docs/en/self-hosted-environments-configuration.md#wrapper-scripts) exchange the session JWT with your own token service for a short-lived, least-scoped token [based on the session's creator](https://code.claude.com/docs/en/self-hosted-environments-configuration.md#provision-credentials-scoped-to-the-session-creator). Pair it with an [ephemeral per-session container](#harden-your-deployment), which requires `--capacity 1`.
 
 > [!NOTE]
 >
-> Behind a self-hosted Agent Proxy, decoding the session JWT needs a runner that [registers directly](https://code.claude.com/docs/en/self-hosted-agent-proxy-deploy.md#register-a-runner-directly-with-anthropic).
+> Behind a self-hosted Agent Proxy, a session JWT exchange needs a runner that [registers directly](https://code.claude.com/docs/en/self-hosted-agent-proxy-deploy.md#register-a-runner-directly-with-anthropic).
 
 If you must configure push credentials at the image level, for example for a read-only deploy key, scope them as tightly as your git host allows:
 
@@ -403,7 +403,7 @@ To run a session on a repository from a git host other than GitHub, start the se
 
 * **Git credentials and network**: [supply credentials](#ship-git-config-in-your-image) that [work without a prompt](#git-must-work-without-a-prompt) for `https://<host>/<owner>/<name>`, the address the runner clones, and let the runner reach your git host, as [Network requirements](#network-requirements) lists. For a git host that only accepts SSH, see [`--git-ssh-rewrite`](#rewrite-git-urls-for-private-networks).
 * **Git proxy**: if the environment's runners use the Anthropic git proxy, [turn it off](#turn-the-anthropic-git-proxy-off).
-* **Repository address**: check the checkout's `origin` remote. Its host must be a domain name such as `git.example.com`, and its path must have the form `<owner>/<name>`. A nested path such as `group/subgroup/name` doesn't pass.
+* **Repository address**: check the checkout's `origin` remote. Its host must be a domain name such as `git.example.com` or an SSH alias for one, and its path must have the form `<owner>/<name>`. A nested path such as `group/subgroup/name` doesn't pass. An SSH alias requires Claude Code v2.1.329 or later.
 * **Branch**: push the branch you're on to your git host, because the runner clones that branch.
 
 In the checkout, signed in to claude.ai as [Authenticate from CI](https://code.claude.com/docs/en/self-hosted-environments-testing.md#authenticate-from-ci) describes, run `claude -p` with [`--environment`](https://code.claude.com/docs/en/self-hosted-environments-testing#run-the-test-loop) and your environment's `ccpool_...` ID:
@@ -768,8 +768,12 @@ To use a clone outside `--base-dir`, pass its real path to [`--repository-folder
 What the reuse path does and doesn't guarantee:
 
 * **Clone depth**: build the clone without `--depth`, with or without `--single-branch`. The runner never passes `--depth` when it fetches into a clone with an `origin` remote, even if you set [`CLAUDE_RUNNER_FETCH_DEPTH`](https://code.claude.com/docs/en/self-hosted-environments-reference#environment-variable-only-settings). With a full clone, each session downloads only the commits the clone lacks. With a shallow clone, a session on a branch that forked before the clone's oldest commit downloads that branch's whole history.
-* **Tracked changes reset, untracked files persist**: at `--capacity 1`, each session starts from a hard reset that wipes the previous session's tracked modifications. When the runner keeps the clone, untracked files from the locked owner's earlier sessions stay in the tree.
-* **Per-session directories persist too**: alongside the checkout, the runner creates per-session entries under `<base-dir>/_sessions/` for every session it runs. The session's Claude config directory holds a local copy of the conversation transcript. Next to it sit the session's uploaded files, when the session has any. The session directory sits there too: it holds any per-session worktrees and `checkout` hook checkouts while the session runs, and it keeps whatever else Claude wrote in it.
+* **Untracked files persist**: at `--capacity 1`, when the runner keeps the clone, untracked files from the locked owner's earlier sessions remain in it after the reset.
+* **Per-session directories persist too**: alongside the checkout, the runner creates entries such as these under `<base-dir>/_sessions/` for each session:
+
+  * The session's Claude config directory, with a local copy of the conversation transcript
+  * The session's uploaded files, when it has any
+  * The session directory, with whatever Claude wrote in it and any leftover worktree or `checkout` hook checkout
 
   By default the runner leaves these in place when the session ends, so on a disk that outlives the runner process they accumulate. Every session runs as the runner's own user, so any later session that disk serves can read them. If you keep a persistent `--base-dir`, size the volume for that growth. The same applies to any setup that restarts the runner on the same filesystem, including the [Docker Compose recipe](#docker-compose).
 * **With `--remove-session-state`, per-session directories don't persist**: start the runner with [`--remove-session-state`](https://code.claude.com/docs/en/self-hosted-environments-reference#runner-cli-flags) to have it delete each session's per-session directories as the session ends. The deletion is best-effort: the directories stay when the runner is killed before its cleanup runs. The canonical clone and files a session wrote elsewhere on the host, such as the temporary directory, stay regardless.
@@ -778,7 +782,7 @@ What the reuse path does and doesn't guarantee:
 * **Behind a self-hosted Agent Proxy, a runner that takes another session clones again**: this applies without `--use-anthropic-git-proxy`, at `--capacity 1` with `--drain-grace-sec` above its default of `0`. When the next session starts, the runner deletes an HTTPS clone in `--base-dir`, including untracked files and a clone that you supplied. It then clones again through the [self-hosted Agent Proxy](https://code.claude.com/docs/en/self-hosted-agent-proxy).
   * Have sessions push their work before they end.
   * To keep your clone, move it outside `--base-dir` and pass its path to the runner's [`--repository-folder` flag](https://code.claude.com/docs/en/self-hosted-environments-reference#runner-cli-flags).
-* **Long clones need no workaround**: the runner bounds each git operation with a 120-second no-progress watchdog and a 30-minute hard cap, not a flat timeout, so a slow cold clone that keeps reporting progress completes.
+* **Long clones time out**: if a clone or fetch takes over 30 minutes, the session fails to start.
 
 ### Confirm that the runner uses your clone
 
@@ -804,7 +808,7 @@ Each session's child process runs the runner's own binary by default, and the ru
 
 Choose which version your sessions run and when it changes:
 
-* **Before you pin a version**: check [the Claude Code versions that models require](https://code.claude.com/docs/en/model-config.md#available-models) for every model your sessions use. If a model requires a newer version than the one your sessions run, the server rejects requests for that model with [Claude Code does not support this model](https://code.claude.com/docs/en/errors.md#claude-code-does-not-support-this-model).
+* **Before you pin a version**: check that it supports every model that your sessions use, such as [v2.1.354 or later for the 5.6 models](https://code.claude.com/docs/en/model-config.md#model-aliases). If a model requires a newer version, the server rejects requests for it with [Claude Code does not support this model](https://code.claude.com/docs/en/errors.md#claude-code-does-not-support-this-model), which names the minimum version.
 * **To hold a fleet on one version**: build the image with a pinned version, or on a bare host [install a specific version](https://code.claude.com/docs/en/setup.md#install-a-specific-version) and [disable auto-updates](https://code.claude.com/docs/en/setup.md#disable-auto-updates)
 * **To upgrade a fixed fleet**: read the [changelog](https://code.claude.com/docs/en/changelog.md) entries between your version and the one you're installing, then install the newer version or rebuild the image and restart the runners
 * **To upgrade on-demand runners**: read the [changelog](https://code.claude.com/docs/en/changelog.md) entries between your version and the one you're installing, then change the image your [`spawn-runner` hook](https://code.claude.com/docs/en/self-hosted-environments-configuration#the-spawn-runner-hook) starts. Each new runner gets the new version. A runner that's already up, including a standby runner that [`--min-idle`](https://code.claude.com/docs/en/self-hosted-environments-reference#orchestrator-cli-flags) started, keeps its version until it exits. Don't restart it, because its work order is single-use.
@@ -1069,7 +1073,7 @@ Common issues:
   * **Turns keep failing**: the process eventually exits, and the session shows a failure such as `The session process exited with code 1`
 
   To keep working without waiting for a new token, start a new session. If a new session fails too, check whether a proxy or gateway of yours gave the HTTP 400 answer. If none did, [contact your Anthropic account team](#report-an-issue) with the first session's ID.
-* **A turn fails in claude.ai/code with `This model needs a newer version of Claude Code`**: the Claude Code version that your runners start sessions with is older than the session's model requires, so the API [rejects the request](https://code.claude.com/docs/en/errors.md#claude-code-does-not-support-this-model). Upgrade the runners to the version the message asks for, or a later one, as described in [Pin the version](#pin-the-version). Until then, people can pick a different model in the session.
+* **A turn fails in claude.ai/code with `This model needs a newer version of Claude Code`**: the Claude Code version that your runners start sessions with is older than the session's model requires, so the API [rejects the request](https://code.claude.com/docs/en/errors.md#claude-code-does-not-support-this-model). Upgrade the runners to the version that the message asks for, or a later one, as described in [Pin the version](#pin-the-version). Until then, developers can pick a different model in the session.
 * **Pod is killed mid-drain**: raise `terminationGracePeriodSeconds` to at least the value the runner logs at startup. See [Shutdown timing](#shutdown-timing).
 * **A session fails with `Out of memory. The kernel killed`**: give the runner more memory. See [Size CPU and memory for sessions](#size-cpu-and-memory-for-sessions).
 * **A session fails with `No error output reached the runner`**: if the runner's log shows `child debug log preserved at` for that session, read the file at the path on that line. If you use a wrapper script or [`command` hook](https://code.claude.com/docs/en/self-hosted-environments-configuration#command), [keep its stderr attached](https://code.claude.com/docs/en/self-hosted-environments-configuration.md#keep-stdin-and-file-descriptor-3-attached) so you see the error output the next time a session fails.

@@ -692,7 +692,7 @@ The platform runs in a separate AWS account from Amazon Bedrock and signs SigV4 
 | `auth.aws_access_key_id` / `auth.aws_secret_access_key` | No | Explicit SigV4 credentials. Setting one without the other fails at boot. `auth.aws_session_token` is accepted alongside them. |
 | `base_url` | No | Override the derived endpoint |
 
-Because the platform resolves first-party model IDs, the built-in catalog routes to it with no [`models:`](#models) block. When you curate a `models:` list, key the entry `anthropicAws:` with the first-party ID.
+Because the platform resolves first-party model IDs, most built-in models route to it with no [`models:`](#models) block. To offer [Opus 5.6 or Sonnet 5.6](#offer-a-later-opus-or-sonnet), add the block. In each entry's `upstream_model` map, set the `anthropicAws` key to the first-party ID.
 
 #### Claude Models on Google Cloud (Anthropic managed)
 
@@ -1112,18 +1112,40 @@ models:
 
 Each key under `upstream_model` must match the `name` of a configured upstream, which defaults to the provider name. A key that matches no upstream fails boot, so omit the lines for providers you don't use.
 
-To let developers use the `fable` alias with `auto_include_builtin_models: false`, add a `claude-fable-5` entry to `models`. That's the ID the [`fable` alias](https://code.claude.com/docs/en/model-config#fable-alias-resolution) resolves to for developers signed in to the gateway. Without it, their messages fail with an error that starts with `API Error: 400 model claude-fable-5 is not in the operator's model allowlist`.
+To let developers use the `fable` alias with `auto_include_builtin_models: false`, add a `claude-fable-5` entry to the model list. That's the ID that the [alias](https://code.claude.com/docs/en/model-config.md#fable-alias-resolution) resolves to for developers signed in to the gateway. If the list has no Fable 5 entry, their messages fail with an error that starts with `API Error: 400 model claude-fable-5 is not in the operator's model allowlist`.
+
+#### Offer Opus 5.6 or Sonnet 5.6
+
+To offer Opus 5.6 or Sonnet 5.6, follow these steps, even when the `auto_include_builtin_models` setting is on:
+
+1. Run Claude Code v2.1.354 or later on the gateway server.
+2. List the model in the `models` block by its built-in ID, before any older Opus or Sonnet entries.
+3. If an [upstream's own list](#multiple-upstreams) or a [policy's](#managed) `availableModels` list excludes the model, add the model to that list.
+
+This `gateway.yaml` example lists Opus 5.6 before an older Opus and maps both to their Amazon Bedrock IDs:
+
+```yaml theme={null}
+models:
+  - id: claude-opus-5-6
+    upstream_model:
+      bedrock: us.anthropic.claude-opus-5-6
+  - id: claude-opus-4-8
+    upstream_model:
+      bedrock: us.anthropic.claude-opus-4-8
+```
+
+Until you list the model, requests for it fail with a 400 error that says the model `is not in the operator's model allowlist`.
 
 #### Default models for gateway sessions
 
 Developers who sign in to the gateway through `/login` start on Opus, as they do on [Claude Enterprise](https://code.claude.com/docs/en/model-config.md#default-model-setting) plans. From Claude Code v2.1.352, the default is the newest Opus that the gateway offers, and the `sonnet` alias uses the newest Sonnet. Before v2.1.352, developers start on Opus 4.7.
 
-Before developers update Claude Code, check that your policies and provider account allow the newest Opus and Sonnet, or [pin other versions](#pin-opus-and-sonnet-versions-for-gateway-sessions). Otherwise, requests can fail.
+Before developers update Claude Code, check that your policies and provider account allow the newest Opus and Sonnet that the gateway offers, or [pin other versions](#pin-opus-and-sonnet-versions-for-gateway-sessions). Otherwise, requests can fail.
 
 The models that your gateway offers can change the default:
 
 * **You list an Opus in the `models` block**: developers get the newest one that you list by its built-in ID, from Opus 4.7 on. List newer versions first, or Claude Code can skip them. The same rules apply to Sonnet, from Sonnet 4.6 on.
-* **You list no Opus**: with the [`auto_include_builtin_models`](#models) setting on, developers can move to newer versions as you upgrade the gateway.
+* **You list no Opus**: with the [`auto_include_builtin_models`](#models) setting on, developers can move to newer versions as you upgrade the gateway. To offer Opus 5.6 or Sonnet 5.6, [list the model](#offer-a-later-opus-or-sonnet).
 * **The gateway offers no Opus**: developers start on Sonnet.
 
 A [default model](https://code.claude.com/docs/en/model-config.md#setting-your-model), a [policy](#start-sessions-on-a-model-the-policy-allows), or an upstream's [`models` list](#multiple-upstreams) can also change which model developers get.
@@ -1356,7 +1378,7 @@ managed:
             - "Read(./.env)"
             - "Read(./secrets/**)"
           disableBypassPermissionsMode: disable   # blocks --dangerously-skip-permissions
-        allowManagedPermissionRulesOnly: true     # ignore user/project permission rules
+        allowManagedPermissionRulesOnly: true     # limit which user/project permission rules apply
 
         # Environment pushed into the CLI process. DISABLE_UPDATES blocks
         # background and manual updates; DISABLE_AUTOUPDATER stops only
@@ -1379,7 +1401,7 @@ managed:
 | [`deniedModels`](https://code.claude.com/docs/en/settings-reference#deniedmodels), [`availableModelsMatch`](https://code.claude.com/docs/en/settings-reference#availablemodelsmatch) | Gateway + CLI | [Block specific models or versions](https://code.claude.com/docs/en/model-config.md#block-specific-models-or-versions) that `availableModels` would otherwise permit. A blocked model is rejected with a `400` at `/v1/messages` and is left out of `/v1/models`. The gateway's own check requires Claude Code v2.1.299 or later on the gateway server. The CLI's check requires v2.1.283 or later on clients, and earlier clients ignore both keys. |
 | `permissions.allow` / `.deny` | CLI | Tool and command rules. See [Permissions](https://code.claude.com/docs/en/permissions.md) and [what a Bash rule doesn't match](https://code.claude.com/docs/en/permissions.md#bash-rule-limits). |
 | `permissions.disableBypassPermissionsMode` | CLI | Set to `disable` to block [`bypassPermissions`](https://code.claude.com/docs/en/permission-modes#skip-all-checks-with-bypasspermissions-mode), the mode that skips permission prompts, and the `--dangerously-skip-permissions` flag |
-| `allowManagedPermissionRulesOnly` | CLI | When `true`, managed settings become the only settings source of permission rules. The [`allowManagedPermissionRulesOnly`](https://code.claude.com/docs/en/settings-reference#allowmanagedpermissionrulesonly) entry lists every source Claude Code then ignores. |
+| `allowManagedPermissionRulesOnly` | CLI | Set to `true` to limit which [permission rules](https://code.claude.com/docs/en/settings-reference.md#allowmanagedpermissionrulesonly) from developers' settings apply. |
 | `env` | CLI | Environment variables merged into the CLI process. Use for telemetry, auto-update, and model-name overrides. |
 | `hooks` | CLI | Org-wide [hooks](https://code.claude.com/docs/en/hooks.md) |
 | `managedMcpServers` | CLI | Remote MCP servers [provided to every matching developer](https://code.claude.com/docs/en/managed-mcp.md#provide-servers-through-managed-settings) alongside the servers they add themselves, `http` and `sse` only. See [MCP servers in a policy](#mcp-servers-in-a-policy). Requires Claude Code v2.1.259 or later on the gateway server and on clients. Earlier clients ignore the key. |
@@ -1630,7 +1652,7 @@ The variable also reaches the terminal sessions of developers the policy matches
 
 To have the gateway reject most programs other than Claude Code, set `require_loaded_settings: true` beside `policies`. The gateway then returns `403` for model requests without a header that Claude Code sends once it has loaded your managed settings. Requires at least one policy with Claude Code settings, and Claude Code v2.1.340 or later on every gateway replica.
 
-A program that copies the header gets through. The gateway checks only developers who match a policy with Claude Code settings.
+A program that copies the header gets through. The gateway checks only developers who match a policy with Claude Code settings. If you add a policy to check more developers, copy into it the deny rules, hooks, and other settings you need from developers' [MDM or `managed-settings.json` policy](https://code.claude.com/docs/en/managed-settings#where-each-mechanism-stores-the-policy). When the gateway delivers settings, Claude Code by default [ignores most keys in those sources](#precedence-with-other-managed-sources).
 
 To avoid disrupting your developers' work, complete these steps in order before you turn the setting on:
 
@@ -1638,18 +1660,6 @@ To avoid disrupting your developers' work, complete these steps in order before 
 2. Have developers update Claude Desktop to v18.57950.0 or later, and [serve its configuration from this gateway](#claude-desktop-overlay).
 3. Add `CLAUDE_CODE_GATEWAY_HINT_HEADERS: "1"` to `env` in each policy with Claude Code settings. Then wait an hour so that open sessions load it. Developers on Claude Code before v2.1.340 see a prompt to approve this variable, and Claude Code exits if they decline.
 4. Tell developers that `claude plugin eval` stops working.
-
-After you complete these steps, this example turns the setting on for every developer:
-
-```yaml theme={null}
-managed:
-  require_loaded_settings: true
-  policies:
-    - match: {}
-      cli:
-        env:
-          CLAUDE_CODE_GATEWAY_HINT_HEADERS: "1"
-```
 
 #### Precedence with other managed sources
 
@@ -1764,7 +1774,7 @@ If your collector accepts only cumulative metrics, set [`OTEL_EXPORTER_OTLP_METR
 * **Code tab sessions under a `code` policy**: in the policy's `env` block, once you meet the [conditions for `code` settings to apply](#apply-code-settings-in-the-code-tab)
 * **Code tab sessions under a `cli` policy**: in the `env` block of the client-side managed settings on the machine that runs the session. Over SSH, that's the remote host.
 
-If you add the variable to a machine's managed settings, also set [`parentSettingsBehavior: "merge"`](https://code.claude.com/docs/en/claude-apps-gateway#set-the-opt-in) in the highest-priority source on that machine. Without it, Cowork sessions and Code tab sessions under a `cli` policy run without the egress allowlist and other policy that Claude Desktop passes them as parent settings.
+If you add the variable to a machine's managed settings, also set [`parentSettingsBehavior: "merge"`](https://code.claude.com/docs/en/claude-apps-gateway#set-the-opt-in) in the highest-priority source on that machine. Otherwise, Code tab sessions under a `cli` policy lose the [egress allowlist](#claude-desktop-overlay), and they and Cowork sessions lose other policy that Claude Desktop passes as [parent settings](https://code.claude.com/docs/en/managed-settings.md#let-an-embedding-host-add-policy).
 
 #### Add your own labels
 

@@ -39,9 +39,7 @@ A deployed gateway gives you these features:
 
 ![Diagram showing Claude Code clients and Claude Desktop connecting over HTTPS with bearer tokens to a self-hosted Claude apps gateway inside your infrastructure, which signs users in against your IdP, stores auth state in PostgreSQL, relays telemetry to your OTLP collector, and forwards inference to Amazon Bedrock, Claude Platform on AWS, Google Cloud, Microsoft Foundry, or the Anthropic API](https://mintcdn.com/claude-code/VbyXug8hBU9UK6oT/images/claude-gateway-architecture.svg?fit=max\&auto=format\&n=VbyXug8hBU9UK6oT\&q=85\&s=9e4f1190fc56718144190a3db61c63af)
 
-> [!NOTE]
->
-> The gateway's own data plane sends nothing to Anthropic infrastructure unless the Anthropic API is a configured upstream. You control where telemetry, audit logs, managed settings, and your developers' IdP identity go, and the gateway sends none of them to Anthropic. For the remaining traffic the CLI process can send and how to close it, see [Compliance posture](https://code.claude.com/docs/en/claude-apps-gateway-deploy.md#compliance-posture).
+To see which data reaches Anthropic, see [Data flow](https://code.claude.com/docs/en/claude-apps-gateway-deploy.md#data-flow).
 
 ### Other gateway implementations
 
@@ -124,13 +122,12 @@ upstreams:
                                            # (IRSA, EC2/ECS task role, env vars, ~/.aws)
 
 # Models are translated per upstream automatically. The built-in catalog
-# maps claude-opus-4-8 to us.anthropic.claude-opus-4-8 and so on for every
-# Bedrock-supported Claude model. Set false and add a `models:` list to
-# expose only specific models.
+# maps claude-opus-4-8 to us.anthropic.claude-opus-4-8, for example.
+# Set false and add a `models:` list to expose only specific models.
 auto_include_builtin_models: true
 ```
 
-The gateway reads secrets through `${ENV_VAR}` expansion, so you can keep this file in version control. For provisioned-throughput ARNs or non-US regions, add a [`models`](https://code.claude.com/docs/en/claude-apps-gateway-config#models) block.
+The gateway reads secrets through `${ENV_VAR}` expansion, so you can keep this file in version control. For provisioned-throughput ARNs, non-US regions, or [Opus 5.6 and Sonnet 5.6](https://code.claude.com/docs/en/claude-apps-gateway-config.md#offer-a-later-opus-or-sonnet), add a [`models`](https://code.claude.com/docs/en/claude-apps-gateway-config#models) block.
 
 > [!NOTE]
 >
@@ -395,7 +392,12 @@ Settings passed by a launching process are parent settings. Claude Code ignores 
 
 #### Which machines need the opt-in
 
-Machines that only run Claude Desktop need it. Claude Desktop applies the model list and the disabled-tools list to embedded sessions itself, but the egress allowlist reaches them only as parent settings, in the form of `WebFetch` domain rules and sandbox network rules. Without the opt-in, those sessions run without the egress restriction, and nothing warns you. The gateway still rejects inference requests for models the policy doesn't grant.
+Machines that only run Claude Desktop need the `parentSettingsBehavior: "merge"` opt-in. A Code tab session under a [`cli` policy](https://code.claude.com/docs/en/claude-apps-gateway-config#choose-cli-or-code) can get the [egress allowlist](https://code.claude.com/docs/en/claude-apps-gateway-config.md#claude-desktop-overlay) only as [parent settings](https://code.claude.com/docs/en/managed-settings.md#let-an-embedding-host-add-policy), in two forms:
+
+* `WebFetch` domain rules, which allow listed hosts and don't block others
+* Sandbox network rules, which limit shell commands where the [sandbox](https://code.claude.com/docs/en/sandboxing.md) runs
+
+When Claude Code ignores parent settings, a Code tab session under a `cli` policy loses both kinds of rules. Claude Desktop still applies the model list and the disabled-tools list to embedded sessions. The gateway still rejects inference requests for models the policy doesn't grant.
 
 A plugin marketplace allowlist also reaches embedded sessions only as parent settings. When you turn user-added plugin marketplaces off in Claude Desktop's managed configuration, Claude Desktop 2.16120.0 or later hides marketplaces your organization didn't provision and refuses installs from them. To stop embedded sessions from loading plugins already installed from those marketplaces, it sends them a `strictKnownMarketplaces` list as parent settings. Without the opt-in, Claude Code ignores that list, and those plugins keep loading.
 
@@ -404,7 +406,7 @@ On a machine with client-side managed settings, the opt-in depends on the sessio
 * **Cowork sessions, and Code tab sessions under a [`cli` policy](https://code.claude.com/docs/en/claude-apps-gateway-config#choose-cli-or-code)**: set the opt-in. For a Code tab session over SSH, set it on the remote host.
 * **Sessions that developers sign in to through `/login`**: each one fetches its policy from the gateway without the opt-in.
 
-Fleets whose [`policyHelper`](https://code.claude.com/docs/en/settings-reference#policyhelper) supplies managed settings can't use it: Claude Code never merges parent settings on those fleets, because it reads managed settings from the helper's output alone.
+Fleets whose [`policyHelper`](https://code.claude.com/docs/en/settings-reference#policyhelper) supplies managed settings can't use the opt-in: Claude Code doesn't merge parent settings on those fleets.
 
 #### Set the opt-in
 
@@ -478,7 +480,7 @@ From an admin source below the winner, the two sandbox locks still apply, and `a
 
 The hooks lock and `allowManagedPermissionRulesOnly`'s effect on the developer's own rules need the winning source by default; under the `managedSourcesBehavior` merge opt-in in [how Claude Code combines managed sources](https://code.claude.com/docs/en/managed-settings.md#how-claude-code-combines-managed-sources), Claude Code applies the strictest value any source sets for every lock. On [`policyHelper`](https://code.claude.com/docs/en/settings-reference#policyhelper) fleets, Claude Code reads the locks from the helper's output alone.
 
-Each lock makes Claude Code ignore the developer's own entries for that setting, so include your organization's allowlists next to the locks:
+Include your organization's allowlists next to the locks:
 
 * **Network domains**: locking with an empty managed domain list blocks all sandboxed outbound traffic.
 * **MCP servers**: the lock blocks servers only when a managed source or the parent-supplied settings include an `allowedMcpServers` list.
