@@ -1,5 +1,102 @@
 [
   {
+    "date": "2026-12-23T15:07:33Z",
+    "commit_hash": "573b2f7",
+    "entries": [
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/code-review-pull-requests\" target=\"_blank\">Code Review Pull Requests</a>",
+        "summary": "코드 리뷰가 건너뛰어질 때의 카운트 처리 방식과 이를 갱신하거나 강제하는 방법에 대한 설명이 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/573b2f7_code-review-pull-requests.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/code-review-troubleshooting\" target=\"_blank\">Code Review Troubleshooting</a>",
+        "summary": "코드 리뷰 상태 제목 테이블에 PR Steward의 자체 푸시로 인해 리뷰가 건너뛰어지는 경우에 대한 설명이 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/573b2f7_code-review-troubleshooting.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/env-vars\" target=\"_blank\">Env Vars</a>",
+        "summary": "데이터 Fetching 비활성화 시 제한되는 기능에 '세션 아카이브' 항목이 추가되어 변경 사항을 명확히 안내합니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/573b2f7_env-vars.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/errors\" target=\"_blank\">Errors</a>",
+        "summary": "errors.md 문서에 새로운 오류 메시지 및 대응 가이드 항목들이 추가되어 문제 해결 정보가 보강되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/573b2f7_errors.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/permission-modes\" target=\"_blank\">Permission Modes</a>",
+        "summary": "Auto 모드에서 커넥터 툴 사용 시 승인을 요구하도록 설정하는 방법이 추가되어 보안 제어가 강화되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/573b2f7_permission-modes.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/permissions\" target=\"_blank\">Permissions</a>",
+        "summary": "MCP 툴의 파라미터 매칭 기능 문서가 추가되고, 빌트인 툴 파라미터 매칭 규칙 및 제약사항이 명확하게 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/573b2f7_permissions.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/plugins__mods__interface\" target=\"_blank\">Plugins__Mods__Interface</a>",
+        "summary": "세션 창의 타이틀바 색상을 커스텀하는 방법이 추가되었습니다. 'bg-title-bar' 속성을 통해 라이트/다크 모드별 타이틀바 색상 지정이 가능합니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/573b2f7_plugins__mods__interface.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/pr-steward-pull-requests\" target=\"_blank\">Pr Steward Pull Requests</a>",
+        "summary": "PR Steward의 진행 상황 댓글을 음소거(Mute)하는 새로운 기능이 추가되어 불필요한 알림을 줄일 수 있게 되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/573b2f7_pr-steward-pull-requests.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/pr-steward-setup\" target=\"_blank\">Pr Steward Setup</a>",
+        "summary": "PR Steward의 푸시에서 코드 리뷰를 건너뛰는 새로운 설정 방법과 비용 절감에 따른 주의사항이 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/573b2f7_pr-steward-setup.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/remote-control\" target=\"_blank\">Remote Control</a>",
+        "summary": "모바일 및 웹에서 사용할 수 없는 로컬 전용 명령어 범위가 조정되어 사용 편의성과 정확성이 개선되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/573b2f7_remote-control.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/sandbox-setup\" target=\"_blank\">Sandbox Setup</a>",
+        "summary": "관리자 설정과 사용자 설정 충돌로 인해 'No sandbox' 옵션이 사라지는 현상과 이를 해결하기 위한 설정 파일 수정 방법이 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/573b2f7_sandbox-setup.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/sessions\" target=\"_blank\">Sessions</a>",
+        "summary": "세션 아카이브 및 복원 기능이 추가되어 단축키(Ctrl+E, Ctrl+S)를 통한 세션 관리와 --continue 동작 방식이 설명되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/573b2f7_sessions.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/tools-reference\" target=\"_blank\">Tools Reference</a>",
+        "summary": "CLI 도구 노출 조건이 명시되고, 일부 모델의 파일 덮어쓰기 제약 조건 및 예외 상황이 구체화되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/573b2f7_tools-reference.txt"
+      }
+    ]
+  },
+  {
     "date": "2026-12-22T15:07:58Z",
     "commit_hash": "61ed80d",
     "entries": [
