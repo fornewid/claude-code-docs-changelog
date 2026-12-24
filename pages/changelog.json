@@ -1,5 +1,32 @@
 [
   {
+    "date": "2026-12-24T15:07:18Z",
+    "commit_hash": "a319b44",
+    "entries": [
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/changelog\" target=\"_blank\">Changelog</a>",
+        "summary": "Windows 환경에서 Git Bash의 특정 rm 명령어 패턴에 대한 자동 모드 검증 로직이 개선되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/a319b44_changelog.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/github-actions\" target=\"_blank\">Github Actions</a>",
+        "summary": "GitHub Actions 인증 방식 안내가 개정되어, 퇴사 후에도 유지되는 서비스 계정 API 키 사용 권장 및 워크스페이스 범위 지정 방법이 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/a319b44_github-actions.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/headless\" target=\"_blank\">Headless</a>",
+        "summary": "헤드리스 모드에서 백그라운드 작업 대기 시간과 10분 제한 동작 방식에 대한 설명이 명확하게 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/a319b44_headless.txt"
+      }
+    ]
+  },
+  {
     "date": "2026-12-23T15:07:33Z",
     "commit_hash": "573b2f7",
     "entries": [
