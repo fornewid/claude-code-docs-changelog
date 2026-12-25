@@ -1102,8 +1102,8 @@
     "remote-control.md": {
       "original_url": "https://code.claude.com/docs/en/remote-control",
       "original_md_url": "https://code.claude.com/docs/en/remote-control.md",
-      "hash": "644da9a8bdc86123489ee121fb406e952f2c596355455f9e4fb7dc6f2c1a56f3",
-      "last_updated": "2026-12-24T15:06:48.668327"
+      "hash": "94c130bf641aefdb86e8bbce341f754c5ceefb293a675406bd931678749ffc4e",
+      "last_updated": "2026-12-25T15:06:44.337040"
     },
     "routines.md": {
       "original_url": "https://code.claude.com/docs/en/routines",
@@ -1419,8 +1419,8 @@
     }
   },
   "fetch_metadata": {
-    "last_fetch_completed": "2026-12-24T15:07:17.498541",
-    "fetch_duration_seconds": 129.387772,
+    "last_fetch_completed": "2026-12-25T15:07:13.199161",
+    "fetch_duration_seconds": 129.44314,
     "total_pages_discovered": 236,
     "pages_fetched_successfully": 237,
     "pages_failed": 0,
@@ -1430,7 +1430,7 @@
     "total_files": 236,
     "fetch_tool_version": "3.0"
   },
-  "last_updated": "2026-12-24T15:07:17.498563",
+  "last_updated": "2026-12-25T15:07:13.199190",
   "base_url": "https://raw.githubusercontent.com/fornewid/claude-code-docs-changelog/main/docs/",
   "github_repository": "fornewid/claude-code-docs-changelog",
   "github_ref": "main",
