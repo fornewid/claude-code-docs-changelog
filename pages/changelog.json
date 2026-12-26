@@ -1,5 +1,53 @@
 [
   {
+    "date": "2026-12-26T15:06:36Z",
+    "commit_hash": "09b6d74",
+    "entries": [
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/claude-projects\" target=\"_blank\">Claude Projects</a>",
+        "summary": "다른 프로젝트의 읽기 권한을 허용하는 기능과 설정 방법이 추가되어 프로젝트 간 협업 기능이 강화되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/09b6d74_claude-projects.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/desktop\" target=\"_blank\">Desktop</a>",
+        "summary": "워크트레이 세션에서의 MCP 서버 실행 위치와 데스크톱 앱의 다중 서버 인스턴스 지원 관련 설명이 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/09b6d74_desktop.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/managed-mcp\" target=\"_blank\">Managed Mcp</a>",
+        "summary": "서버 이름 검증의 보안적 한계를 명확히 하고, serverCommand 차단 범위와 허용 목록 제한 방법에 대한 설명이 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/09b6d74_managed-mcp.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/managed-settings\" target=\"_blank\">Managed Settings</a>",
+        "summary": "Read 규칙의 한계를 설명하고 개발자의 MCP 서버 실행을 제한하기 위한 관리형 MCP 허용 목록 설정 가이드가 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/09b6d74_managed-settings.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/permissions\" target=\"_blank\">Permissions</a>",
+        "summary": "MCP 서버를 통한 파일 접근 제한 방법과 작업 디렉토리 외부 읽기 차단 설정의 예외 사항이 추가되어 보안 제어가 강화되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/09b6d74_permissions.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/worktrees\" target=\"_blank\">Worktrees</a>",
+        "summary": "데스크톱 앱의 워크트리 세션에서 메인 체크아웃과 워크트리가 각각 참조하는 설정 및 경로 규칙을 세부적으로 정리하여 문서화했습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/09b6d74_worktrees.txt"
+      }
+    ]
+  },
+  {
     "date": "2026-12-25T15:07:13Z",
     "commit_hash": "695c070",
     "entries": [
