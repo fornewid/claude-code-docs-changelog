@@ -1,5 +1,123 @@
 [
   {
+    "date": "2026-12-28T15:07:52Z",
+    "commit_hash": "acaf859",
+    "entries": [
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/agent-sdk__configuration\" target=\"_blank\">Agent Sdk__Configuration</a>",
+        "summary": "세션 설정 가이드가 개정되어 설정 파일 로드 방식, 허용 도구, 런타임 설정 변경(`updateSettings` 등)에 대한 설명과 예시가 보다 명확하게 보완되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/acaf859_agent-sdk__configuration.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/agent-sdk__hooks\" target=\"_blank\">Agent Sdk__Hooks</a>",
+        "summary": "Agent SDK 훅 문서가 간소화되고, PostToolUse 이벤트 설명이 도구 호출 성공 시점으로 명확히 수정되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/acaf859_agent-sdk__hooks.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/agent-sdk__python\" target=\"_blank\">Agent Sdk__Python</a>",
+        "summary": "Agent SDK Python 문서에서 툴 권한, 세션 관리, ToolAnnotations, 설정 소스 및 메시지 응답 구조 등의 설명이 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/acaf859_agent-sdk__python.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/agent-sdk__typescript\" target=\"_blank\">Agent Sdk__Typescript</a>",
+        "summary": "TypeScript SDK 문서 내 option 설정(settingSources, persistSession, fastMode, bypassPermissions, sandbox 오류 처리) 설명이 명확하게 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/acaf859_agent-sdk__typescript.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/checkpointing\" target=\"_blank\">Checkpointing</a>",
+        "summary": "되감기된 메시지의 삭제 방법과 데이터 정리(`claude purge`) 관련 설명이 추가되어 세션 관리의 투명성과 보안이 향상되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/acaf859_checkpointing.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/claude-directory\" target=\"_blank\">Claude Directory</a>",
+        "summary": "트랜스크립트 저장 건너뛰기 옵션이 실행 환경(대화형, -p, SDK)별로 세분화되어 문서화되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/acaf859_claude-directory.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/commands\" target=\"_blank\">Commands</a>",
+        "summary": "/fast 명령어 문서가 간소화되어, 작업 중 토글 기능에 대한 설명이 관련 링크로 깔끔하게 정리되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/acaf859_commands.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/desktop\" target=\"_blank\">Desktop</a>",
+        "summary": "세션 생성 UI 변경, 환경 변수 우선순위 설명 수정, 그리고 OpenTelemetry 리소스 관련 새로운 환경 변수(`OTEL_RESOURCE_ATTRIBUTES`, `OTEL_SERVICE_NAME`) 내용이 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/acaf859_desktop.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/fast-mode\" target=\"_blank\">Fast Mode</a>",
+        "summary": "작업 중 패스트 모드 전환 시 적용 시점과 서브에이전트 동작 방식이 버전별로 상세히 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/acaf859_fast-mode.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/mcp\" target=\"_blank\">Mcp</a>",
+        "summary": "원격 MCP 서버 인증 가이드가 개편되어 OAuth 로그인, 재인증, 로그아웃 절차가 더 명확히 정리되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/acaf859_mcp.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/monitoring-usage\" target=\"_blank\">Monitoring Usage</a>",
+        "summary": "OTEL 커스텀 속성 포맷 규칙이 업데이트되었고, 데스크톱 로컬 세션의 속성 설정 방법과 서비스 정보(service.name) 세부 내용이 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/acaf859_monitoring-usage.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/permission-modes\" target=\"_blank\">Permission Modes</a>",
+        "summary": "auto 모드에서 위험한 rm 명령어 처리를 위한 분류기 적용 조건에 Git Bash 및 Claude Desktop 환경이 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/acaf859_permission-modes.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/plugins__cli-reference\" target=\"_blank\">Plugins__Cli Reference</a>",
+        "summary": "플러그인 제거 시 MCP 번들 및 데이터 정리 관련 문서에 신뢰할 수 없는 플러그인 제거 가이드 링크가 추가되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/acaf859_plugins__cli-reference.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/plugins__org\" target=\"_blank\">Plugins__Org</a>",
+        "summary": "플러그인 관리 설정 문서가 개정되어, 관리되는 소스 결합 방식, 릴리스 채널 설정 방법, 그리고 관련 문제 해결 가이드가 더 명확하게 정리되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/acaf859_plugins__org.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/plugins__security\" target=\"_blank\">Plugins__Security</a>",
+        "summary": "플러그인 제거 문서에 MCP 로그인 토큰이 유지될 수 있다는 보안 주의사항이 추가되어 사용자가 직접 권한을 해제하도록 안내합니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/acaf859_plugins__security.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/tools-reference\" target=\"_blank\">Tools Reference</a>",
+        "summary": "타임아웃, 출력 제한, 백그라운드 명령어, Grep 및 PowerShell 도구 동작 관련 문서 내용이 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/acaf859_tools-reference.txt"
+      }
+    ]
+  },
+  {
     "date": "2026-12-26T15:06:36Z",
     "commit_hash": "09b6d74",
     "entries": [
