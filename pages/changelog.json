@@ -1,5 +1,25 @@
 [
   {
+    "date": "2026-12-30T15:07:11Z",
+    "commit_hash": "8db3ee0",
+    "entries": [
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/desktop-ios-simulator\" target=\"_blank\">Desktop Ios Simulator</a>",
+        "summary": "관리형 환경에서의 iOS 시뮬레이터 도구 비활성화 조건과 샌드박스 예외 설정(allowMobileSimulatorToolsOutsideSandbox) 적용 범위가 상세히 업데이트되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8db3ee0_desktop-ios-simulator.txt"
+      },
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/sandbox-admin-config\" target=\"_blank\">Sandbox Admin Config</a>",
+        "summary": "iOS 시뮬레이터 도구 설정과 관련된 정책 설명이 구체화되고 관련 링크가 수정되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/8db3ee0_sandbox-admin-config.txt"
+      }
+    ]
+  },
+  {
     "date": "2026-12-29T15:07:14Z",
     "commit_hash": "1466f65",
     "entries": [
