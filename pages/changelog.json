@@ -1,5 +1,18 @@
 [
   {
+    "date": "2027-01-02T15:06:18Z",
+    "commit_hash": "0db3dd1",
+    "entries": [
+      {
+        "title": "<a href=\"https://code.claude.com/docs/en/server-managed-settings\" target=\"_blank\">Server Managed Settings</a>",
+        "summary": "관리형 설정 편집기에서 유효한 설정에 오류가 표시될 때 저장하는 방법에 대한 안내가 추가 및 개정되었습니다.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/0db3dd1_server-managed-settings.txt"
+      }
+    ]
+  },
+  {
     "date": "2026-12-30T15:07:11Z",
     "commit_hash": "8db3ee0",
     "entries": [
